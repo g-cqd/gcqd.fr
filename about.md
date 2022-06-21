@@ -1,6 +1,7 @@
 ---
 layout: page
 title: About
+description: "Some informations about me."
 permalink: /about/
 ---
 

@@ -4,6 +4,7 @@ title:  "aemiJS, vanilla, independent but powerful"
 date:   2021-05-20 20:20:20 +0200
 categories: development
 thumbnail: 2021-05-20-aemijs-vanilla-independent-but-powerful
+description: "A full-featured set of vanilla JavaScript libraries for web development."
 author: "Guillaume COQUARD"
 ---
 

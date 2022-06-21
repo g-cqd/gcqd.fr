@@ -4,6 +4,7 @@ title:  "Free Web Hosting"
 date:   2018-11-29 11:11:11 +0200
 categories: development
 thumbnail: 2018-11-29-free-web-hosting
+description: "An helpful tutorial to host your first website for free."
 author: "Guillaume COQUARD"
 ---
 

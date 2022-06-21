@@ -4,6 +4,7 @@ title:  "First Database with XAMPP"
 date:   2018-11-29 10:10:10 +0200
 categories: development
 thumbnail: 2018-11-29-first-database-with-xampp
+description: "A simple tutorial to set up a MySQL database with XAMPP on macOS."
 author: "Guillaume COQUARD"
 ---
 

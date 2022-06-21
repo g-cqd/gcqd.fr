@@ -4,6 +4,7 @@ title:  "Virtual Hosts with XAMPP"
 date:   2018-11-29 09:09:09 +0200
 categories: development
 thumbnail: 2018-11-29-virtual-hosts-with-xampp
+description: "A simple tutorial to set virtual hosts with XAMPP on macOS."
 author: "Guillaume COQUARD"
 ---
 

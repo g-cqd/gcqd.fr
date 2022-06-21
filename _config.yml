@@ -8,17 +8,14 @@ description: >- # this means to ignore newlines until "baseurl:"
   I'm Guillaume, a Computer Science student, developer and currently learning
   cybersecurity and artificial intelligence. Here's my blog about the things
   I learn, discover or do every day.
-
 tagline: "A blog about code, cybersecurity and some other things"
 baseurl: "" # the subpath of your site, e.g. /blog
-url: "" # the base hostname & protocol for your site, e.g. http://example.com
+url: "https://gcqd.fr" # the base hostname & protocol for your site, e.g. http://example.com
 twitter_username: gcqd_
 github_username:  aemi-dev
 rss: RSS
 
 # Build settings
 theme: aemi
-
-excerpt_separator: "\n---\n"
 
 include: ["_headers","robots.txt","favicon.ico"]

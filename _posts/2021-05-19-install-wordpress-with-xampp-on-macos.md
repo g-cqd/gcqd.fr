@@ -4,6 +4,7 @@ title:  "Install WordPress with XAMPP on macOS"
 date:   2021-05-19 19:19:19 +0200
 categories: development web
 thumbnail: 2021-05-19-install-wordpress-with-xampp-on-macos
+description: "A complete guided tutorial to install WordPress on macOS thanks to XAMPP."
 author: "Guillaume COQUARD"
 ---
 
