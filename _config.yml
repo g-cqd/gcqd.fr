@@ -1,0 +1,18 @@
+title: g.cqd
+author: Guillaume
+email: public@gcqd.fr
+logo: gcqd.svg
+colophon: © 2022 - Guillaume COQUARD - All Rights Reserved.
+description_tagline: Hi everyone!
+description: >- # this means to ignore newlines until "baseurl:"
+  I'm Guillaume, a Computer Science student, developer and currently learning
+  cybersecurity and artificial intelligence. Here's my blog about the things
+  I learn, discover or do every day.
+baseurl: "" # the subpath of your site, e.g. /blog
+url: "" # the base hostname & protocol for your site, e.g. http://example.com
+twitter_username: gcqd_
+github_username:  aemi-dev
+rss: RSS
+
+# Build settings
+theme: aemi
