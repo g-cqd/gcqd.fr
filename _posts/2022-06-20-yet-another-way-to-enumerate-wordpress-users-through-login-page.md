@@ -5,11 +5,22 @@ date:   2022-06-20 06:06:06 +0200
 categories: cybersecurity wordpress
 thumbnail: 2022-06-20-yet-another-way-to-enumerate-wordpress-users-through-login-page
 authors: [ "Thomas FRADE", "Guillaume COQUARD" ]
+sizes: [2100, 1080, 720, 480, 320 ]
+formats: 
+    -
+     name: "mov"
+     type: "H265"
+    -
+     name: "webm"
+     type: "webm"
+    -
+     name: "mp4"
+     type: "mp4"
 ---
 
 ## Introduction
 
-As a pentester, you surely already encountered some unsecure WordPress websites, and I bet you ran [WPScan](https://wpscan.com/wordpress-security-scanner){:target="_blank"} on it. You might have discovered vulnerable themes or plugins, obsolete WordPress versions and I guess you tried the user enumeration available through WPScan. However, WPScan may not be enough to perform a reliable user enumeration. Thomas (FRADE) and me have recently discovered a _new_ way to enumerate WordPress users through the login page ; a method to bypass most of the security protections that can be enabled on the WordPress login page apart from the HTTP Authentication to access this page of course. This is what today's post is about.
+As a pentester, you surely already encountered some unsecure WordPress websites, and I bet you ran [WPScan](https://wpscan.com/wordpress-security-scanner){:target="_blank"} on it. You might have discovered vulnerable themes or plugins, obsolete WordPress versions and I guess you tried the user enumeration available through WPScan. However, WPScan may not be enough to perform a reliable user enumeration. Thomas and I have recently discovered a _new_ way to enumerate WordPress users through the login page ; a method to bypass most of the security protections that can be enabled on the WordPress login page apart from the HTTP Authentication to access this page of course. This is what today's post is about.
 
 
 ## The State of Art
@@ -64,4 +75,52 @@ for user in $(cat "$users"); do
 done
 ```
 
+_NB: We reached out to WordPress and WPScan in order to know it they were interested in publishing the 9th method as a <abbr title="Common Vulnerabilities and Exposures">CVE®</abbr> but they were not._
+
+## See It In Action
+
+To ensure a reproducible environment, we have set up a WordPress instance through a Docker container. WordPress version used is the latest stable version as of the date of publication of this article: **6.0**. Here's the `docker-compose` script used to launch the container:
+
+```yaml
+version: "3.9"
+
+services:
+  db:
+    platform: linux/amd64
+    image: mysql:5.7
+    volumes:
+      - db_data:/var/lib/mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: somewordpress
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: wordpress
+
+  wordpress:
+    depends_on:
+      - db
+    image: wordpress:6.0
+    volumes:
+      - wordpress_data:/var/www/html
+    ports:
+      - "8600:80"
+    restart: always
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DB_NAME: wordpress
+volumes:
+  db_data: {}
+  wordpress_data: {}
+```
+
+<video autoplay loop controls width="100%">
+    {% for format in page.formats %}
+        {% for size in page.sizes %}
+            <source src="/assets/videos/{{ page.thumbnail }}/{{ format.name }}/{{ size }}p.{{ format.name }}" type="video/{{ format.type }}" media="all and (min-height: {{ size }}px)">
+        {% endfor %}
+    {% endfor %}
+</video>
 
