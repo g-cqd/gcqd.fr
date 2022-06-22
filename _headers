@@ -4,7 +4,12 @@
   Access-Control-Allow-Origin: https://gcqd.fr
   X-UA-Compatible: IE=edge
   Expires: Fri, 31 Dec 2100 23:59:59 GMT
-  Content-Security-Policy: default-src 'self' ; base-uri 'self' ; img-src 'self' ; frame-src 'self' ; media-src 'self' ; script-src 'self' ; style-src 'self' 'unsafe-inline' ; object-src 'self' ; font-src 'self' https://rsms.me https://raw.githubusercontent.com ;
-  Strict-Transport-Security: max-age=63115200; includeSubdomains; preload
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  Cross-Origin-Embedder-Policy: require-corp
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  Content-Security-Policy: default-src 'self' ; base-uri 'self' ; img-src 'self' data: ; frame-src 'self' ; media-src 'self' ; script-src 'self' 'strict-dynamic' 'unsafe-inline' ; style-src 'self' 'unsafe-inline' ; object-src 'none' ; font-src 'self' https://rsms.me/inter/font-files/ https://raw.githubusercontent.com/JetBrains/JetBrainsMono/ ; frame-ancestors 'self' ; form-action 'self' ; prefetch-src https://gcqd.fr/ https://rsms.me/inter/font-files/ https://raw.githubusercontent.com/JetBrains/JetBrainsMono/ ; worker-src 'self' ; manifest-src 'self' ; child-src 'self' ;
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+
 /assets/*
   X-Robots-Tag: noindex, nofollow, noarchive
