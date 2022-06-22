@@ -20,4 +20,4 @@ theme: aemi
 header_pages:
   - about.md
 permalink: /:short_year/:month/:day/:title
-include: ["_headers","robots.txt","favicon.ico","security.txt"]
+include: ["_headers","robots.txt","favicon.ico",".well-known/security.txt"]
