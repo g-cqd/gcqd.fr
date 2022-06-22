@@ -36,7 +36,7 @@ WPScan gathers every known methods to enumerate WordPress users which are the fo
 5. [oEmbed API](https://github.com/wpscanteam/wpscan/blob/master/app/finders/users/oembed_api.rb){:target="_blank"}
 6. [RSS Generator](https://github.com/wpscanteam/wpscan/blob/master/app/finders/users/rss_generator.rb){:target="_blank"}
 7. [WP JSON API](https://github.com/wpscanteam/wpscan/blob/master/app/finders/users/wp_json_api.rb){:target="_blank"}
-8. [YoastSEO Author Sitemap](htthttps://github.com/wpscanteam/wpscan/blob/master/app/finders/users/yoast_seo_author_sitemap.rb){:target="_blank"}
+8. [YoastSEO Author Sitemap](https://github.com/wpscanteam/wpscan/blob/master/app/finders/users/yoast_seo_author_sitemap.rb){:target="_blank"}
 
 You might have noticed that the **#4** seems close to the one we're announcing today... and it is, but it's less reliable since login error messages can be disabled or changed to prevent user enumeration. And in fact, _most of the above methods are not much reliable because it exists many ways to make these attack vectors useless_.
 
