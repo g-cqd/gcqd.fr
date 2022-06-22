@@ -2,7 +2,7 @@ source "https://rubygems.org"
 
 gem "jekyll"
 
-gem "aemi", "~> 1.0.15"
+gem "aemi", "~> 1.0.16"
 
 # Windows and JRuby does not include zoneinfo files, so bundle the tzinfo-data gem
 # and associated library.
