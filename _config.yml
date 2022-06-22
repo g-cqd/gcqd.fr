@@ -4,13 +4,13 @@ email: public@gcqd.fr
 logo: gcqd.svg
 colophon: © 2022 - All Rights Reserved.
 description_tagline: Hi everyone!
-description: >- # this means to ignore newlines until "baseurl:"
+description: >-
   I'm Guillaume, a Computer Science student, developer and currently learning
   cybersecurity and artificial intelligence. Here's my blog about the things
   I learn, discover or do every day.
 tagline: "A blog about code, cybersecurity and some other things"
-baseurl: "" # the subpath of your site, e.g. /blog
-url: "https://gcqd.fr" # the base hostname & protocol for your site, e.g. http://example.com
+baseurl: ""
+url: "https://gcqd.fr"
 twitter_username: gcqd_
 github_username:  aemi-dev
 rss: RSS
@@ -19,6 +19,5 @@ rss: RSS
 theme: aemi
 header_pages:
   - about.md
-
 permalink: /:short_year/:month/:day/:title
-include: ["_headers","robots.txt","favicon.ico"]
+include: ["_headers","robots.txt","favicon.ico","security.txt"]
