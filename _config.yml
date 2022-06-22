@@ -17,5 +17,8 @@ rss: RSS
 
 # Build settings
 theme: aemi
+header_pages:
+  - about.md
 
+permalink: /:short_year/:month/:day/:title
 include: ["_headers","robots.txt","favicon.ico"]
