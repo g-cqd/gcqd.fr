@@ -5,7 +5,7 @@ date:   2022-06-20 06:06:06 +0200
 categories: cybersecurity wordpress
 thumbnail: 2022-06-20-yet-another-way-to-enumerate-wordpress-users-through-login-page
 authors: [ "Thomas FRADE", "Guillaume COQUARD" ]
-description: "A new brand new way to enumerate WordPress users through login page that was just here for so long but nobody never noticed it."
+description: "A new way to enumerate WordPress users through login page that was just here for so long but nobody never noticed it."
 sizes: [2100, 1080, 720, 480, 320 ]
 formats: 
     -
