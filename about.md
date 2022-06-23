@@ -18,9 +18,5 @@ I’m passionate about design, interface design and photography and I like to ex
 - [Twitter](https://twitter.com/gcqd_){:target="_blank"} – what I think about what I’m working on.<br>
 - [Instagram](https://instagram.com/g.cqd){:target="_blank"} – what I share.<br>
 - [Flickr](https://www.flickr.com/photos/guizilla/albums){:target="_blank"} – what I share #2.<br>
-- [OpenSea](https://www.opensea.io/aemi){:target="_blank"} – what I try to understand the NFT world.<br>
-- [Apple Music](https://music.apple.com/fr/artist/aemi/308622885){:target="_blank"},
-[Spotify](https://open.spotify.com/artist/0oV4u1kAy5fSjbiTKBKsQh){:target="_blank"},
-[Deezer](https://www.deezer.com/fr/artist/5097181){:target="_blank"} – when I tried to be a world-widely listened artist. (About that, I’m only the author of First EP, Stop Thinking and Printemps. Other musics that may be listed on these pages are not from me and are erroneously placed there by the platform.)
 
 That’s it. Thank you for taking the time to read this.

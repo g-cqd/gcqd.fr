@@ -13,3 +13,6 @@
 
 /assets/*
   X-Robots-Tag: noindex, nofollow, noarchive
+
+/*.svg
+  Expires: Sat, 31 Dec 2022 23:59:59 GMT

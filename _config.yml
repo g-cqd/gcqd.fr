@@ -11,9 +11,6 @@ description: >-
 tagline: "A blog about code, cybersecurity and some other things"
 baseurl: ""
 url: "https://gcqd.fr"
-twitter_username: gcqd_
-github_username:  aemi-dev
-rss: RSS
 
 # Build settings
 theme: aemi
@@ -21,3 +18,4 @@ header_pages:
   - about.md
 permalink: /:short_year/:month/:day/:title
 include: ["_headers","robots.txt","favicon.ico",".well-known/security.txt"]
+exclude: ["hidden.md"]
