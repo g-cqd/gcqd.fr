@@ -3,7 +3,12 @@ layout: post
 title:  "Yet Another Way to Enumerate WordPress Users through Login Page"
 date:   2022-06-20 06:06:06 +0200
 categories: cybersecurity wordpress
-thumbnail: 2022-06-20-yet-another-way-to-enumerate-wordpress-users-through-login-page
+thumbnail: 22/06/20/yet-another-way-to-enumerate-wordpress-users-through-login-page.svg
+image:
+    path: /assets/images/thumbnails/22/06/20/yet-another-way-to-enumerate-wordpress-users-through-login-page.opengraph.jpg
+    width: 1440
+    height: 754
+    alt: "Yet Another Way to Enumerate WordPress Users through Login Page"
 authors: [ "Thomas FRADE", "Guillaume COQUARD" ]
 description: "A new way to enumerate WordPress users through login page that was just here for so long but nobody never noticed it."
 sizes: [2100, 1080, 720, 480, 320 ]
@@ -120,7 +125,7 @@ volumes:
 <video autoplay loop controls width="100%">
     {% for format in page.formats %}
         {% for size in page.sizes %}
-            <source src="/assets/videos/{{ page.thumbnail }}/{{ format.name }}/{{ size }}p.{{ format.name }}" type="video/{{ format.type }}" media="all and (min-height: {{ size }}px)">
+            <source src="/assets/videos/yet-another-way-to-enumerate-wordpress-users-through-login-page/{{ format.name }}/{{ size }}p.{{ format.name }}" type="video/{{ format.type }}" media="all and (min-height: {{ size }}px)">
         {% endfor %}
     {% endfor %}
 </video>

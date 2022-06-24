@@ -3,7 +3,12 @@ layout: post
 title:  "aemiJS, vanilla, independent but powerful"
 date:   2021-05-20 20:20:20 +0200
 categories: development
-thumbnail: 2021-05-20-aemijs-vanilla-independent-but-powerful
+thumbnail: 21/05/20/aemijs-vanilla-independent-but-powerful.svg
+image:
+    path: /assets/images/thumbnails/21/05/20/aemijs-vanilla-independent-but-powerful.opengraph.jpg
+    width: 1440
+    height: 754
+    alt: "aemiJS, vanilla, independent but powerful"
 description: "A full-featured set of vanilla JavaScript libraries for web development."
 author: "Guillaume COQUARD"
 ---

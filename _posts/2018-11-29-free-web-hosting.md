@@ -3,7 +3,12 @@ layout: post
 title:  "Free Web Hosting"
 date:   2018-11-29 11:11:11 +0200
 categories: development
-thumbnail: 2018-11-29-free-web-hosting
+thumbnail: 18/11/29/free-web-hosting.svg
+image:
+    path: /assets/images/thumbnails/18/11/29/free-web-hosting.opengraph.jpg
+    width: 1440
+    height: 754
+    alt: "Free Web Hosting"
 description: "An helpful tutorial to host your first website for free."
 author: "Guillaume COQUARD"
 ---

@@ -3,7 +3,12 @@ layout: post
 title:  "First Database with XAMPP"
 date:   2018-11-29 10:10:10 +0200
 categories: development
-thumbnail: 2018-11-29-first-database-with-xampp
+thumbnail: 18/11/29/first-database-with-xampp.svg
+image:
+    path: /assets/images/thumbnails/18/11/29/first-database-with-xampp.opengraph.jpg
+    width: 1440
+    height: 754
+    alt: "First Database with XAMPP"
 description: "A simple tutorial to set up a MySQL database with XAMPP on macOS."
 author: "Guillaume COQUARD"
 ---

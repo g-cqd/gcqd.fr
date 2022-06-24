@@ -1,21 +1,36 @@
 title: g.cqd
-author: Guillaume COQUARD
-email: public@gcqd.fr
-logo: gcqd.svg
-colophon: © 2022 - All Rights Reserved.
-description_tagline: Hi everyone!
+tagline: "A blog about code, cybersecurity and some other things"
+logo: /assets/images/logo/gcqd.svg
 description: >-
   I'm Guillaume, a Computer Science student, developer and currently learning
   cybersecurity and artificial intelligence. Here's my blog about the things
   I learn, discover or do every day.
-tagline: "A blog about code, cybersecurity and some other things"
+description_tagline: Hi everyone!
+
+author: Guillaume COQUARD
+email: public@gcqd.fr
+colophon: © 2022 - All Rights Reserved.
+social:
+  name: Guillaume COQUARD
+  links:
+    - https://www.linkedin.com/in/gcqd
+    - https://github.com/aemi-dev
+    - https://twitter.com/gcqd_
+    - https://instagram.com/g.cqd
+    - https://www.flickr.com/photos/guizilla
+    - https://gcqd.fr
+
+
 baseurl: ""
 url: "https://gcqd.fr"
 
 # Build settings
 theme: aemi
+
 header_pages:
   - about.md
+
 permalink: /:short_year/:month/:day/:title
+
 include: ["_headers","robots.txt","favicon.ico",".well-known/security.txt"]
 exclude: ["hidden.md"]

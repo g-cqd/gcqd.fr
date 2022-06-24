@@ -3,7 +3,12 @@ layout: post
 title:  "Install WordPress with XAMPP on macOS"
 date:   2021-05-19 19:19:19 +0200
 categories: development web
-thumbnail: 2021-05-19-install-wordpress-with-xampp-on-macos
+thumbnail: 21/05/19/install-wordpress-with-xampp-on-macos.svg
+image:
+    path: /assets/images/thumbnails/21/05/19/install-wordpress-with-xampp-on-macos.opengraph.jpg
+    width: 1440
+    height: 754
+    alt: "Install WordPress with XAMPP on macOS"
 description: "A complete guided tutorial to install WordPress on macOS thanks to XAMPP."
 author: "Guillaume COQUARD"
 ---

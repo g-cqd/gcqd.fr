@@ -3,7 +3,12 @@ layout: post
 title:  "Virtual Hosts with XAMPP"
 date:   2018-11-29 09:09:09 +0200
 categories: development
-thumbnail: 2018-11-29-virtual-hosts-with-xampp
+thumbnail: 18/11/29/virtual-hosts-with-xampp.svg
+image:
+    path: /assets/images/thumbnails/18/11/29/virtual-hosts-with-xampp.opengraph.jpg
+    width: 1440
+    height: 754
+    alt: "Virtual Hosts with XAMPP"
 description: "A simple tutorial to set virtual hosts with XAMPP on macOS."
 author: "Guillaume COQUARD"
 ---
