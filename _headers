@@ -1,11 +1,17 @@
 /assets/*
   X-Robots-Tag: noindex, nofollow, noarchive
 
+/favicon.ico
+  Access-Control-Allow-Origin: *
+  Cross-Origin-Resource-Policy: cross-origin
+
 /*/favicon.svg
   Access-Control-Allow-Origin: *
+  Cross-Origin-Resource-Policy: cross-origin
 
 /*.opengraph.jpg
   Access-Control-Allow-Origin: *
+  Cross-Origin-Resource-Policy: cross-origin
 
 /*.svg
   Expires: Sun, 31 Dec 2023 23:59:59 GMT
