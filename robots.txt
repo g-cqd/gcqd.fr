@@ -1,3 +1,10 @@
+User-agent: Twitterbot
+Allow: /*.opengraph.jpg
+
+User-agent: *
+Allow: /favicon.ico
+Allow: /assets/*/favicon.svg
+
 User-agent: *
 Disallow: /assets/
 
