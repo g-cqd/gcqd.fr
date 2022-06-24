@@ -125,7 +125,7 @@ volumes:
 <video autoplay loop controls width="100%">
     {% for format in page.formats %}
         {% for size in page.sizes %}
-            <source src="/assets/videos/yet-another-way-to-enumerate-wordpress-users-through-login-page/{{ format.name }}/{{ size }}p.{{ format.name }}" type="video/{{ format.type }}" media="all and (min-height: {{ size }}px)">
+            <source src="/assets/videos/22/06/20/yet-another-way-to-enumerate-wordpress-users-through-login-page/{{ format.name }}/{{ size }}p.{{ format.name }}" type="video/{{ format.type }}" media="all and (min-height: {{ size }}px)">
         {% endfor %}
     {% endfor %}
 </video>
