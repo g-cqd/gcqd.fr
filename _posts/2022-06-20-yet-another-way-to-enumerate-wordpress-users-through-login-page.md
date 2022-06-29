@@ -11,18 +11,8 @@ image:
     alt: "Yet Another Way to Enumerate WordPress Users through Login Page"
 authors: [ "Thomas FRADE", "Guillaume COQUARD" ]
 description: "A new way to enumerate WordPress users through login page that was just here for so long but nobody never noticed it."
-sizes: [2100, 1080, 720, 480, 320 ]
-formats: 
-    -
-     name: "mov"
-     type: "H265"
-    -
-     name: "webm"
-     type: "webm"
-    -
-     name: "mp4"
-     type: "mp4"
 ---
+
 
 ## Introduction
 
@@ -45,13 +35,42 @@ WPScan gathers every known methods to enumerate WordPress users which are the fo
 
 You might have noticed that the **#4** seems close to the one we're announcing today... and it is, but it's less reliable since login error messages can be disabled or changed to prevent user enumeration. And in fact, _most of the above methods are not much reliable because it exists many ways to make these attack vectors useless_.
 
-## The 9th Method
+## The 9<sup>th</sup> Method
 
 During a recent pentest audit, we were looking for login usernames and we found one. But WordPress offers to display a nickname that can be different from the raw pseudo of the user and we had to verify if the username was legit or if it was a nickname. We had plenty of method to check that, the "Forgotten Password" page for example or thanks to the classic "login message errors". We did try the latter and the website being misconfigured from a security point of view, it provided us with the information we were looking for. And that's at this specific moment Thomas discovered the 9th enumeration.
 
-When you try to log in with a bad login username, WordPress reloads the login page and erase values of both username and password fields. But when you try to log in with a correct username and a bad password, WordPress only erases the password field value.
+### What's happening here?
 
-In fact, when a correct username is provided, WordPress returns in the request's response the username as the username field value and that makes the whole enumeration easily feasible. And to prove it we have here a proof-of-concept of the 9th method:
+When you try to log in with a bad login username, WordPress reloads the login page and erase values of both username and password fields. But when you try to log in with a correct username and a bad password, WordPress only erases the password field value. Here's is a step by step illustrated explanation of the 9th method:
+
+{% include image-caption.html name="/assets/images/attached/22/06/20/Capture-PoC-1" alt="Capture 1 - WordPress Installation" %}
+
+{% include image-caption.html name="/assets/images/attached/22/06/20/Capture-PoC-2" alt="Capture 2 - First Connection Try - Using Good Login and Good Password" %}
+
+{% include image-caption.html name="/assets/images/attached/22/06/20/Capture-PoC-3" alt="Capture 3 - Connection Succeed" %}
+
+{% include image-caption.html name="/assets/images/attached/22/06/20/Capture-PoC-4" alt="Capture 4 - Current List of Users on this WordPress Instance" %}
+
+{% include image-caption.html name="/assets/images/attached/22/06/20/Capture-PoC-5" alt="Capture 5 - Second Connection Try - Using Good Login and Bad Password" %}
+
+{% include image-caption.html name="/assets/images/attached/22/06/20/Capture-PoC-6" alt="Capture 6 - Failed - We can notice username is still filled with previously set value" %}
+
+{% include image-caption.html name="/assets/images/attached/22/06/20/Capture-PoC-7" alt="Capture 7 - Failed - Checking the filled value with page source code" %}
+
+{% include image-caption.html name="/assets/images/attached/22/06/20/Capture-PoC-8" alt="Capture 8 - Third Connection Try - Using Bad Login and Bad Password" %}
+
+{% include image-caption.html name="/assets/images/attached/22/06/20/Capture-PoC-9" alt="Capture 9 - Failed - We can notice username input has been emptied this time" %}
+
+{% include image-caption.html name="/assets/images/attached/22/06/20/Capture-PoC-10" alt="Capture 10 - Failed - Checking the empty value with page source code" %}
+
+
+### Summing this Up
+
+We already knew that WordPress didn't do much to prevent this type of enumeration but we just found that it's even more intricate to WordPress Core. When a correct username is provided, WordPress even returns in the request's response the username as the username field value and that makes the whole enumeration easily feasible.
+
+### See It In Action
+
+We made a little demonstration as proof-of-concept of the 9th method:
 
 ```bash
 # Authors: Guillaume COQUARD, Thomas FRADE
@@ -82,8 +101,6 @@ done
 ```
 
 _NB: We reached out to WordPress and WPScan in order to know it they were interested in publishing the 9th method as a <abbr title="Common Vulnerabilities and Exposures">CVE®</abbr> but they were not._
-
-## See It In Action
 
 To ensure a reproducible environment, we have set up a WordPress instance through a Docker container. WordPress version used is the latest stable version as of the date of publication of this article: **6.0**. Here's the `docker-compose` script used to launch the container:
 
@@ -122,11 +139,4 @@ volumes:
   wordpress_data: {}
 ```
 
-<video autoplay loop controls width="100%">
-    {% for format in page.formats %}
-        {% for size in page.sizes %}
-            <source src="/assets/videos/22/06/20/yet-another-way-to-enumerate-wordpress-users-through-login-page/{{ format.name }}/{{ size }}p.{{ format.name }}" type="video/{{ format.type }}" media="all and (min-height: {{ size }}px)">
-        {% endfor %}
-    {% endfor %}
-</video>
-
+{% include video-caption.html name="/assets/videos/22/06/20/0/Video-PoC" alt="Screen Recording of Exploitation of 9th Method" autoplay=true muted=true controls=true loop=true %}
