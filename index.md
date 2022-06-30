@@ -4,4 +4,9 @@
 
 layout: home
 title: Blog
+image:
+    path: /assets/images/thumbnails/home.opengraph.jpg
+    width: 1440
+    height: 754
+    alt: "Blog | g.cqd"
 ---
