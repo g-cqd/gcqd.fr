@@ -11,7 +11,7 @@ image:
     height: 754
     alt: WireGuard, full power with Cloudflare WARP and NextDNS
 author: "Guillaume COQUARD"
-description: "WireGuard, full power with Cloudflare WARP and NextDNS"
+description: "How to gain full control and complete privacy over your internet traffic, for free, thanks to WireGuard, Cloudflare WARP and NextDNS."
 ---
 
 _You can skip all the prior explainations and go to the tutorial by [clicking here](#the-3rd-way-the-good-way)._
