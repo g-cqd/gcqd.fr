@@ -1,14 +1,9 @@
 User-agent: Twitterbot
-Allow: /*.opengraph.jpg
-
-User-agent: *
-Allow: /favicon.ico
-Allow: /assets/*/favicon.svg
+Allow: /assets/*.opengraph.jpg
 
 User-agent: *
 Disallow: /assets/
-
-User-agent: *
-Allow: /
+Allow: /favicon.ico
+Allow: /assets/*/favicon.svg
 
 Sitemap: https://gcqd.fr/sitemap.xml
