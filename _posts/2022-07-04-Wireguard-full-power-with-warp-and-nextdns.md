@@ -14,7 +14,13 @@ author: "Guillaume COQUARD"
 description: "How to gain full control and complete privacy over your internet traffic, for free, thanks to WireGuard, Cloudflare WARP and NextDNS."
 ---
 
+
+## Update Jul, 11th 2022
+
+I no longer recommend using 53 listening port in configuration profiles. I suggest to use 443 port. Also, on mobile devices, it appears that changing port to 443 and removing MTU line from configuration profiles make the connection more reliable. So, use 443 port for `ListenPort` field and remove `MTU` field.
+
 _You can skip all the prior explainations and go to the tutorial by [clicking here](#the-3rd-way-the-good-way)._
+
 
 ## Introduction
 
@@ -245,7 +251,10 @@ To illustrate it better, I have set my NextDNS profile to block most of the ads 
 {% include image-caption.html name="/assets/images/attached/22/07/04/Capture-Browser-3-LeMonde" caption="Comparison on lemonde.fr: Left: Enabled / Right: Disabled" %}
 {% include image-caption.html name="/assets/images/attached/22/07/04/Capture-Wireshark-1" caption="Comparison of packet traffic from/to current device: Left: Enabled / Right: Disabled" %}
 
-Your traffic is now _mostly_ private and nobody can see what you're doing on the network.
+
+## Conclusion
+
+Your traffic is now _mostly_ private and nobody can see what you're doing on the network. The cool thing is that `wgcf` tool is cross-platform, as WireGuard client is, so you can use the same WireGuard profile on all your computers but also on your mobile devices.
 
 
 
