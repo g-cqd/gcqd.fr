@@ -14,7 +14,7 @@ I also take to heart to help and support students in their life at school or uni
 I’m passionate about design, interface design and photography and I like to explore fulfilling new paths, hence the links below:
 
 - [LinkedIn](https://www.linkedin.com/in/gcqd){:target="_blank"} – what I professionally went through.<br>
-- [GitHub](https://github.com/aemi-dev){:target="_blank"} – what I am working on.<br>
+- [GitHub](https://github.com/g-cqd){:target="_blank"} – what I am working on.<br>
 - [Twitter](https://twitter.com/gcqd_){:target="_blank"} – what I think about what I’m working on.<br>
 - [Instagram](https://instagram.com/g.cqd){:target="_blank"} – what I share.<br>
 - [Flickr](https://www.flickr.com/photos/guizilla/albums){:target="_blank"} – what I share #2.<br>

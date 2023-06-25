@@ -15,7 +15,7 @@ author: "Guillaume COQUARD"
 
 ## Introduction
 
-This article depicts, after a long time away from [Aemi WordPress theme](https://github.com/aemi-dev/aemi-wp) development, **how to completely set up a local WordPress on XAMPP instance on macOS**. This checklist provides me a clean and reliable way to have it working on all my Apple computers. I suppose it needs a bit of edit to convert it to Windows or Linux. Perhaps I’ll take time to do it later.
+This article depicts, after a long time away from [Aemi WordPress theme](https://github.com/g-cqd/aemi-wp) development, **how to completely set up a local WordPress on XAMPP instance on macOS**. This checklist provides me a clean and reliable way to have it working on all my Apple computers. I suppose it needs a bit of edit to convert it to Windows or Linux. Perhaps I’ll take time to do it later.
 
 So below, you’ll find all the steps to make it work. If you have question, feel free to leave a comment.
 
