@@ -14,47 +14,47 @@
   Cross-Origin-Resource-Policy: cross-origin
 
 /*.svg
-  Expires: Sun, 31 Dec 2023 23:59:59 GMT
+  Expires: Sun, 31 Dec 2024 23:59:59 GMT
 
 /*.webm
-  Expires: Sun, 31 Dec 2023 23:59:59 GMT
+  Expires: Sun, 31 Dec 2024 23:59:59 GMT
 
 /*.webp
-  Expires: Sun, 31 Dec 2023 23:59:59 GMT
+  Expires: Sun, 31 Dec 2024 23:59:59 GMT
 
 /*.avif
-  Expires: Sun, 31 Dec 2023 23:59:59 GMT
+  Expires: Sun, 31 Dec 2024 23:59:59 GMT
 
 /*.mov
-  Expires: Sun, 31 Dec 2023 23:59:59 GMT
+  Expires: Sun, 31 Dec 2024 23:59:59 GMT
 
 /*.mp4
-  Expires: Sun, 31 Dec 2023 23:59:59 GMT
+  Expires: Sun, 31 Dec 2024 23:59:59 GMT
 
 /*.m4v
-  Expires: Sun, 31 Dec 2023 23:59:59 GMT
+  Expires: Sun, 31 Dec 2024 23:59:59 GMT
 
 /*.jpg
-  Expires: Sun, 31 Dec 2023 23:59:59 GMT
+  Expires: Sun, 31 Dec 2024 23:59:59 GMT
 
 /*.png
-  Expires: Sun, 31 Dec 2023 23:59:59 GMT
+  Expires: Sun, 31 Dec 2024 23:59:59 GMT
 
 /*.css
-  Expires: Sun, 31 Dec 2023 23:59:59 GMT
+  Expires: Sun, 31 Dec 2024 23:59:59 GMT
 
 /*.woff
-  Expires: Sun, 31 Dec 2023 23:59:59 GMT
+  Expires: Sun, 31 Dec 2024 23:59:59 GMT
 
 /*.woff2
-  Expires: Sun, 31 Dec 2023 23:59:59 GMT
+  Expires: Sun, 31 Dec 2024 23:59:59 GMT
 
 /*
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Access-Control-Allow-Origin: https://gcqd.fr
   X-UA-Compatible: IE=edge
-  Expires: Sun, 31 Dec 2023 23:59:59 GMT
+  Expires: Sun, 31 Dec 2024 23:59:59 GMT
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   Cross-Origin-Embedder-Policy: require-corp
   Cross-Origin-Opener-Policy: same-origin

@@ -1,20 +1,19 @@
 title: g.cqd
-tagline: "A blog about code, cybersecurity and some other things"
+tagline: "The place where I talk about code, software and some other things"
 logo: /assets/images/logo/gcqd.svg
 description: >-
-  I'm Guillaume, a Computer Science student, developer, cybersecurity analyst and more. Here's the place where I share about the things
-  I learn, discover or do every day.
+  I'm Guillaume, a Computer Science student, developer and more. Here's the place where I share about the things I learn, discover or do every day.
 description_tagline: Hi everyone!
 
 author: Guillaume COQUARD
 email: public@gcqd.fr
-colophon: © 2023 - All Rights Reserved.
+colophon: © 2024 - All Rights Reserved.
 social:
   name: Guillaume COQUARD
   links:
     - https://www.linkedin.com/in/gcqd
     - https://github.com/g-cqd
-    - https://twitter.com/gcqd_
+    - https://x.com/gcqd_
     - https://instagram.com/g.cqd
     - https://gcqd.fr
 
