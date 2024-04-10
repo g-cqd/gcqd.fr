@@ -1,12 +1,12 @@
 ---
 layout: post
 title:  "SUIBridge, an interface between SwiftUI & UIKit"
-date:   2023-04-04 04:04:04 +0200
+date:   2023-04-10 10:10:10 +0200
 categories: development
 tags: apple ios macos swift swiftui uikit uiview development appkit app application
 thumbnail: 24/04/04/suibridge-an-interface-between-swiftui-and-uikit.svg
 image:
-    path: /assets/images/thumbnails/24/04/04/suibridge-an-interface-between-swiftui-and-uikit.opengraph.jpg
+    path: /assets/images/thumbnails/24/10/10/suibridge-an-interface-between-swiftui-and-uikit.opengraph.jpg
     width: 1440
     height: 754
     alt: SUIBridge, an interface between SwiftUI & UIKit
@@ -195,7 +195,7 @@ In the SUIBridge package, `UIView`, the inherited class by every view of UIKit, 
 
 ### Some cool stuff
 
-Because I really want to ease the use of SUIBridge, I extended `UIView` with a few of other features.
+Because I really want to ease the use of SUIBridge, I extended `UIView` with a few other features.
 
 First, you can _call_ a view. Calling a view refers to the `.containing(...)` method below. When you call a view, you pass an escaped closure that lets you add subviews to your view directly as if you were writing SwiftUI code, but it's only about `UIView` at the moment.
 
@@ -262,7 +262,19 @@ _Right now, the builder is not able to understand SwiftUI views, but it's a futu
 
 The last thing I added to `UIView` is:
 
+```swift
+extension UIView {
+    func asView() -> Bridge {
+        .init(self)
+    }
+}
+```
+
 It makes it easy to just convert any view to a SwiftUI view explicitly without losing any meaning in the code as it could be the case if we were _calling_ the view as seen above.
+
+### One more thing...
+
+Because I plan to continue to work on the bridge, the bridge is already capable of handling `NSView`[^nsview] as well as `UIView`.
 
 ## I guess I have to conclude
 
@@ -274,19 +286,24 @@ You can find the [prototype of the bridge here](https://github.com/g-cqd/SUIBrid
 
 I also invite you to have a look at the project of Antoine van der Lee [**SwiftUIKitView**](https://github.com/AvdLee/SwiftUIKitView) which is something really close if not the same, that I discovered after having done the prototype. I used Antoine's as inspiration to improve mine and my project actually fixes problems his had and also does things that I'm not aware his is doing.
 
-On these words, I let you with a simple example of SUIBridge in use:
-
-A simple example of use in a SwiftUI context is:
+Accompanying these words, I let you with a simple example of SUIBridge in use:
 
 ```swift
 import SwiftUI
 import SUIBridge
 
 struct ContentView: View {
+
+    @State var text: String = ""
+
     var body: some View {
         VStack {
             UILabel()
-                .set( \.text, to: "Hello World!" )
+                .set(\.text, to: $text.wrappedValue)
+                .background(Color.teal)
+        }
+        .onAppear {
+            text = "Hello World"
         }
     }
 }
@@ -311,6 +328,8 @@ struct ContentView: View {
 [^viewconfiguration]: `ViewConfiguration` \| SUIBridge \| GitHub <br>[https://github.com/g-cqd/SUIBridge/blob/main/Sources/SUIBridge/ViewConfiguration.swift](https://github.com/g-cqd/SUIBridge/blob/main/Sources/SUIBridge/ViewConfiguration.swift){:target="_blank"}
 
 [^funcprog]: Functional programming - Wikipedia<br>[https://en.wikipedia.org/wiki/Functional_programming](https://en.wikipedia.org/wiki/Functional_programming){:target="_blank"}
+
+[^nsview]: `NSView` \| Apple Developer Documentation<br>[https://developer.apple.com/documentation/appkit/nsview/](https://developer.apple.com/documentation/appkit/nsview/){:target="_blank"}
 
 
 *[DMA]: Digital Markets Act
