@@ -4,9 +4,9 @@ title:  "SUIBridge, an interface between SwiftUI & UIKit"
 date:   2023-04-10 10:10:10 +0200
 categories: development
 tags: apple ios macos swift swiftui uikit uiview development appkit app application
-thumbnail: 24/10/10/suibridge-an-interface-between-swiftui-and-uikit.svg
+thumbnail: 24/04/10/suibridge-an-interface-between-swiftui-and-uikit.svg
 image:
-    path: /assets/images/thumbnails/24/10/10/suibridge-an-interface-between-swiftui-and-uikit.opengraph.jpg
+    path: /assets/images/thumbnails/24/04/10/suibridge-an-interface-between-swiftui-and-uikit.opengraph.jpg
     width: 1440
     height: 754
     alt: SUIBridge, an interface between SwiftUI & UIKit
