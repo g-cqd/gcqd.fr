@@ -274,7 +274,7 @@ It makes it easy to just convert any view to a SwiftUI view explicitly without l
 
 ### One more thing...
 
-Because I plan to continue to work on the bridge, the bridge is already capable of handling `NSView`[^nsview] as well as `UIView`.
+Because I plan to continue to work on the bridge, the bridge is already capable of handling `NSView`[^nsview] as well as `UIView`. The bridge has a basic compatibility with AppKit and works exactly the same as with UIKit. Nothing has been tested yet with it though but that could mean that it is already working for macOS application development.
 
 ## I guess I have to conclude
 
