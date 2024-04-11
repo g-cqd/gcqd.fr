@@ -15,22 +15,31 @@ description: "Why would I use UIKit if I can use SwiftUI for everything?"
 ---
 
 ## Preliminary Words
+
 By these words, I want to inform you that my Swift development journey started not that long ago and that the present article may contain inaccuracies. Feel free to put some shame on me on any social media you can find me on, but don't forget to tag me on it so I can improve my content.
+
+Also, the content itself may not be easy to understand for a beginner developer in the Swift ecosystem but I'm doing my best to provide as many resources as I can without getting too much into the details of some simple concepts. SUIBridge is geared toward iOS and macOS developers and every person who would have to deal with some legacy code or requires some old APIs to achieve complex developments in their application.
 
 ## A bit of context
 
 Everything started when I began developing a Web browser for iOS – still in development by the way. I set 3 goals starting this project:
 
-1. Use SwiftUI[^swiftui] as much as possible
-2. Be as native as possible
-3. Design the browser as flexibly yet as straightforward as possible
+1. Use **SwiftUI**[^swiftui] as much as possible
+2. Be as **native** as possible
+3. Design the browser as **flexibly** yet as **straightforward** as possible
 
-To achieve those goals on iOS, there's one thing that we can't circumvent: we have to use Apple WebKit[^webkit] APIs. It was a requirement before [Apple release changes to their applications policies](https://www.apple.com/newsroom/2024/01/apple-announces-changes-to-ios-safari-and-the-app-store-in-the-european-union/){:target="_blank"} due to European Union DMA[^dma].
-Besides this, it is also the best way to go fully native and that's exactly what I wanted to do.
+These goals are motivated by SwiftUI being convenient and fast to write, easy to develop with and that it benefits from **Xcode previews**. It's also the latest GUI framework released by Apple and the whole iOS development ecosystem is geared toward the conversion of UIKit-based applications to SwiftUI.
+
+Keeping the app as native as possible will help avoid third-party libraries and help keep the application light and safe with new features and technologies from Apple being faster and easier to implement.
+
+The third goal is something I have to take care of on another level of concern that does not really suit this article.
+
+Sticking to those goals would vastly accelerate development and increase productivity, but to achieve them on iOS, there's one thing that we can't circumvent: we have to use Apple **WebKit**[^webkit] APIs. It was a requirement before [Apple release changes to their applications policies](https://www.apple.com/newsroom/2024/01/apple-announces-changes-to-ios-safari-and-the-app-store-in-the-european-union/){:target="_blank"} due to European Union DMA[^dma].
+Besides this, it is also the best way to go fully native and that's exactly what I wanted to do as I just said.
 
 ## What problems does SUIBridge solve?
 
-Webkit, on iOS at least, is constrained to the use of `WKWebView`[^wkwebview], a UIKit[^uikit] based view – it means that the system is using "old" iOS APIs to display the web page.
+Webkit, on iOS at least, is constrained to the use of `WKWebView`[^wkwebview], a **UIKit**[^uikit] based view – it means that the system is using "old" iOS APIs to display the web page.
 
 However, UIKit-based views, to be integrated into a modern SwiftUI context, need to use a `UIViewRepresentable`[^uiviewrepresentable] conforming class and implement at least 2 methods:
 
@@ -56,11 +65,9 @@ struct Bridge: UIViewRepresentable {
 }
 ```
 
-My main concern here is that we are moving away from the SwiftUI development paradigm. By using that, we would have to utilize imperative programmation outside of our SwiftUI views to implement the actual handling of the view lifecycle through a UIKit-like structure that is compatible with `View`. Moreover, UIKit views are classes and own a lot of properties that are not usable through modifiers as in SwiftUI and this makes view configuration even less convenient.
+My main concern here is that we are moving away from the SwiftUI development paradigm. By using that, we would have to utilize _imperative programming_ outside of our SwiftUI views to implement the actual handling of the view _lifecycle_ through a UIKit-like structure that is compatible with `View`. Moreover, UIKit views are classes and own a lot of properties that are not usable through modifiers as in SwiftUI and this makes view configuration even less convenient.
 
-Therefore, **SUIBridge's essence is to close the gap between SwiftUI and UIKit paradigms**, unifying the iOS developer experience by applying declarative programming to UIKit.
-
-You could ask me why I'm doing that, and I would first answer that it is for the sake of learning but I would also add that SwiftUI is convenient and fast to write, easy to develop with and benefits from Xcode previews. These advantages vastly accelerate development and increase productivity.
+Therefore, **SUIBridge's essence is to close the gap between SwiftUI and UIKit paradigms**, unifying the iOS developer experience by applying _declarative programming_ to UIKit. Moreover, working on that bridge is a good way to deepen my knowledge of iOS and learn key concepts about the system.
 
 ## How do we bridge those paradigms?
 
@@ -77,9 +84,9 @@ After all of that said, we're starting to understand what SUIBridge should be ad
 
 ### What is exactly SUIBridge?
 
-SUIBridge is a **Swift Package** containing a `Bridge` struct, conforming to `UIViewRepresentable` protocol and a few other entities supporting it to achieve the goal.
+SUIBridge is a **Swift Package**[^swiftpkg] containing a `Bridge` struct, conforming to `UIViewRepresentable` protocol and a few other entities supporting it to achieve the goal.
 
-`Bridge` and its components rely on generics that inherit `UIView`, making the bridge compatible with all types of views.
+`Bridge` and its components rely on _generics_[^generics] that inherit `UIView`, making the bridge compatible with all types of views.
 
 Also, `Bridge` obviously and necessarily implements needed methods but it also contains cool other methods:
 
@@ -145,7 +152,7 @@ I decided to pass the view and the context to these methods to preserve the feat
 
 The actual action of setting a specific property to a value is saved as a function behind the scenes. This function is then called at every moment defined by the `step` argument.
 
-This function is part of a structure called `ViewConfiguration`[^viewconfiguration]. This structure leverages functional programming[^funcprog] to _compose_ all the functions defined by those `.set(...)` modifiers and then the bridge composes that function and calls it at the right time in the cycle. 
+This function is part of a structure called `ViewConfiguration`[^viewconfiguration]. This structure leverages functional programming[^funcprog] to _compose_ all the functions defined by those `.set(...)` methods and then the bridge uses that composed function and calls it at the right time in the cycle. 
 
 
 ```swift
@@ -224,7 +231,7 @@ extension UIView {
         return self
     }
 
-    public func callAsFunction(@SubviewBuilder subview: () -> UIView? = { nil }) -> Bridge {
+    func callAsFunction(@SubviewBuilder subview: () -> UIView? = { nil }) -> Bridge {
         if let subview = subview() {
             self.addSubview(subview)
         }
@@ -256,7 +263,7 @@ struct ContentView {
 }
 ```
 
-And that works with custom views that inherit `UIView`. The `SubviewBuilder` works (_almost_) the same way a `@ViewBuilder` would work. I let you have a look at the [documentation about the "Result Builders"](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/advancedoperators#Result-Builders){:target="_blank"} to understand this API.
+And that works with **all** (custom or not) views that inherit `UIView`. The `SubviewBuilder` works (_almost_) the same way a `@ViewBuilder` would work. I let you have a look at the [documentation about the "Result Builders"](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/advancedoperators#Result-Builders){:target="_blank"} to understand this API.
 
 _Right now, the builder is not able to understand SwiftUI views, but it's a future implementation._
 
@@ -274,19 +281,21 @@ It makes it easy to just convert any view to a SwiftUI view explicitly without l
 
 ### One more thing...
 
-Because I plan to continue to work on the bridge, the bridge is already capable of handling `NSView`[^nsview] as well as `UIView`. The bridge has a basic compatibility with AppKit and works exactly the same as with UIKit. Nothing has been tested yet with it though but that could mean that it is already working for macOS application development.
+Because I plan to continue to work on the bridge, the bridge is already capable of handling `NSView`[^nsview] as well as `UIView`. The bridge has basic compatibility with AppKit[^appkit] and works exactly the same as with UIKit. Nothing has been tested yet with it though but that could mean that it is already working for macOS application development.
 
 ## I guess I have to conclude
 
 As of today, this is the state of SUIBridge. You can [find it on GitHub](https://github.com/g-cqd/SUIBridge){:target="_blank"} and use it in Xcode as a package dependency directly.
 
+Performance has not been tested but I welcome any benchmark process idea from the community and invite you to inform me about problems related to your use of the package, feature requests, improvements,...
+
 If you have any comments or questions, find me on social media (the footer of this website contains quite enough of them) and reach out to me.
 
 You can find the [prototype of the bridge here](https://github.com/g-cqd/SUIBridgePrototype){:target="_blank"}. It does not work but it shows what I had in mind starting this project.
 
-I also invite you to have a look at the project of Antoine van der Lee [**SwiftUIKitView**](https://github.com/AvdLee/SwiftUIKitView) which is something really close if not the same, that I discovered after having done the prototype. I used Antoine's as inspiration to improve mine and my project actually fixes problems his had and also does things that I'm not aware his is doing.
+I also invite you to have a look at the project of Antoine van der Lee [**SwiftUIKitView**](https://github.com/AvdLee/SwiftUIKitView) which is something really close if not the same, that I discovered after having done the prototype. I used Antoine's as inspiration to improve mine and I noticed that his project may encounter some problems and may not work currently so I consider that SUIBridge currently fixes problems his had and also does things that I'm not aware his is doing.
 
-Accompanying these words, I let you with a simple example of SUIBridge in use:
+Accompanying these words, I'll let you with a simple example of SUIBridge in use:
 
 ```swift
 import SwiftUI
@@ -300,6 +309,7 @@ struct ContentView: View {
         VStack {
             UILabel()
                 .set(\.text, to: $text.wrappedValue)
+                .fixedSize()
                 .background(Color.teal)
         }
         .onAppear {
@@ -307,7 +317,16 @@ struct ContentView: View {
         }
     }
 }
+
+#Preview {
+    ContentView()
+}
 ```
+<div style="width:100%;max-width:480px;margin: auto;">
+
+{% include image-caption.html name="/assets/images/attached/24/04/10/Capture-1" caption="Xcode Preview of the SUIBridge use example" alt="Xcode Preview of the SUIBridge use example" %}
+
+</div>
 
 [^dma]: The Digital Markets Act: ensuring fair and open digital markets<br>[https://commission.europa.eu/.../digital-markets-act-ensuring-fair-and-open-digital-markets_en](https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/europe-fit-digital-age/digital-markets-act-ensuring-fair-and-open-digital-markets_en){:target="_blank"}
 
@@ -319,6 +338,10 @@ struct ContentView: View {
 
 [^wkwebview]: `WKWebView` \| Apple Developer Documentation<br>[https://developer.apple.com/documentation/webkit/wkwebview](https://developer.apple.com/documentation/webkit/wkwebview){:target="_blank"}
 
+[^swiftpkg]: _Swift packages are reusable components of Swift, Objective-C, Objective-C++, C, or C++ code that developers can use in their projects. They bundle source files, binaries, and resources in a way that’s easy to use in your app’s project._<br>Swift packages \| Apple Developer Documentation<br>[https://developer.apple.com/documentation/xcode/swift-packages](https://developer.apple.com/documentation/xcode/swift-packages){:target="_blank"}
+
+[^generics]: Generics \| Documentation \| Swift.org<br>[https://docs.swift.org/swift-book/documentation/the-swift-programming-language/generics/](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/generics/)
+
 [^uiviewrepresentable]: `UIViewRepresentable` \| Apple Developer Documentation<br>[https://developer.apple.com/documentation/swiftui/uiviewrepresentable](https://developer.apple.com/documentation/swiftui/uiviewrepresentable){:target="_blank"}
 
 [^referencewritablekeypath]: `ReferenceWritableKeyPath` \| Apple Developer Documentation<br>[https://developer.apple.com/documentation/swift/referencewritablekeypath](https://developer.apple.com/documentation/swift/referencewritablekeypath){:target="_blank"}
@@ -329,9 +352,12 @@ struct ContentView: View {
 
 [^funcprog]: Functional programming - Wikipedia<br>[https://en.wikipedia.org/wiki/Functional_programming](https://en.wikipedia.org/wiki/Functional_programming){:target="_blank"}
 
+[^appkit]: AppKit \| Apple Developer Documentation<br>[https://developer.apple.com/documentation/appkit](https://developer.apple.com/documentation/appkit){:target="_blank"}
+
 [^nsview]: `NSView` \| Apple Developer Documentation<br>[https://developer.apple.com/documentation/appkit/nsview/](https://developer.apple.com/documentation/appkit/nsview/){:target="_blank"}
 
 
 *[DMA]: Digital Markets Act
+*[GUI]: Graphical User Interface
 *[API]: Application Programming Interface
 *[APIs]: Application Programming Interfaces
