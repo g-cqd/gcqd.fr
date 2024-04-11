@@ -289,7 +289,7 @@ As of today, this is the state of SUIBridge. You can [find it on GitHub](https:/
 
 Performance has not been tested but I welcome any benchmark process idea from the community and invite you to inform me about problems related to your use of the package, feature requests, improvements,...
 
-If you have any comments or questions, find me on social media (the footer of this website contains quite enough of them) and reach out to me.
+If you have any comments or questions, find me on social media ([the footer of this website](#footer-social) contains quite enough of them) and reach out to me.
 
 You can find the [prototype of the bridge here](https://github.com/g-cqd/SUIBridgePrototype){:target="_blank"}. It does not work but it shows what I had in mind starting this project.
 
