@@ -9,7 +9,7 @@ image:
     width: 1440
     height: 754
     alt: "Yet Another Way to Enumerate WordPress Users through Login Page"
-authors: [ "Thomas FRADE", "Guillaume Coquard" ]
+authors: [ "Thomas Frade", "Guillaume Coquard" ]
 description: "A new way to enumerate WordPress users through login page that was just here for so long but nobody never noticed it."
 ---
 
@@ -73,7 +73,7 @@ We already knew that WordPress didn't do much to prevent this type of enumeratio
 We made a little demonstration as proof-of-concept of the 9th method:
 
 ```bash
-# Authors: Guillaume Coquard, Thomas FRADE
+# Authors: Guillaume Coquard, Thomas Frade
 
 url=$1      # Target URL
 users=$2    # Username list files
