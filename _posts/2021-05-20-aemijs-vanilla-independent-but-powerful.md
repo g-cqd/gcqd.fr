@@ -10,7 +10,7 @@ image:
     height: 754
     alt: "aemiJS, vanilla, independent but powerful"
 description: "A full-featured set of vanilla JavaScript libraries for web development."
-author: "Guillaume COQUARD"
+author: "Guillaume Coquard"
 ---
 
 ## Introduction

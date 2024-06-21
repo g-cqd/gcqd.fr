@@ -10,7 +10,7 @@ image:
     height: 754
     alt: "First Database with XAMPP"
 description: "A simple tutorial to set up a MySQL database with XAMPP on macOS."
-author: "Guillaume COQUARD"
+author: "Guillaume Coquard"
 ---
 
 

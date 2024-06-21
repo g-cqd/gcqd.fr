@@ -10,7 +10,7 @@ image:
     width: 1440
     height: 754
     alt: WireGuard, full power with Cloudflare WARP and NextDNS
-author: "Guillaume COQUARD"
+author: "Guillaume Coquard"
 description: "How to gain full control and complete privacy over your internet traffic, for free, thanks to WireGuard, Cloudflare WARP and NextDNS."
 ---
 
@@ -86,7 +86,7 @@ Now, the only thing you have to do is to use NextDNS official client application
 ```bash
 #!/bin/zsh
 
-# Author: Guillaume COQUARD
+# Author: Guillaume Coquard
 # This script only accepts "on" or "off" as argument.
 
 WAPR_CLI_DIR="/usr/local/bin"
@@ -142,7 +142,7 @@ You can also check the proxy status for every interface with:
 ```bash
 #!/bin/zsh
 
-# Author: Guillaume COQUARD
+# Author: Guillaume Coquard
 
 # Get proxy status for every interfaces
 for interface in "$(sudo networksetup -listallnetworkservices | grep -v "*")"; do

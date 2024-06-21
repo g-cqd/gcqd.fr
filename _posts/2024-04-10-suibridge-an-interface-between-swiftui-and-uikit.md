@@ -10,7 +10,7 @@ image:
     width: 1440
     height: 754
     alt: SUIBridge, an interface between SwiftUI & UIKit
-author: "Guillaume COQUARD"
+author: "Guillaume Coquard"
 description: "SUIBridge is a Swift Package aimed to close the gap between SwiftUI and UIKit paradigms, unifying the iOS developer experience by applying declarative programming to UIKit."
 ---
 

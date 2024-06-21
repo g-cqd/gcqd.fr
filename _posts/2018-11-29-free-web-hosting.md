@@ -10,7 +10,7 @@ image:
     height: 754
     alt: "Free Web Hosting"
 description: "An helpful tutorial to host your first website for free."
-author: "Guillaume COQUARD"
+author: "Guillaume Coquard"
 ---
 
 

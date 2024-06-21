@@ -10,7 +10,7 @@ image:
     height: 754
     alt: "Install WordPress with XAMPP on macOS"
 description: "A complete guided tutorial to install WordPress on macOS thanks to XAMPP."
-author: "Guillaume COQUARD"
+author: "Guillaume Coquard"
 ---
 
 ## Introduction
