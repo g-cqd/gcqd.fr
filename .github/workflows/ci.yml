@@ -34,10 +34,13 @@ jobs:
       - name: Install Python font deps
         run: python3 -m pip install --upgrade -r requirements.txt
 
-      - name: Full build (Jekyll + thin SF Pro + JetBrains Mono)
-        run: bin/build.sh
+      - name: Full build (Jekyll auto-thins fonts via _plugins/font_thinner.rb)
+        run: bundle exec jekyll build
         env:
           JEKYLL_ENV: production
+
+      - name: Postbuild structural check
+        run: bin/postbuild-check.sh
 
       - name: HTMLProofer
         run: |
