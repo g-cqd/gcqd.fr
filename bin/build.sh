@@ -29,7 +29,7 @@ JEKYLL_ENV="${JEKYLL_ENV:-production}" bundle exec jekyll build
 step "install Python font-subset deps"
 # Use --user so we don't need root on Cloudflare's build container.
 # `--quiet` silences pip's regular noise but errors still bubble up.
-python3 -m pip install --user --quiet --disable-pip-version-check fonttools brotli
+python3 -m pip install --user --quiet --disable-pip-version-check -r "$PROJECT_ROOT/requirements.txt"
 
 step "thin SF Pro + JetBrains Mono into _site/assets/font-files/"
 python3 "$SCRIPT_DIR/subset-fonts.py" --site "$PROJECT_ROOT/_site"

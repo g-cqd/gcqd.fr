@@ -1,0 +1,5 @@
+# Python dependencies used by bin/subset-fonts.py at build time.
+# `bin/build.sh` installs these with `pip install --user` on Cloudflare
+# Pages; CI installs them once and caches via actions/setup-python.
+fonttools>=4.55
+brotli>=1.1
