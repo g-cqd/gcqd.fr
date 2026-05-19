@@ -1,4 +1,5 @@
 Contact: mailto:security@gcqd.fr
-Expires: 2099-12-31T22:59:00.000Z
+Expires: 2027-01-01T00:00:00.000Z
 Preferred-Languages: en, fr
+Canonical: https://gcqd.fr/.well-known/security.txt
 Canonical: https://gcqd.fr/security.txt

@@ -28,7 +28,7 @@ To do, let’s follow these instructions :
 
 Add to the end of file : KEEP LOCALHOST LINES
 
-```plain
+```
 127.0.0.1	domainNameofYourFirstSite
 127.0.0.1	domainNameofYourSecondSite
 
@@ -40,7 +40,7 @@ Add to the end of file : KEEP LOCALHOST LINES
 Second, you need to edit `/Applications/XAMPP/xamppfiles/etc/extra/httpd-vhosts.conf`  
 You should see something like this :
 
-```conf
+```apache
 <VirtualHost *:80>
 	ServerAdmin webmaster@dummy-host.example.com
 	DocumentRoot "/Applications/XAMPP/xamppfiles/docs/dummy-host.example.com"
@@ -51,7 +51,7 @@ You should see something like this :
 </VirtualHost>
 ```
 
-```conf
+```apache
 <VirtualHost *:80>
 	ServerAdmin webmaster@dummy-host2.example.com
 	DocumentRoot "/Applications/XAMPP/xamppfiles/docs/dummy-host2.example.com"
@@ -63,7 +63,7 @@ You should see something like this :
 
 We have to save original way of working, so change the first on to get :
 
-```conf
+```apache
 <VirtualHost *:80>
 	ServerName localhost
 	DocumentRoot "/Applications/XAMPP/xamppfiles/htdocs"
@@ -78,7 +78,7 @@ We have to save original way of working, so change the first on to get :
 
 Then you can add any different hosts by this way :
 
-```conf
+```apache
 <VirtualHost *:80>
 	ServerName DomainNameofYourSite
 	DocumentRoot "PathToYourSiteFiles"
@@ -96,14 +96,14 @@ Thirdly, edit `/Applications/XAMPP/xamppfiles/etc/httpd.conf` and uncomment (rem
 
 Then, you have to change User which run server at :
 
-```conf
+```apache
 User deamon
 Group deamon
 ```
 
 to
 
-```conf
+```apache
 User yourSessionUsername
 Group deamon
 ```

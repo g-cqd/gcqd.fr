@@ -139,7 +139,7 @@ mkcert --cert-file "/path/to/.ssl/cert.pem" --key-file "/path/to/.ssl/key.pem" "
 - Go to `/Applications/XAMPP/xamppfiles/etc/extra`.
 - Edit `httpd-vhosts.conf`, add:
 
-```conf
+```apache
 <VirtualHost *:80>
     ServerName your.domain
     DocumentRoot "/path/to/your/wordpress/installation"
@@ -153,7 +153,7 @@ mkcert --cert-file "/path/to/.ssl/cert.pem" --key-file "/path/to/.ssl/key.pem" "
 
 - Edit `httpd-ssl.conf`, add:
 
-```conf
+```apache
 <VirtualHost *:443>
     ServerName your.domain
     DocumentRoot "/path/to/your/wordpress/installation"
