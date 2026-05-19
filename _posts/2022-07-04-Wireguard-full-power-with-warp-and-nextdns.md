@@ -171,7 +171,7 @@ You just have to:
 
 
 
-```toml
+```ini
 [Interface]
 PrivateKey = [base64-encoded-private-key]
 Address = 172.16.0.2/32
@@ -202,7 +202,7 @@ For the remaining steps we need to use a WireGuard client and to do so we'll use
 
 Then you add your custom NextDNS IP addresses as shown below:
 
-```toml
+```ini
 [Interface]
 PrivateKey = [base64-encoded-private-key]
 Address = 172.16.0.2/32
@@ -221,7 +221,7 @@ Endpoint = engage.cloudflareclient.com:2408
 
 Once everything is set up, you should not see any red-underlined text. I also recommend adding standard listening port in the "Interface" configuration block:
 
-```toml
+```ini
 [Interface]
 ...
 ListenPort = 53
