@@ -100,6 +100,7 @@ jobs:
         with:
           name: dist-${{ github.sha }}
           path: dist
+          include-hidden-files: true
           retention-days: 7
 
   deploy:
@@ -113,6 +114,15 @@ jobs:
         with:
           name: dist-${{ github.sha }}
           path: dist
+
+      - name: Verify hidden discovery files survived artifact transfer
+        run: |
+          test -f dist/.well-known/api-catalog
+          test -f dist/.well-known/mcp/server-card.json
+          test -f dist/.well-known/agent-skills/index.json
+          test -f dist/.well-known/ai-catalog.json
+          test -f dist/.well-known/security.txt
+          test -f dist/_worker.js
 
       - name: Deploy dist/ to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
