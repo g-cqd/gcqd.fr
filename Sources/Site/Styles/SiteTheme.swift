@@ -116,7 +116,6 @@ enum SiteTheme {
                     .rule(.class(SiteClasses.card)) {
                         .set(SiteVars.pad, #cssLength("1rem"))
                             .set(SiteVars.capsule, #cssLength("4px"))
-                            .set(SiteVars.capsuleGap, #cssLength("0.75rem"))
                             .set(SiteVars.hug, #cssLength("8px"))
                             .set(SiteVars.cardR, .calc(.var(SiteVars.hug) + .var(SiteVars.capsule) / 2 + .px(1)))
                             .position(.relative)
@@ -137,11 +136,29 @@ enum SiteTheme {
                             .child(.not(.class(SiteClasses.spark))) { .position(.relative).zIndex(1) }
                         squircleRadius(.calc(.var(SiteVars.cardR) * 1.28))
                     }
+                    .rule(.class(SiteClasses.cardTop)) {
+                        spaceBetweenRow(gap: .var(ThemeVars.space2))
+                    }
                     .rule(.class(SiteClasses.owner)) {
                         .fontSize(.rem(0.8125))
                             .letterSpacing(.var(ThemeVars.trackSmall))
                             .color(.var(ThemeVars.muted))
                             .lineHeight(.unitless(1.2))
+                    }
+                    .rule(.class(SiteClasses.stars)) {
+                        .display(.inlineFlex)
+                            .alignItems(.baseline)
+                            .gap(.em(0.24))
+                            .fontSize(.rem(0.8125))
+                            .letterSpacing(.var(ThemeVars.trackSmall))
+                            .fontVariantNumeric(.tabularNums)
+                            .color(.var(ThemeVars.muted))
+                            .lineHeight(.unitless(1.2))
+                            .descendant(.class(SiteClasses.sym)) {
+                                .height(.em(0.78))
+                                    .margin(.inlineStart, .zero)
+                                    .verticalAlign(.em(-0.04))
+                            }
                     }
                     .rule(.class(SiteClasses.repo)) {
                         .fontFamily(.var(ThemeVars.fontDisplay))
@@ -157,28 +174,16 @@ enum SiteTheme {
                             .lineHeight(.unitless(1.45))
                     }
                     .rule(.class(SiteClasses.facts)) {
-                        metaFlexBaseline
-                        CSSRuleItem.margin(.blockStart, .auto)
+                        .display(.block)
+                            .margin(.blockStart, .auto)
                             .padding(.blockStart, .var(ThemeVars.space3))
                             .position(.relative)
                             .zIndex(1)
-                            .gap(.rem(0.2), .rem(0.75))
                             .fontSize(.rem(0.75))
                             .letterSpacing(.var(ThemeVars.trackSmall))
+                            .color(.var(ThemeVars.muted))
+                            .fontVariantNumeric(.tabularNums)
                             .descendant(.element("b")) { .color(.var(ThemeVars.fg)).fontWeight(.medium) }
-                    }
-                    .rule(.class(SiteClasses.stars)) {
-                        .display(.inlineFlex)
-                            .alignItems(.center)
-                            .gap(.em(0.28))
-                            .color(.var(ThemeVars.fg))
-                            .fontWeight(.medium)
-                            .descendant(.class(SiteClasses.sym)) {
-                                .height(.em(0.92))
-                                    .margin(.inlineStart, .zero)
-                                    .verticalAlign(.zero)
-                                    .color(.var(ThemeVars.muted))
-                            }
                     }
                     .rule(.class(SiteClasses.mono)) {
                         .fontFamily(.var(ThemeVars.fontMono))
@@ -192,10 +197,7 @@ enum SiteTheme {
                             .inset(.inline, .zero)
                             .width(.percent(100))
                             .maxWidth(.none)
-                            .inset(
-                                .blockEnd,
-                                .calc(.var(SiteVars.hug) + .var(SiteVars.capsule) + .var(SiteVars.capsuleGap) / 2)
-                            )
+                            .inset(.blockEnd, .calc(.var(SiteVars.hug) + .var(SiteVars.capsule)))
                             .height(.rem(2.75))
                             .color(.var(ThemeVars.rule))
                             .pointerEvents(.none)
@@ -211,7 +213,7 @@ enum SiteTheme {
                             .width(.calc(.percent(100) + 2 * (.var(SiteVars.pad) - .var(SiteVars.hug))))
                             .maxWidth(.none)
                             .height(.var(SiteVars.capsule))
-                            .margin(.blockStart, .var(SiteVars.capsuleGap))
+                            .margin(.blockStart, .zero)
                             .margin(.inline, .calc(.var(SiteVars.hug) - .var(SiteVars.pad)))
                             .borderRadius(.px(999))
                             .overflow(.clip)

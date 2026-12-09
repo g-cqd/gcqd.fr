@@ -16,26 +16,26 @@ struct ProjectCard: ScopedView {
             href: "https://github.com/\(repo.owner)/\(repo.name)",
             classes: .class(SiteClasses.card)
         ) {
-            HTMLInteractiveSafe.span(classes: .class(SiteClasses.owner)) { repo.owner }
+            HTMLInteractiveSafe.span(classes: .class(SiteClasses.cardTop)) {
+                HTMLInteractiveSafe.span(classes: .class(SiteClasses.owner)) { repo.owner }
+                HTMLInteractiveSafe.span(classes: .class(SiteClasses.stars)) {
+                    HTMLInteractiveSafe.symbol("star.fill")
+                    Text(stars, format: .number)
+                }
+            }
             HTMLInteractiveSafe.span(classes: .class(SiteClasses.repo)) { repo.name }
             HTMLInteractiveSafe.span(classes: .class(SiteClasses.about)) { repo.description }
             if let spark = sparklineSVG(weekly: weekly) {
                 HTMLInteractiveSafe.svg(spark)
             }
-            HTMLInteractiveSafe.span(classes: .class(SiteClasses.facts)) {
-                HTMLInteractiveSafe.span(classes: .class(SiteClasses.stars)) {
-                    HTMLInteractiveSafe.symbol("star.fill")
-                    Text(stars, format: .number)
-                }
-                if commits > 0 {
-                    let full = L10n.string(.commitsYear(Int64(commits)), locale: locale)
-                    let token = "\(commits)"
-                    let parts = full.components(separatedBy: token)
-                    HTMLInteractiveSafe.span {
-                        if let before = parts.first, !before.isEmpty { before }
-                        HTMLInteractiveSafe.b { Text(commits, format: .number) }
-                        if parts.count > 1 { parts.dropFirst().joined(separator: token) }
-                    }
+            if commits > 0 {
+                let full = L10n.string(.commitsYear(Int64(commits)), locale: locale)
+                let token = "\(commits)"
+                let parts = full.components(separatedBy: token)
+                HTMLInteractiveSafe.span(classes: .class(SiteClasses.facts)) {
+                    if let before = parts.first, !before.isEmpty { before }
+                    HTMLInteractiveSafe.b { Text(commits, format: .number) }
+                    if parts.count > 1 { parts.dropFirst().joined(separator: token) }
                 }
             }
             if let cap = capsuleSVG(languages: repo.languages) {

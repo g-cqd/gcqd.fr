@@ -10,6 +10,7 @@ internal import Esperluette
     "rail-wrap",
     "rail-head",
     "card",
+    "card-top",
     "owner",
     "repo",
     "about",
@@ -30,6 +31,5 @@ enum SiteVars {
     static let pad = CSSVariable<CSSLength>(#cssVar("--pad"))
     static let hug = CSSVariable<CSSLength>(#cssVar("--hug"))
     static let capsule = CSSVariable<CSSLength>(#cssVar("--capsule"))
-    static let capsuleGap = CSSVariable<CSSLength>(#cssVar("--capsule-gap"))
     static let cardR = CSSVariable<CSSLength>(#cssVar("--card-r"))
 }
