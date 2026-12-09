@@ -31,19 +31,22 @@ struct CVLabeledRow: Sendable {
     let detail: String
     let trailing: String?
     let trailingClasses: ClassList
+    let languagePills: [String]
 
     init(
         label: String,
         url: String? = nil,
         detail: String,
         trailing: String? = nil,
-        trailingClasses: ClassList = .class(CVClasses.when)
+        trailingClasses: ClassList = .class(CVClasses.when),
+        languagePills: [String] = []
     ) {
         self.label = label
         self.url = url
         self.detail = detail
         self.trailing = trailing
         self.trailingClasses = trailingClasses
+        self.languagePills = languagePills
     }
 }
 
@@ -147,7 +150,22 @@ enum SitePageHelpers {
                             " "
                             HTMLPhrasing.span(classes: .class(CVClasses.v)) { row.detail }
                         }
-                        if let trailing = row.trailing {
+                        if !row.languagePills.isEmpty {
+                            HTMLFlow.span(classes: .class(SiteClasses.langPills)) {
+                                for lang in row.languagePills {
+                                    HTMLPhrasing.span(classes: .class(SiteClasses.langPill)) {
+                                        HTMLPhrasing.span(
+                                            classes: ClassList([
+                                                .cssClass(SiteClasses.langDot),
+                                                .cssClass(SiteClasses.languageColorClass(lang))
+                                            ]),
+                                            .ariaHidden()
+                                        ) {}
+                                        lang
+                                    }
+                                }
+                            }
+                        } else if let trailing = row.trailing {
                             HTMLFlow.span(classes: row.trailingClasses) { trailing }
                         }
                     }

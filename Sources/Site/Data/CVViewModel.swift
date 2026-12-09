@@ -93,12 +93,14 @@ struct CVViewModel: Sendable {
         skills = cv.skills.map { CVLabeledRow(label: $0.key.text(locale), detail: $0.value.text(locale)) }
         openSource = site.cvProjects.compactMap { key in
             guard let repo = repos[key] else { return nil }
+            let langs = Self.primaryLanguages(repo.languages)
             return CVLabeledRow(
                 label: repo.name,
                 url: "https://github.com/\(repo.owner)/\(repo.name)",
                 detail: site.shortDescriptions[key]?.text(locale) ?? repo.description,
-                trailing: repo.release,
-                trailingClasses: [CVClasses.when, SiteClasses.mono]
+                trailing: langs.isEmpty ? repo.release : langs.joined(separator: ", "),
+                trailingClasses: [CVClasses.when],
+                languagePills: ats ? [] : langs
             )
         }
         awards = cv.awards.map {
@@ -111,6 +113,14 @@ struct CVViewModel: Sendable {
     }
 
     func label(_ resource: LocalizedResource) -> String { L10n.string(resource, locale: locale) }
+
+    private static func primaryLanguages(_ languages: [String: Int]) -> [String] {
+        let total = Double(max(1, languages.values.reduce(0, +)))
+        let ordered = languages.sorted { $0.value > $1.value }
+        let prominent = ordered.filter { Double($0.value) / total >= 0.08 }.prefix(3).map(\.key)
+        if !prominent.isEmpty { return Array(prominent) }
+        return ordered.first.map { [$0.key] } ?? []
+    }
 
     var phoneTelURL: String {
         "tel:" + phone.filter { $0 == "+" || $0.isASCII && $0.isNumber }

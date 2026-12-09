@@ -20,6 +20,19 @@ enum SiteTheme {
         CSSRuleItem.fontSize(.rem(0.8125)).color(.var(ThemeVars.muted))
     }
 
+    static var squircleRowSurface: CSSRuleItem {
+        CSSRuleItem.borderRadius(.px(10))
+            .transition("background-color", .ms(150), .ease)
+            .supports(.supportsCornerShape(.squircle)) {
+                .cornerShape(.superellipse(1.65)).borderRadius(.px(13))
+            }
+            .media(.raw("(hover:hover)")) {
+                .hover {
+                    .custom("background-color", "color-mix(in oklab,var(--fg) 6.5%,transparent)")
+                }
+            }
+    }
+
     static var mutedHoverLink: CSSRuleItem {
         CSSRuleItem.textDecoration(.none)
             .transition("color", .ms(140), .ease)
@@ -55,6 +68,13 @@ enum SiteTheme {
         }
     }
 
+    static func flexWrapCenter(gapBlock: CSSLength, gapInline: CSSLength) -> CSSRuleItem {
+        CSSRuleItem.display(.flex)
+            .flexWrap(.wrap)
+            .alignItems(.center)
+            .gap(gapBlock, gapInline)
+    }
+
     static func spaceBetweenRow(gap: CSSLength) -> CSSRuleItem {
         CSSRuleItem.display(.flex)
             .justifyContent(.spaceBetween)
@@ -63,7 +83,8 @@ enum SiteTheme {
     }
 
     static var styleSheet: AemiCSS.StyleSheet {
-        ThemeStyleSheet.base + homeAndLedger + CVStyles.sheet + ArticleStyles.sheet + TouchPrintStyles.sheet
+        ThemeStyleSheet.base + homeAndLedger + CardLayoutStyles.sheet + CVStyles.sheet + ArticleStyles.sheet
+            + TouchPrintStyles.sheet
     }
 
     private static var homeAndLedger: AemiCSS.StyleSheet {
@@ -87,11 +108,23 @@ enum SiteTheme {
                     }
                     .rule(.class(SiteClasses.railWrap)) { .margin(.blockEnd, .var(ThemeVars.space6)) }
                     .rule(.class(SiteClasses.railHead)) {
-                        spaceBetweenRow(gap: .var(ThemeVars.space4))
-                        CSSRuleItem.descendant(.element("a")) {
-                            CSSRuleItem.fontSize(.rem(0.8125)).color(.var(ThemeVars.muted))
-                            mutedHoverLink
-                        }
+                        flexWrapCenter(gapBlock: .var(ThemeVars.space2), gapInline: .var(ThemeVars.space4))
+                        CSSRuleItem.justifyContent(.spaceBetween)
+                            .margin(.blockEnd, .var(ThemeVars.space2))
+                            .child(.element("h2")) {
+                                .fontSize(.rem(0.9375))
+                                    .fontWeight(.regular)
+                                    .color(.var(ThemeVars.muted))
+                                    .whiteSpace(.nowrap)
+                            }
+                            .descendant(.element("a")) {
+                                CSSRuleItem.display(.inlineFlex)
+                                    .alignItems(.center)
+                                    .whiteSpace(.nowrap)
+                                    .fontSize(.rem(0.8125))
+                                    .color(.var(ThemeVars.muted))
+                                mutedHoverLink
+                            }
                     }
                     .rule(.class(ThemeClasses.railTrack)) {
                         .display(.flex)
@@ -107,7 +140,6 @@ enum SiteTheme {
                                 )
                                 .scrollSnapAlign(.start)
                                 .display(.flex)
-                                .lastChild { .scrollSnapAlign(.end) }
                             }
                     }
                     .rule(.class(SiteClasses.card)) {
@@ -205,28 +237,30 @@ enum SiteTheme {
                             )
                     }
                     .rule(.class(SiteClasses.capsule), preserved: true) {
-                        .display(.block)
+                        .display(.flex)
+                            .gap(.px(1.5))
                             .width(.calc(.percent(100) + 2 * (.var(SiteVars.pad) - .var(SiteVars.hug))))
                             .maxWidth(.none)
                             .height(.var(SiteVars.capsule))
                             .margin(.blockStart, .zero)
                             .margin(.inline, .calc(.var(SiteVars.hug) - .var(SiteVars.pad)))
-                            .borderRadius(.px(999))
-                            .overflow(.clip)
                             .flexNone()
                     }
                     .rule(.class(SiteClasses.row)) {
-                        .position(.relative)
+                        SiteTheme.squircleRowSurface
+                        CSSRuleItem.position(.relative)
+                            .zIndex(0)
                             .display(.grid)
                             .gridTemplateColumns(.length(.auto), .minmax(.zero, .fr(1)), .length(.auto))
                             .alignItems(.baseline)
                             .gap(.column, .var(ThemeVars.space2))
-                            .padding(.block, .rem(0.3))
-                            .firstChild { .padding(.blockStart, .zero) }
+                            .padding(.block, .rem(0.36))
+                            .padding(.inline, .rem(0.55))
+                            .margin(.inline, .rem(-0.55))
                             .child(.element("a")) {
                                 CSSRuleItem.fontWeight(.medium)
-                                hoverRevealUnderline
-                                CSSRuleItem.hover { .textDecorationColor(.var(ThemeVars.faint)) }
+                                    .textDecoration(.none)
+                                    .after { .content(.string("")).position(.absolute).inset(.zero) }
                             }
                     }
                     .rule(.class(SiteClasses.desc)) {

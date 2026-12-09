@@ -34,12 +34,9 @@ enum TouchPrintStyles {
         AemiCSS.StyleSheet {
             .layer(.touch) {
                 .media(touchQuery) {
-                    .rule(.class(ThemeClasses.page)) { .paddingBlock(.var(ThemeVars.space5), .var(ThemeVars.space7)) }
-                        .rule(.class(ThemeClasses.masthead)) {
-                            .alignItems(.center)
-                                .flexWrap(.wrap)
-                                .gap(.column, .var(ThemeVars.space3))
-                                .gap(.row, .rem(0.25))
+                    .rule(.class(ThemeClasses.page)) { .paddingBlock(.zero, .var(ThemeVars.space7)) }
+                        .rule(.class(ProgressiveBlur.mastheadInner)) {
+                            SiteTheme.flexWrapCenter(gapBlock: .rem(0.25), gapInline: .var(ThemeVars.space3))
                         }
                         .rule(.class(ThemeClasses.brand)) {
                             touchInlineLink
@@ -66,6 +63,9 @@ enum TouchPrintStyles {
                                 .gridTemplateColumns(.minmax(.zero, .fr(1)), .length(.auto))
                                 .gap(.row, .rem(0.1))
                                 .padding(.block, .rem(0.6))
+                                .padding(.inline, .zero)
+                                .margin(.inline, .zero)
+                                .borderRadius(.zero)
                                 .adjacentSibling(.class(SiteClasses.row)) {
                                     .border(.blockStart, .px(1), .solid, .var(ThemeVars.rule))
                                 }
@@ -112,6 +112,9 @@ enum TouchPrintStyles {
                             .gridTemplateColumns(.length(.fr(1))).gap(.row, .rem(0.1))
                         }
                         .rule(.class(CVClasses.when)) { .order(-1).fontSize(.rem(0.8125)) }
+                        .rule(.class(SiteClasses.langPills)) {
+                            .justifyContent(.start).margin(.blockStart, .rem(0.3))
+                        }
                         .rule(.class(CVClasses.cvTitle) >> .element("span")) { .display(.block) }
                         .rule(.class(CVClasses.cvTitle) >> .element("span").before) { .content(.none) }
                         .rule(.class(CVClasses.named)) {

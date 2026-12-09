@@ -14,6 +14,19 @@ struct HomePage: Page {
         )
     }
 
+    private struct LayoutModeOption {
+        let id: String
+        let symbol: String
+        let label: LocalizedResource
+        let isDefault: Bool
+    }
+
+    private static let layoutModes: [LayoutModeOption] = [
+        LayoutModeOption(id: "now-rail", symbol: "rectangle", label: .layoutCarousel, isDefault: true),
+        LayoutModeOption(id: "now-grid", symbol: "rectangle.grid.2x2", label: .layoutGrid, isDefault: false),
+        LayoutModeOption(id: "now-list", symbol: "rectangle.grid.1x3", label: .layoutList, isDefault: false)
+    ]
+
     var body: some View {
         let isFR = locale.languageCode == "fr"
         let site = SiteContent.shared
@@ -36,11 +49,46 @@ struct HomePage: Page {
             HTMLFlow.p(classes: .class(SiteClasses.lede)) { Text(.bioMain) }
 
             HTMLFlow.section(classes: .class(SiteClasses.railWrap), .aria(.labelledby, "now")) {
+                HTMLFlow.forEach(Self.layoutModes) { mode in
+                    if mode.isDefault {
+                        HTMLFlow.input(
+                            .type("radio"),
+                            .custom("name", "now-layout"),
+                            .id(mode.id),
+                            .custom("checked"),
+                            .data("markdown", "skip")
+                        )
+                    } else {
+                        HTMLFlow.input(
+                            .type("radio"),
+                            .custom("name", "now-layout"),
+                            .id(mode.id),
+                            .data("markdown", "skip")
+                        )
+                    }
+                }
                 HTMLFlow.div(classes: .class(SiteClasses.railHead)) {
                     HTMLFlow.h2(id: "now") { Text(.secNow) }
-                    HTMLFlow.a(href: "https://github.com/g-cqd") {
-                        Text(.actionAllGithub)
-                        HTMLInteractiveSafe.symbol("arrow.right")
+                    HTMLFlow.div(classes: .class(SiteClasses.railActions)) {
+                        HTMLFlow.div(
+                            classes: .class(SiteClasses.layoutSwitch),
+                            .custom("role", "group"),
+                            .aria(.label, .localized(.layoutSwitcher)),
+                            .data("markdown", "skip")
+                        ) {
+                            HTMLFlow.forEach(Self.layoutModes) { mode in
+                                HTMLFlow.label(.for(mode.id), .title(.localized(mode.label))) {
+                                    HTMLInteractiveSafe.symbol(mode.symbol)
+                                    HTMLInteractiveSafe.span(classes: .class(SiteClasses.visuallyHidden)) {
+                                        Text(mode.label)
+                                    }
+                                }
+                            }
+                        }
+                        HTMLFlow.a(href: "https://github.com/g-cqd") {
+                            Text(.actionAllGithub)
+                            HTMLInteractiveSafe.symbol("arrow.right")
+                        }
                     }
                 }
                 SiteScrollRail(label: .localized(.secNow)) {

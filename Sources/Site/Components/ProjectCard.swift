@@ -2,7 +2,7 @@ internal import Esperluette
 internal import Foundation
 
 /// Typed GitHub preview card with Fritsch–Carlson monotone spline (`SVGNode`), star count,
-/// Foundation locale-formatted bold commit count, and hugged SVG language capsule.
+/// Foundation locale-formatted bold commit count, and pure HTML/CSS 1:1 min-width segmented language capsule.
 struct ProjectCard: ScopedView {
     let repo: GitHubRepo
 
@@ -11,6 +11,7 @@ struct ProjectCard: ScopedView {
         let weekly = repo.weekly ?? []
         let commits = weekly.reduce(0, +)
         let stars = repo.stars ?? 0
+        let segments = languageSegments(from: repo.languages)
 
         return HTMLFlow.a(
             href: "https://github.com/\(repo.owner)/\(repo.name)",
@@ -40,8 +41,18 @@ struct ProjectCard: ScopedView {
                     if parts.count > 1 { parts.dropFirst().joined(separator: token) }
                 }
             }
-            if let cap = capsuleSVG(languages: repo.languages) {
-                HTMLInteractiveSafe.svg(cap)
+            if !segments.isEmpty {
+                HTMLInteractiveSafe.span(classes: .class(SiteClasses.capsule), .ariaHidden()) {
+                    for seg in segments {
+                        HTMLInteractiveSafe.span(
+                            classes: ClassList([
+                                .cssClass(SiteClasses.capsuleSeg),
+                                .cssClass(SiteClasses.languageColorClass(seg.name)),
+                                .cssClass(SiteClasses.shareWeightClass(seg.weight))
+                            ])
+                        ) {}
+                    }
+                }
             }
         }
     }
@@ -58,34 +69,25 @@ struct ProjectCard: ScopedView {
         }
     }
 
-    private func capsuleSVG(languages: [String: Int]) -> SVGNode? {
+    private struct LanguageSegment {
+        let name: String
+        let weight: Int
+    }
+
+    private func languageSegments(from languages: [String: Int]) -> [LanguageSegment] {
         let total = Double(max(1, languages.values.reduce(0, +)))
-        let filtered =
+        let ordered =
             languages
             .sorted { $0.value > $1.value }
+            .prefix(4)
             .compactMap { name, bytes -> (String, Double)? in
                 let share = Double(bytes) / total
-                return share >= 0.03 ? (name, share) : nil
+                return share >= 0.01 ? (name, share) : nil
             }
-        guard !filtered.isEmpty else { return nil }
-        let keptTotal = filtered.reduce(0.0) { $0 + $1.1 }
-        let gap = 0.45
-        let usable = max(1.0, 100.0 - gap * Double(max(0, filtered.count - 1)))
-        var cursor = 0.0
-        var rects: [SVGNode] = []
-        for (idx, item) in filtered.enumerated() {
-            let width = (item.1 / keptTotal) * usable
-            let color = SiteContent.shared.languageColors[item.0] ?? "#9a9a9a"
-            rects.append(SVGNode.rect(x: cursor, y: 0, width: width, height: 4, fill: color))
-            cursor += width + (idx + 1 < filtered.count ? gap : 0)
-        }
-        return SVGNode.svg(
-            viewBox: SVGViewBox(width: 100, height: 4),
-            preserveAspectRatio: .stretch,
-            classes: .class(SiteClasses.capsule),
-            ariaHidden: true
-        ) {
-            rects
+        guard !ordered.isEmpty else { return [] }
+        let keptTotal = ordered.reduce(0.0) { $0 + $1.1 }
+        return ordered.map { name, share in
+            LanguageSegment(name: name, weight: max(1, Int(((share / keptTotal) * 100.0).rounded())))
         }
     }
 }
