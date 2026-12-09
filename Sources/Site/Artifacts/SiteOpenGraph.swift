@@ -1,39 +1,45 @@
 internal import Esperluette
+internal import Foundation
 
 enum SiteOpenGraph {
+    private static let swiftOrange = [OpenGraphAccentSegment(color: "#F05138", share: 1.0)]
+
     static func cards(in context: SiteBuildContext, repos: [String: GitHubRepo]) -> [OpenGraphCardSpec] {
         let site = SiteContent.shared
         let brand = OpenGraphBrand(bold: site.ownerName, host: "gcqd.fr")
         let ogDir = "\(context.outputDirectory)/assets/og"
-        let segments = languageSegments(repos: repos)
+        let weekly = aggregateWeeklyCommits(repos: repos)
 
-        return primaryCards(brand: brand, ogDir: ogDir, segments: segments)
-            + cvCards(brand: brand, ogDir: ogDir, segments: segments)
+        return primaryCards(brand: brand, ogDir: ogDir, weekly: weekly)
+            + cvCards(brand: brand, ogDir: ogDir)
             + postCards(brand: brand, ogDir: ogDir)
     }
 
-    private static func languageSegments(repos: [String: GitHubRepo]) -> [OpenGraphAccentSegment] {
-        let site = SiteContent.shared
-        var totals: [String: Int] = [:]
-        for key in site.nowRepos {
-            for (lang, bytes) in repos[key]?.languages ?? [:] { totals[lang, default: 0] += bytes }
-        }
-        let grandTotal = Double(max(1, totals.values.reduce(0, +)))
-        return
-            totals
-            .sorted { $0.value > $1.value }
-            .compactMap { lang, bytes in
-                let share = Double(bytes) / grandTotal
-                guard share >= 0.03 else { return nil }
-                return OpenGraphAccentSegment(color: site.languageColors[lang] ?? "#9a9a9a", share: share)
+    private static func aggregateWeeklyCommits(repos: [String: GitHubRepo]) -> [Int] {
+        var weeks = Array(repeating: 0, count: 52)
+        for repo in repos.values {
+            guard let series = repo.weekly else { continue }
+            for idx in 0 ..< min(52, series.count) {
+                weeks[idx] += series[idx]
             }
+        }
+        return weeks
+    }
+
+    private static func formattedCommits(_ total: Int, locale: LocaleIdentifier) -> String? {
+        guard total > 0 else { return nil }
+        let full = L10n.string(.commitsYear(Int64(total)), locale: locale)
+        let raw = "\(total)"
+        let formatted = total.formatted(.number.locale(Locale(identifier: locale.code)))
+        return full.replacingOccurrences(of: raw, with: formatted)
     }
 
     private static func primaryCards(
         brand: OpenGraphBrand,
         ogDir: String,
-        segments: [OpenGraphAccentSegment]
+        weekly: [Int]
     ) -> [OpenGraphCardSpec] {
+        let total = weekly.reduce(0, +)
         let homeCards = [LocaleIdentifier.english, .french]
             .map { locale in
                 OpenGraphCardSpec(
@@ -42,7 +48,11 @@ enum SiteOpenGraph {
                     title: L10n.string(.ogHomeTitle, locale: locale),
                     subtitle: L10n.string(.ogHomeSubtitle, locale: locale),
                     footer: L10n.string(.ogHomeFooter, locale: locale),
-                    accentSegments: segments
+                    style: OpenGraphCardStyle(
+                        footerTrailing: formattedCommits(total, locale: locale),
+                        accentSegments: swiftOrange,
+                        activitySeries: weekly
+                    )
                 )
             }
         return homeCards + [
@@ -52,16 +62,13 @@ enum SiteOpenGraph {
                 eyebrow: L10n.string(.secWriting, locale: .english),
                 title: L10n.string(.navArchive, locale: .english),
                 subtitle: L10n.string(.archiveIntro, locale: .english),
-                footer: "2018–2024 · gcqd.fr/archive"
+                footer: "2018–2024 · gcqd.fr/archive",
+                accentSegments: swiftOrange
             )
         ]
     }
 
-    private static func cvCards(
-        brand: OpenGraphBrand,
-        ogDir: String,
-        segments: [OpenGraphAccentSegment]
-    ) -> [OpenGraphCardSpec] {
+    private static func cvCards(brand: OpenGraphBrand, ogDir: String) -> [OpenGraphCardSpec] {
         let cv = CVContent.shared
         let layouts: [(slug: String, eyebrow: LocalizedResource, footer: LocalizedResource)] = [
             ("cv", .ogCvEyebrow, .ogCvFooter),
@@ -77,7 +84,7 @@ enum SiteOpenGraph {
                         title: cv.title.text(locale),
                         subtitle: cv.summary.text(locale),
                         footer: L10n.string(layout.footer, locale: locale),
-                        accentSegments: segments
+                        accentSegments: swiftOrange
                     )
                 }
             }
@@ -92,7 +99,8 @@ enum SiteOpenGraph {
                 eyebrow: "\(post.displayDate ?? post.date) · \(badge)",
                 title: post.title,
                 subtitle: post.description,
-                footer: "gcqd.fr\(post.routePath)"
+                footer: "gcqd.fr\(post.routePath)",
+                accentSegments: swiftOrange
             )
         }
     }

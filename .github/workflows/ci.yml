@@ -31,10 +31,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install OpenGraph rasterizer & fonts
+      - name: Install OpenGraph rasterizer & Inter/Inter Display fonts
         run: |
           apt-get update -qq
-          apt-get install -y -qq --no-install-recommends librsvg2-bin fonts-inter
+          apt-get install -y -qq --no-install-recommends librsvg2-bin fontconfig fonts-inter woff2
+          mkdir -p /usr/local/share/fonts/inter-display
+          for f in assets/fonts/InterDisplay-*.woff2; do
+            cp "$f" /tmp/font.woff2
+            woff2_decompress /tmp/font.woff2
+            mv /tmp/font.ttf "/usr/local/share/fonts/inter-display/$(basename "$f" .woff2).ttf"
+          done
+          fc-cache -f
 
       - name: Cache SwiftPM build
         uses: actions/cache@v4
