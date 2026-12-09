@@ -1,351 +1,282 @@
 {
   "title": {
-    "en": "iOS Software Engineer",
-    "fr": "Ingénieur logiciel iOS"
+    "en": "iOS Engineer & Technical Coordinator",
+    "fr": "Ingénieur iOS & coordinateur technique"
   },
   "location": {
     "en": "Aachen, Germany",
     "fr": "Aix-la-Chapelle, Allemagne"
   },
   "summary": {
-    "en": "iOS software engineer working in Swift across iOS and macOS, developer tools, static analysis and interface design. Two master’s degrees — software engineering, then cybersecurity and AI — and the Apple Developer Academy.",
-    "fr": "Ingénieur logiciel iOS en Swift sur iOS et macOS, outils de développement, analyse statique et design d’interface. Deux masters — génie logiciel puis cybersécurité et IA — et l’Apple Developer Academy."
+    "en": "iOS engineer and technical coordinator at Maintastic, on the iOS app of its maintenance management (CMMS) platform. I work mostly in Swift, across iOS and macOS, with a strong interest in design, performance and accessibility. Two master’s degrees, in software engineering and in cybersecurity and AI, and an Apple Developer Academy graduate.",
+    "fr": "Ingénieur iOS et coordinateur technique chez Maintastic, sur l’app iOS de sa plateforme de GMAO. Je travaille surtout en Swift, sur iOS et macOS, avec un vrai goût pour le design, la performance et l’accessibilité. Titulaire de deux masters, en génie logiciel et en cybersécurité et IA, et diplômé de l’Apple Developer Academy."
   },
   "experience": [
     {
       "org": "Maintastic",
-      "url": {
-        "en": "https://www.maintastic.com/",
-        "fr": "https://www.maintastic.com/"
-      },
-      "role": {
-        "en": "iOS Software Engineer",
-        "fr": "Ingénieur logiciel iOS"
-      },
-      "kind": {
-        "en": "Full-time",
-        "fr": "CDI"
-      },
-      "start": "2024-09",
+      "url": { "en": "https://www.maintastic.com/", "fr": "https://www.maintastic.com/" },
+      "role": { "en": "iOS Engineer & Technical Coordinator", "fr": "Ingénieur iOS & coordinateur technique" },
+      "kind": { "en": "Full-time", "fr": "Temps plein" },
+      "start": "2025-01",
       "end": null,
-      "place": {
-        "en": "Aachen, Germany",
-        "fr": "Aix-la-Chapelle, Allemagne"
-      },
+      "place": { "en": "Aachen, Germany", "fr": "Aix-la-Chapelle, Allemagne" },
       "points": [
         {
-          "en": "iOS application engineering in Swift and SwiftUI for industrial maintenance teams.",
-          "fr": "Développement de l’application iOS en Swift et SwiftUI pour les équipes de maintenance industrielle."
+          "en": "iOS engineer on the CMMS app since January 2025, technical coordinator since March 2026.",
+          "fr": "Ingénieur iOS sur l’app de GMAO depuis janvier 2025, coordinateur technique depuis mars 2026."
         },
         {
-          "en": "Ownership of mobile architecture, offline reliability and interface craft.",
-          "fr": "Architecture mobile, fiabilité hors-ligne et exigence sur le design d’interface."
+          "en": "Native Swift and SwiftUI: Swift Concurrency, actor isolation, SOLID.",
+          "fr": "Développement natif en Swift et SwiftUI\u202f: Swift Concurrency, actor isolation, SOLID."
+        },
+        {
+          "en": "Design support with high-fidelity prototypes.",
+          "fr": "Soutien au design avec des prototypes haute fidélité."
         }
       ]
     },
     {
       "org": "Aemi Studio",
-      "url": {
-        "en": "https://aemi.studio",
-        "fr": "https://aemi.studio/fr/"
-      },
-      "role": {
-        "en": "Development & design",
-        "fr": "Développement & design"
-      },
-      "kind": {
-        "en": "Independent",
-        "fr": "Indépendant"
-      },
+      "url": { "en": "https://aemi.studio", "fr": "https://aemi.studio/fr/" },
+      "role": { "en": "Development & design", "fr": "Développement & design" },
+      "kind": { "en": "Independent", "fr": "Indépendant" },
       "start": "2024",
       "end": null,
       "place": null,
       "points": [
         {
           "en": "Apple platform apps built with Giuseppe Casillo: Cami Calendar, Nad (with Aploide) and Stations (in beta).",
-          "fr": "Apps Apple développées avec Giuseppe Casillo : Cami Calendar, Nad (avec Aploide) et Stations (en bêta)."
-        }
-      ]
-    },
-    {
-      "org": "Apple Developer Academy",
-      "url": {
-        "en": "https://www.developeracademy.unina.it/en/",
-        "fr": "https://www.developeracademy.unina.it/en/"
-      },
-      "role": {
-        "en": "Student",
-        "fr": "Étudiant"
-      },
-      "kind": {
-        "en": "Full-time",
-        "fr": "Temps plein"
-      },
-      "start": "2023-09",
-      "end": "2024-06",
-      "place": {
-        "en": "Naples, Italy",
-        "fr": "Naples, Italie"
-      },
-      "points": [
-        {
-          "en": "Challenge-based Apple platform engineering, product design and team collaboration.",
-          "fr": "Développement Apple, design produit et travail en équipe par défis."
-        },
-        {
-          "en": "Built Pasitea, Bilbary, Stations and early Cami Calendar & Nad prototypes.",
-          "fr": "Conception de Pasitea, Bilbary, Stations et des premiers prototypes de Cami Calendar et Nad."
+          "fr": "Apps Apple développées avec Giuseppe Casillo\u202f: Cami Calendar, Nad (avec Aploide) et Stations (en bêta)."
         }
       ]
     },
     {
       "org": "SERMA Safety & Security",
-      "url": {
-        "en": "https://www.serma-safety-security.com/en/",
-        "fr": "https://www.serma-safety-security.com/"
-      },
-      "role": {
-        "en": "Cybersecurity Engineer",
-        "fr": "Ingénieur cybersécurité"
-      },
-      "kind": {
-        "en": "Full-time",
-        "fr": "CDI"
-      },
-      "start": "2021-10",
+      "url": { "en": "https://www.serma-safety-security.com/en/", "fr": "https://www.serma-safety-security.com/" },
+      "role": { "en": "Web & Mobile Pentester", "fr": "Pentester web & mobile" },
+      "kind": { "en": "Apprenticeship", "fr": "Alternance" },
+      "start": "2021-12",
       "end": "2023-09",
-      "place": {
-        "en": "Paris area, France",
-        "fr": "Région parisienne, France"
-      },
+      "place": { "en": "Paris, France", "fr": "Paris" },
       "points": [
         {
-          "en": "Security audits, penetration testing and code reviews across web, mobile and embedded targets.",
-          "fr": "Audits de sécurité, tests d’intrusion et revues de code sur cibles web, mobiles et embarquées."
+          "en": "Security assessments of web and iOS apps: Burp Suite, OWASP ZAP, MobSF, Objection, Frida.",
+          "fr": "Audits de sécurité d’applications web et iOS\u202f: Burp Suite, OWASP ZAP, MobSF, Objection, Frida."
         },
         {
-          "en": "Security advisory and technical reporting for industrial and enterprise clients.",
-          "fr": "Conseil en sécurité et rédaction de rapports techniques pour clients industriels et grands comptes."
+          "en": "Penetration tests under real-world conditions: Metasploit, sqlmap, Hydra; jailbroken devices and Ghidra on iOS.",
+          "fr": "Pentests en conditions réelles\u202f: Metasploit, sqlmap, Hydra\u202f; appareils jailbreakés et Ghidra côté iOS."
+        },
+        {
+          "en": "Protocol testing and compliance reports: Nmap, Nessus.",
+          "fr": "Tests de protocoles et rapports de conformité\u202f: Nmap, Nessus."
         }
       ]
     },
     {
-      "org": "Orange",
-      "url": {
-        "en": "https://www.orange.com/en",
-        "fr": "https://www.orange.com/fr"
-      },
-      "role": {
-        "en": "Apprentice Software Engineer",
-        "fr": "Ingénieur logiciel en alternance"
-      },
-      "kind": {
-        "en": "Apprenticeship",
-        "fr": "Alternance"
-      },
-      "start": "2018-09",
+      "org": "XWiki",
+      "url": { "en": "https://xwiki.com/en/", "fr": "https://xwiki.com/fr/" },
+      "role": { "en": "Web Developer, Security", "fr": "Développeur web, sécurité" },
+      "kind": { "en": "Internship", "fr": "Stage" },
+      "start": "2021-04",
       "end": "2021-09",
-      "place": {
-        "en": "Châtillon, France",
-        "fr": "Châtillon, France"
-      },
+      "place": { "en": "Paris, France", "fr": "Paris" },
       "points": [
         {
-          "en": "Three-year engineering apprenticeship spanning software development, internal tooling and security-minded backend services.",
-          "fr": "Alternance de trois ans en ingénierie logicielle, outillage interne et services backend."
+          "en": "Triaged and fixed security tickets in Java and Maven; published security advisories on GitHub.",
+          "fr": "Tri et correction des tickets de sécurité en Java et Maven\u202f; publication de security advisories sur GitHub."
+        },
+        {
+          "en": "Code audits with SonarQube and Snyk; unit and integration tests with JUnit and Selenium.",
+          "fr": "Audits de code avec SonarQube et Snyk\u202f; tests unitaires et d’intégration avec JUnit et Selenium."
+        }
+      ]
+    },
+    {
+      "org": "L’agence Web",
+      "url": { "en": "https://www.aw-i.com", "fr": "https://www.aw-i.com" },
+      "role": { "en": "Technical SEO Analyst", "fr": "Analyste SEO technique" },
+      "kind": { "en": "Internship", "fr": "Stage" },
+      "start": "2019-04",
+      "end": "2019-08",
+      "place": { "en": "Levallois-Perret, France", "fr": "Levallois-Perret" },
+      "points": [
+        {
+          "en": "Technical SEO audits: Search Console, Ahrefs, Screaming Frog.",
+          "fr": "Audits SEO techniques\u202f: Search Console, Ahrefs, Screaming Frog."
+        },
+        {
+          "en": "Built automated audit tools in JavaScript and PHP on WordPress, using the Lighthouse API.",
+          "fr": "Développement d’outils d’audit automatisés en JavaScript et PHP sur WordPress, via l’API Lighthouse."
         }
       ]
     }
   ],
   "education": [
     {
+      "org": "Apple Developer Academy",
+      "url": "https://developeracademy.unina.it",
+      "degree": { "en": "Swift developer programme", "fr": "Formation développeur Swift" },
+      "start": "2023",
+      "end": "2024",
+      "place": { "en": "Università Federico II, Naples", "fr": "Université Federico II, Naples" },
+      "focus": null,
+      "topics": {
+        "en": "iOS and macOS development with Swift and SwiftUI, UI and UX design, project management",
+        "fr": "Développement iOS et macOS avec Swift et SwiftUI, design UI et UX, gestion de projet"
+      }
+    },
+    {
       "org": "EFREI Paris",
-      "url": "https://www.efrei.fr/",
-      "degree": {
-        "en": "MSc Cybersecurity & Artificial Intelligence (RNCP Level 7)",
-        "fr": "MSc Cybersécurité & Intelligence Artificielle (RNCP niveau 7)"
-      },
-      "start": "2020",
-      "end": "2021",
-      "place": {
-        "en": "Villejuif, France",
-        "fr": "Villejuif, France"
-      },
+      "url": "https://www.efrei.fr",
+      "degree": { "en": "MSc, Cybersecurity & Artificial Intelligence", "fr": "MSc, Cybersécurité & intelligence artificielle" },
+      "start": "2021-08",
+      "end": "2023-07",
+      "place": { "en": "work-study, RNCP level 7", "fr": "en alternance, RNCP niveau 7" },
       "focus": {
-        "en": "Graduated July 2021 — defensive & offensive security, applied machine learning.",
-        "fr": "Diplômé en juillet 2021 — sécurité offensive et défensive, machine learning appliqué."
+        "en": "Security experts who use AI and machine learning to detect, monitor and respond to threats, with management, law, audit and risk on the side.",
+        "fr": "Former des experts en cybersécurité qui s’appuient sur l’IA et le machine learning pour détecter, surveiller et répondre aux menaces, avec du management, du droit, de l’audit et de la gestion des risques."
       },
       "topics": {
-        "en": "Cryptography, penetration testing, secure architecture, machine learning, deep learning, incident response",
-        "fr": "Cryptographie, tests d’intrusion, architecture sécurisée, machine learning, deep learning, réponse à incident"
+        "en": "Cryptology & malware analysis, pentesting, forensics & post-mortem analysis, reverse engineering, network, mobile & industrial security, security policy; machine & deep learning, data science; distributed, embedded & multi-agent systems; cloud, IoT, blockchain; project & risk management",
+        "fr": "Cryptologie & analyse de malwares, pentest, forensic & analyse post-mortem, reverse engineering, sécurité réseau, mobile & industrielle, politique de sécurité\u202f; machine learning, deep learning, data science\u202f; systèmes distribués, embarqués & multi-agents\u202f; cloud, IoT, blockchain\u202f; gestion de projet & des risques"
       }
     },
     {
       "org": "Université Paris-Saclay",
-      "url": "https://www.universite-paris-saclay.fr/",
-      "degree": {
-        "en": "Master 1 & Master 2 — CILS (Conception et Ingénierie des Logiciels et Systèmes)",
-        "fr": "Master 1 & Master 2 — CILS (Conception et Ingénierie des Logiciels et Systèmes)"
-      },
-      "start": "2018",
-      "end": "2020",
-      "place": {
-        "en": "Évry-Courcouronnes, France",
-        "fr": "Évry-Courcouronnes, France"
-      },
+      "url": "https://www.universite-paris-saclay.fr",
+      "degree": { "en": "Master’s in Computer Science, CILS track", "fr": "Master Informatique, parcours CILS" },
+      "start": "2019",
+      "end": "2021",
+      "place": { "en": "Évry campus", "fr": "site d’Évry" },
       "focus": {
-        "en": "Completed in apprenticeship with Orange.",
-        "fr": "Réalisé en alternance chez Orange."
+        "en": "Conception et Intelligence des Logiciels et Systèmes: software design for self-managing distributed systems, which configure, optimise, protect and repair themselves.",
+        "fr": "Conception et Intelligence des Logiciels et Systèmes\u202f: conception logicielle de systèmes répartis autogérés, qui se configurent, s’optimisent, se protègent et se réparent eux-mêmes."
       },
       "topics": {
-        "en": "Software architecture, distributed systems, compilers, algorithms, formal methods, web & mobile engineering",
-        "fr": "Architecture logicielle, systèmes distribués, compilateurs, algorithmique, méthodes formelles, ingénierie web et mobile"
+        "en": "Formal specification & verification, model checking, static analysis, runtime verification, testing of complex systems, distributed systems, multi-agent systems, game theory, machine and reinforcement learning, optimisation, cryptography; R&D internship",
+        "fr": "Spécification et vérification formelles, model checking, analyse statique, vérification à l’exécution, test de systèmes complexes, systèmes répartis, systèmes multi-agents, théorie des jeux, apprentissage automatique et par renforcement, optimisation, cryptographie\u202f; stage de R&D"
       }
     },
     {
       "org": "Université d’Évry",
-      "url": "https://www.univ-evry.fr/",
-      "degree": {
-        "en": "Licence — Computer Science (CILS)",
-        "fr": "Licence — Informatique (CILS)"
+      "url": "https://www.univ-evry.fr/accueil.html",
+      "degree": { "en": "Bachelor’s (Licence) in Computer Science, CILS track", "fr": "Licence Informatique, parcours CILS" },
+      "start": "2016",
+      "end": "2019",
+      "place": null,
+      "focus": {
+        "en": "Third-year specialisation in software design: designing algorithms, applications and systems to a specification, and assessing their complexity and correctness.",
+        "fr": "Spécialisation en troisième année en conception logicielle\u202f: concevoir des algorithmes, des applications et des systèmes selon un cahier des charges, et en évaluer la complexité et la validité."
       },
-      "start": "2015",
-      "end": "2018",
-      "place": {
-        "en": "Évry-Courcouronnes, France",
-        "fr": "Évry-Courcouronnes, France"
-      },
-      "focus": null,
       "topics": {
-        "en": "Algorithms, data structures, C, Java, operating systems, databases, networks",
-        "fr": "Algorithmique, structures de données, C, Java, systèmes d’exploitation, bases de données, réseaux"
+        "en": "Imperative, functional, object-oriented and systems programming, algorithms, language theory, logic, databases, networks, computer architecture, web development",
+        "fr": "Programmation impérative, fonctionnelle, objet et système, algorithmique, théorie des langages, logique, bases de données, réseaux, architecture, développement web"
       }
     }
   ],
   "skills": [
     {
-      "key": {
-        "en": "Apple platforms",
-        "fr": "Plateformes Apple"
-      },
+      "key": { "en": "Apple platforms", "fr": "Plateformes Apple" },
       "value": {
-        "en": "Swift 6, SwiftUI, UIKit, AppKit, WidgetKit, Metal, CoreGraphics, WebKit, Swift Concurrency",
-        "fr": "Swift 6, SwiftUI, UIKit, AppKit, WidgetKit, Metal, CoreGraphics, WebKit, Swift Concurrency"
+        "en": "Swift, SwiftUI, Swift Concurrency, Swift Package Manager, iOS, iPadOS, macOS",
+        "fr": "Swift, SwiftUI, Swift Concurrency, Swift Package Manager, iOS, iPadOS, macOS"
       }
     },
     {
-      "key": {
-        "en": "Tooling & systems",
-        "fr": "Outillage & systèmes"
-      },
+      "key": { "en": "Developer tools", "fr": "Outils dev" },
       "value": {
-        "en": "SwiftPM, SwiftSyntax, sourcekit-lsp, static analysis, C, Python, Git, GitHub Actions, Linux",
-        "fr": "SwiftPM, SwiftSyntax, sourcekit-lsp, analyse statique, C, Python, Git, GitHub Actions, Linux"
+        "en": "Static analysis, Language Server Protocol, Model Context Protocol, Git, GitHub, Jira",
+        "fr": "Analyse statique, Language Server Protocol, Model Context Protocol, Git, GitHub, Jira"
       }
     },
     {
-      "key": {
-        "en": "Web & design",
-        "fr": "Web & design"
-      },
+      "key": { "en": "Security", "fr": "Sécurité" },
       "value": {
-        "en": "HTML5, modern CSS, typography, interface design, accessibility, Cloudflare Pages",
-        "fr": "HTML5, CSS moderne, typographie, design d’interface, accessibilité, Cloudflare Pages"
+        "en": "Web and iOS pentesting, reverse engineering, Burp Suite, Frida, Ghidra, Nmap, SonarQube",
+        "fr": "Pentest web et iOS, reverse engineering, Burp Suite, Frida, Ghidra, Nmap, SonarQube"
       }
     },
     {
-      "key": {
-        "en": "Security",
-        "fr": "Sécurité"
-      },
+      "key": { "en": "Web", "fr": "Web" },
+      "value": { "en": "HTML, CSS, JavaScript, PHP, SQL, WordPress, SEO", "fr": "HTML, CSS, JavaScript, PHP, SQL, WordPress, SEO" }
+    },
+    {
+      "key": { "en": "Other languages", "fr": "Autres langages" },
+      "value": { "en": "Java, Python", "fr": "Java, Python" }
+    },
+    {
+      "key": { "en": "Design", "fr": "Design" },
       "value": {
-        "en": "Web & mobile pentesting, code auditing, CSP, cryptography fundamentals, secure coding",
-        "fr": "Tests d’intrusion web et mobile, audit de code, CSP, bases de cryptographie, code sécurisé"
+        "en": "UI and UX design, typography, high-fidelity prototypes",
+        "fr": "Design UI et UX, typographie, prototypes haute fidélité"
       }
     }
   ],
   "awards": [
     {
-      "name": "Apple Developer Academy",
-      "when": {
-        "en": "2024",
-        "fr": "2024"
-      },
-      "detail": {
-        "en": "Graduated from the Naples Academy cohort (Università degli Studi di Napoli Federico II).",
-        "fr": "Diplômé de la promotion de Naples (Università degli Studi di Napoli Federico II)."
-      }
+      "name": "Nuit de l’Info",
+      "detail": { "en": "gold medal", "fr": "médaille d’or" },
+      "when": { "en": "2018", "fr": "2018" },
+      "url": "https://nuitdelinfo.com/nuitinfo/defis2018:archives#defi207"
     },
     {
-      "name": "TOEIC",
-      "when": {
-        "en": "2021",
-        "fr": "2021"
-      },
+      "name": "SecNumacadémie",
+      "detail": { "en": "ANSSI’s cybersecurity MOOC", "fr": "le MOOC cybersécurité de l’ANSSI" },
+      "when": { "en": "2022", "fr": "2022" },
+      "url": "https://secnumacademie.gouv.fr"
+    },
+    {
+      "name": "TryHackMe",
       "detail": {
-        "en": "985 / 990 (Listening & Reading).",
-        "fr": "985 / 990 (Listening & Reading)."
-      }
+        "en": "Jr Penetration Tester, Pre Security and Complete Beginner paths",
+        "fr": "parcours Jr Penetration Tester, Pre Security et Complete Beginner"
+      },
+      "when": { "en": "2022", "fr": "2022" },
+      "url": "https://tryhackme.com/path/outline/jrpenetrationtester"
     }
   ],
   "involvement": [
     {
-      "name": "Apple Developer Academy Alumni Board",
-      "when": {
-        "en": "2024–2025",
-        "fr": "2024–2025"
-      },
+      "name": "Association Info Evry",
       "detail": {
-        "en": "Alumni board member supporting community mentoring and events.",
-        "fr": "Membre du bureau des alumni, mentorat et événements communautaires."
+        "en": "Vice-President, President, then Honorary President; organised the Nuit de l’Info",
+        "fr": "vice-président, président, puis président d’honneur\u202f; organisation de la Nuit de l’Info"
       },
-      "url": "https://www.developeracademy.unina.it/en/"
+      "when": { "en": "Since 2019", "fr": "Depuis 2019" },
+      "url": "https://asso.info-evry.fr"
+    },
+    {
+      "name": "Apple Developer Academy",
+      "detail": { "en": "former Alumni Board member", "fr": "ancien membre de l’Alumni Board" },
+      "when": { "en": "2024–2025", "fr": "2024–2025" },
+      "url": "https://developeracademy.unina.it"
+    },
+    {
+      "name": "Efrei Picture Studio",
+      "detail": { "en": "training and team lead", "fr": "responsable formation et cohésion" },
+      "when": { "en": "Since 2022", "fr": "Depuis 2022" },
+      "url": null
+    },
+    {
+      "name": "iGEM Évry Paris-Saclay",
+      "detail": { "en": "web developer", "fr": "développeur web" },
+      "when": { "en": "2020", "fr": "2020" },
+      "url": "https://igem-evry.org"
     }
   ],
   "languages": [
     {
-      "key": {
-        "en": "French",
-        "fr": "Français"
-      },
-      "value": {
-        "en": "Native",
-        "fr": "Langue maternelle"
-      }
+      "key": { "en": "French", "fr": "Français" },
+      "value": { "en": "native", "fr": "langue maternelle" }
     },
     {
-      "key": {
-        "en": "English",
-        "fr": "Anglais"
-      },
-      "value": {
-        "en": "Fluent (C1/C2 · TOEIC 985)",
-        "fr": "Courant (C1/C2 · TOEIC 985)"
-      }
-    },
-    {
-      "key": {
-        "en": "Italian",
-        "fr": "Italien"
-      },
-      "value": {
-        "en": "Conversational",
-        "fr": "Conversationnel"
-      }
-    },
-    {
-      "key": {
-        "en": "German",
-        "fr": "Allemand"
-      },
-      "value": {
-        "en": "Learning",
-        "fr": "En cours d’apprentissage"
-      }
+      "key": { "en": "English", "fr": "Anglais" },
+      "value": { "en": "C1–C2", "fr": "C1–C2" }
     }
   ],
   "interests": {
-    "en": "Typography, editorial web design, open-source developer tooling, native macOS software, public transit.",
-    "fr": "Typographie, design web éditorial, outillage open source, logiciels natifs macOS, transports en commun."
+    "en": "Interface design, photography, cycling, running.",
+    "fr": "Design d’interface, photographie, cyclisme, course à pied."
   }
 }

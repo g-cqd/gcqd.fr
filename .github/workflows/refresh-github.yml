@@ -23,7 +23,7 @@ jobs:
           import json, os, pathlib, urllib.request
 
           site = json.loads(pathlib.Path("Sources/Site/Resources/site.json").read_text())
-          repos = sorted(set(site["nowRepos"] + site["swiftToolingRepos"] + site["aemiPackagesRepos"] + site["cvProjects"]))
+          repos = sorted(set(site["nowRepos"] + site["swiftToolingRepos"] + site["aemiPackagesRepos"] + site["appRepos"] + site["cvProjects"]))
           headers = {"Accept": "application/vnd.github+json", "User-Agent": "gcqd-site-refresh"}
           if os.environ.get("GH_TOKEN"):
               headers["Authorization"] = f"Bearer {os.environ['GH_TOKEN']}"
@@ -46,7 +46,7 @@ jobs:
                       release = rel.get("tag_name")
                   except Exception:
                       pass
-                  weekly = snapshot.get(full, {}).get("weekly")
+                  weekly = snapshot.get(full, {}).get("weekly_commits")
                   try:
                       part = get(f"https://api.github.com/repos/{full}/stats/participation")
                       if isinstance(part, dict) and isinstance(part.get("all"), list):
@@ -60,7 +60,7 @@ jobs:
                       "description": info.get("description") or snapshot.get(full, {}).get("description", ""),
                       "release": release,
                       "pushed": info.get("pushed_at", ""),
-                      "weekly": weekly,
+                      "weekly_commits": weekly,
                       "languages": langs,
                   }
               except Exception as exc:

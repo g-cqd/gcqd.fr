@@ -10,7 +10,10 @@ struct ProjectCard: ScopedView {
     func body(in scope: RenderScope) -> some View {
         let locale = scope.effectiveLocaleIdentifier
         let isFR = locale.languageCode == "fr"
-        let desc = SiteContent.shared.shortDescriptions[key]?.text(locale) ?? repo.description
+        let desc =
+            !isFR && !repo.description.isEmpty
+            ? repo.description
+            : (SiteContent.shared.shortDescriptions[key]?.text(locale) ?? repo.description)
         let weekly = repo.weekly ?? []
         let commits = weekly.reduce(0, +)
         let suffix: String =
@@ -24,7 +27,7 @@ struct ProjectCard: ScopedView {
             href: "https://github.com/\(repo.owner)/\(repo.name)",
             classes: .class(SiteClasses.card)
         ) {
-            HTMLInteractiveSafe.span(classes: .class(SiteClasses.owner)) { "\(repo.owner) /" }
+            HTMLInteractiveSafe.span(classes: .class(SiteClasses.owner)) { "\(repo.owner)/" }
             HTMLInteractiveSafe.span(classes: .class(SiteClasses.repo)) { repo.name }
             HTMLInteractiveSafe.span(classes: .class(SiteClasses.about)) { desc }
             if let spark = sparklineSVG(weekly: weekly) {

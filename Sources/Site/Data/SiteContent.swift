@@ -18,6 +18,11 @@ struct GitHubRepo: Decodable, Sendable, Hashable {
     let pushed: String
     let weekly: [Int]?
     let languages: [String: Int]
+
+    enum CodingKeys: String, CodingKey {
+        case owner, name, description, release, pushed, languages
+        case weekly = "weekly_commits"
+    }
 }
 
 struct WorkItem: Decodable, Sendable, Hashable {
@@ -26,12 +31,6 @@ struct WorkItem: Decodable, Sendable, Hashable {
     let start: String
     let end: String?
     let url: LocalizedPair
-}
-
-struct NamedItem: Decodable, Sendable, Hashable {
-    let name: String
-    let url: String
-    let desc: LocalizedPair
 }
 
 struct SocialItem: Decodable, Sendable, Hashable {
@@ -72,11 +71,11 @@ struct SiteContent: Decodable, Sendable {
     let nowRepos: [String]
     let swiftToolingRepos: [String]
     let aemiPackagesRepos: [String]
+    let appRepos: [String]
     let cvProjects: [String]
     let languageColors: [String: String]
     let shortDescriptions: [String: LocalizedPair]
     let work: [WorkItem]
-    let appsAndSystems: [NamedItem]
     let socials: [SocialItem]
     let archivedPosts: [ArchivedPostMeta]
     let artifacts: [ArtifactItem]
