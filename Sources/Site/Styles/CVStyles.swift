@@ -16,7 +16,7 @@ enum ATSClasses {}
 
 enum CVStyles {
     private static var bodyInk: CSSColor { .colorMix(in: .oklab, .var(ThemeVars.fg), 76, .var(ThemeVars.bg)) }
-    private static var mutedSmall: CSSRuleItem { .fontSize(.rem(0.8125)).color(.var(ThemeVars.muted)) }
+    private static var mutedSmall: CSSRuleItem { SiteTheme.mutedSmall }
 
     private static func atsHeadingBase(size: CSSLength, tracking: CSSLength) -> CSSRuleItem {
         CSSRuleItem.fontFamily(.named("inherit"))
@@ -36,7 +36,9 @@ enum CVStyles {
                         .marginBlock(.rem(0.25), .var(ThemeVars.space4))
                 }
                 // "Role · Place" on one line; the touch layer stacks them and drops the separator.
-                .rule(.class(CVClasses.cvTitle) >> .element("span").before) { .content(.string(" · ")) }
+                .rule(.class(CVClasses.cvTitle) >> .element("span").before) {
+                    .content(.string(Typography.separator))
+                }
                 .rule(.class(CVClasses.cvHead)) {
                     .margin(.blockEnd, .var(ThemeVars.space6))
                         .descendant(.element("h1")) { SiteTheme.displayTitleBlock(lineHeight: 1.05) }

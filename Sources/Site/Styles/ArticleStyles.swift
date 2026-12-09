@@ -20,9 +20,10 @@ enum ArticleStyles {
                             SiteTheme.displayTitleBlock(lineHeight: 1.08, weight: .semibold, blockMargin: .rem(0.75))
                         }
                 }
+                // Inline text, not flex: separators are non-breaking-space dots inside one text flow.
                 .rule(.class(ArticleClasses.articleMeta)) {
-                    SiteTheme.metaFlexBaseline
-                    CSSRuleItem.fontSize(.rem(0.8125)).gap(.rem(0.4))
+                    SiteTheme.mutedSmall
+                    CSSRuleItem.fontVariantNumeric(.tabularNums)
                 }
                 .rule(.class(ArticleClasses.articleLede)) {
                     .color(.var(ThemeVars.muted))

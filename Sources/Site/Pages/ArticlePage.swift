@@ -47,7 +47,7 @@ struct ArticlePage: Page {
                                 post.date
                             }
                         }
-                        " · \(readLabel) · "
+                        "\(Typography.separator)\(readLabel)\(Typography.separator)"
                         HTMLPhrasing.span(classes: .class(SiteClasses.tag)) { Text(.badgeArchived) }
                     }
                     HTMLFlow.h1 { post.title }

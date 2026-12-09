@@ -51,7 +51,8 @@ struct CVViewModel: Sendable {
                 url: exp.url?.text(locale),
                 span: CVContent.formatSpan(exp.start, exp.end, locale: locale, ats: ats),
                 heading: exp.role.text(locale),
-                meta: [exp.kind.text(locale), exp.place?.text(locale)].compactMap(\.self).joined(separator: " · "),
+                meta: [exp.kind.text(locale), exp.place?.text(locale)].compactMap(\.self)
+                    .joined(separator: Typography.separator(ats: ats)),
                 focus: nil,
                 topics: nil,
                 bullets: exp.points.map { $0.text(locale) }

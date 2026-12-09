@@ -15,6 +15,11 @@ enum SiteTheme {
             .hover { .textDecorationColor(.var(ThemeVars.fg)) }
     }
 
+    /// Secondary text: small and muted. Shared by repo-card blurbs, CV meta lines and article meta.
+    static var mutedSmall: CSSRuleItem {
+        CSSRuleItem.fontSize(.rem(0.8125)).color(.var(ThemeVars.muted))
+    }
+
     static var mutedHoverLink: CSSRuleItem {
         CSSRuleItem.textDecoration(.none)
             .transition("color", .ms(140), .ease)
@@ -48,14 +53,6 @@ enum SiteTheme {
             .cornerShape(.superellipse(1.65))
                 .borderRadius(radius)
         }
-    }
-
-    static var metaFlexBaseline: CSSRuleItem {
-        CSSRuleItem.display(.flex)
-            .flexWrap(.wrap)
-            .alignItems(.baseline)
-            .color(.var(ThemeVars.muted))
-            .fontVariantNumeric(.tabularNums)
     }
 
     static func spaceBetweenRow(gap: CSSLength) -> CSSRuleItem {
@@ -169,9 +166,8 @@ enum SiteTheme {
                             .overflowWrap(.anywhere)
                     }
                     .rule(.class(SiteClasses.about)) {
-                        .color(.var(ThemeVars.muted))
-                            .fontSize(.rem(0.8125))
-                            .lineHeight(.unitless(1.45))
+                        mutedSmall
+                        CSSRuleItem.lineHeight(.unitless(1.45))
                     }
                     .rule(.class(SiteClasses.facts)) {
                         .display(.block)
