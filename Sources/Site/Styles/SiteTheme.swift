@@ -195,6 +195,7 @@ enum SiteTheme {
                     .rule(.class(SiteClasses.capsule), preserved: true) {
                         .display(.block)
                             .width(.calc(.percent(100) + 2 * (.var(SiteVars.pad) - .var(SiteVars.hug))))
+                            .maxWidth(.none)
                             .height(.var(SiteVars.capsule))
                             .margin(.blockStart, .var(SiteVars.capsuleGap))
                             .margin(.inline, .calc(.var(SiteVars.hug) - .var(SiteVars.pad)))
@@ -209,6 +210,7 @@ enum SiteTheme {
                             .alignItems(.baseline)
                             .gap(.column, .var(ThemeVars.space2))
                             .padding(.block, .rem(0.3))
+                            .firstChild { .padding(.blockStart, .zero) }
                             .child(.element("a")) {
                                 CSSRuleItem.fontWeight(.medium)
                                 hoverRevealUnderline
