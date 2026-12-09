@@ -85,20 +85,24 @@ enum CVStyles {
                     .margin(.blockStart, .var(ThemeVars.space5))
                 }
                 .rule(.class(CVClasses.line), .class(CVClasses.named)) {
-                    .display(.grid)
+                    .position(.relative)
+                        .display(.grid)
                         .gridTemplateColumns(.minmax(.zero, .fr(1)), .length(.auto))
                         .gap(.column, .var(ThemeVars.space4))
                         .alignItems(.baseline)
                 }
-                .rule(.class(CVClasses.org)) {
-                    .fontWeight(.semibold).custom("justify-self", "start")
-                }
+                .rule(.class(CVClasses.org)) { .fontWeight(.semibold).custom("justify-self", "start") }
                 .rule(.class(CVClasses.k)) {
                     .fontWeight(.medium).color(.var(ThemeVars.fg)).textDecoration(.none)
                 }
                 .rule(.class(CVClasses.namedLink)) {
                     ThemeStyleSheet.squircleRowHighlight
-                    SiteTheme.stretchedLinkedRow(blockPad: .rem(0.32), inlinePad: .rem(0.55), negativeBlock: true)
+                    SiteTheme.stretchedLinkedRow(
+                        blockPad: .rem(0.24),
+                        inlinePad: .rem(0.55),
+                        negInline: .rem(-0.55),
+                        negBlock: .rem(-0.24)
+                    )
                 }
                 .rule(.class(CVClasses.v)) { .color(.var(ThemeVars.muted)) }
                 .rule(.class(CVClasses.metaLine)) {
@@ -114,24 +118,23 @@ enum CVStyles {
                 .rule(
                     .class(CVClasses.points) >> (.element("li") + .element("li")),
                     .class(ATSClasses.ats) >> (.element("li") + .element("li"))
-                ) {
-                    .margin(.blockStart, .rem(0.15))
-                }
+                ) { .margin(.blockStart, .rem(0.15)) }
                 .rule(.class(CVClasses.points) >> .element("li").marker) {
                     .content(.string("–  ")).color(.var(ThemeVars.faint))
                 }
                 .rule(.class(CVClasses.focus)) {
-                    .margin(.blockStart, .rem(0.5))
-                        .color(bodyInk)
-                        .fontSize(.rem(0.875))
+                    .margin(.blockStart, .rem(0.5)).color(bodyInk).fontSize(.rem(0.875))
                 }
                 .rule(.class(CVClasses.topics)) {
-                    .margin(.blockStart, .rem(0.25))
-                        .color(.var(ThemeVars.muted))
-                        .fontSize(.rem(0.875))
+                    .margin(.blockStart, .rem(0.25)).color(.var(ThemeVars.muted)).fontSize(.rem(0.875))
                 }
                 .rule(.class(CVClasses.named) + .class(CVClasses.named)) {
                     .margin(.blockStart, .var(ThemeVars.space2))
+                }
+                .rule(.class(CVClasses.named) + .class(CVClasses.namedLink)) {
+                    .media(.raw("(hover:hover) and (pointer:fine)")) {
+                        .margin(.blockStart, .calc(.var(ThemeVars.space2) - .rem(0.24)))
+                    }
                 }
             }
         }

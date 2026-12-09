@@ -171,10 +171,9 @@ enum CardLayoutStyles {
                         .rule(listMask >> card, preserved: true) {
                             ThemeStyleSheet.squircleRowHighlight
                             CSSRuleItem.minHeight(.auto)
-                                .width(.percent(100))
                                 .display(.grid)
                                 .gridTemplateColumns(
-                                    .length(.rem(7.5)),
+                                    .length(.calc(.rem(7.5) + .var(ThemeVars.space5) - .var(ThemeVars.space3))),
                                     .minmax(.zero, .fr(1)),
                                     .length(.auto),
                                     .length(.px(42))
@@ -183,11 +182,8 @@ enum CardLayoutStyles {
                                 .gap(.column, .var(ThemeVars.space3))
                                 .padding(.rem(0.42), .rem(0.55))
                                 .margin(.inline, .rem(-0.55))
-                                .borderColor(.transparent)
+                                .borderNone()
                                 .background(.transparent)
-                                .media(.raw("(hover:hover) and (pointer:fine)")) {
-                                    .hover { .borderColor(.transparent) }
-                                }
                         }
                         .rule(
                             .list([

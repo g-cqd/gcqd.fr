@@ -5,6 +5,27 @@ enum TouchPrintStyles {
     private static var narrowQuery: CSSMediaQuery { .screen && .maxWidth(.rem(40)) }
     private static var touchQuery: CSSMediaQuery { coarseQuery || narrowQuery }
 
+    private static var fineHoverQuery: CSSMediaQuery { .raw("(hover:hover) and (pointer:fine)") }
+    private static var reducedMotionQuery: CSSMediaQuery { .raw("(prefers-reduced-motion:reduce)") }
+
+    /// Flat zero-radius inter-element hairline via `::before` so row dividers never inherit squircle corners.
+    private static func flatRowDivider(insetOnFineHover: Bool) -> CSSRuleItem {
+        var rule = CSSRuleItem.content(.string(""))
+            .position(.absolute)
+            .inset(.blockStart, .px(0))
+            .inset(.inline, .zero)
+            .height(.px(1))
+            .borderRadius(.zero)
+            .background(.var(ThemeVars.rule))
+            .pointerEvents(.none)
+            .transition("opacity", .ms(140), .ease)
+            .media(reducedMotionQuery) { .custom("transition", "none") }
+        if insetOnFineHover {
+            rule = rule.media(fineHoverQuery) { .inset(.inline, .rem(0.55)) }
+        }
+        return rule
+    }
+
     private static var touchInlineLink: CSSRuleItem {
         CSSRuleItem.display(.inlineFlex)
             .alignItems(.center)
@@ -52,7 +73,7 @@ enum TouchPrintStyles {
                                 .gap(.row, .rem(0.1))
                                 .padding(.block, .rem(0.6))
                                 .adjacentSibling(.class(SiteClasses.row)) {
-                                    .border(.blockStart, .px(1), .solid, .var(ThemeVars.rule))
+                                    .before { flatRowDivider(insetOnFineHover: true) }
                                 }
                         }
                         .rule(.class(SiteClasses.desc)) {
@@ -89,9 +110,27 @@ enum TouchPrintStyles {
                                 .alignContent(.center)
                                 .padding(.block, .rem(0.6))
                                 .adjacentSibling(.class(CVClasses.named)) {
-                                    .border(.blockStart, .px(1), .solid, .var(ThemeVars.rule))
-                                        .margin(.blockStart, .zero)
+                                    .margin(.blockStart, .zero)
+                                        .before { flatRowDivider(insetOnFineHover: false) }
                                 }
+                        }
+                        .rule(.class(CVClasses.namedLink)) {
+                            .margin(.block, .zero)
+                                .padding(.block, .rem(0.6))
+                        }
+                        .rule(.class(CVClasses.named) + .class(CVClasses.namedLink)) {
+                            .margin(.blockStart, .zero)
+                                .before { .media(fineHoverQuery) { .inset(.inline, .rem(0.55)) } }
+                        }
+                        .media(fineHoverQuery) {
+                            .rule(
+                                .list([
+                                    .class(SiteClasses.row).hover.before,
+                                    .class(SiteClasses.row).hover + .class(SiteClasses.row).before,
+                                    .class(CVClasses.namedLink).hover.before,
+                                    .class(CVClasses.namedLink).hover + .class(CVClasses.named).before
+                                ])
+                            ) { .opacity(0) }
                         }
                 }
                 // 44px fat-finger tap targets ONLY on real coarse-pointer touch screens (never on narrow desktop windows).

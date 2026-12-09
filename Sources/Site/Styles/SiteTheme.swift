@@ -34,14 +34,17 @@ enum SiteTheme {
         return item
     }
 
-    static func stretchedLinkedRow(blockPad: CSSLength, inlinePad: CSSLength, negativeBlock: Bool = false)
-        -> CSSRuleItem
-    {
-        let blockMargin: CSSLength = negativeBlock ? .calc(.zero - blockPad) : .zero
+    static func stretchedLinkedRow(
+        blockPad: CSSLength,
+        inlinePad: CSSLength,
+        negInline: CSSLength,
+        negBlock: CSSLength? = nil
+    ) -> CSSRuleItem {
+        let blockMargin = negBlock ?? .zero
         return CSSRuleItem.position(.relative)
             .zIndex(0)
             .media(.raw("(hover:hover) and (pointer:fine)")) {
-                .padding(blockPad, inlinePad).margin(blockMargin, .calc(.zero - inlinePad))
+                .padding(blockPad, inlinePad).margin(blockMargin, negInline)
             }
             .descendant(.element("a")) {
                 .textDecoration(.none).after { .content(.string("")).position(.absolute).inset(.zero) }
@@ -224,7 +227,11 @@ enum SiteTheme {
                     }
                     .rule(.class(SiteClasses.row)) {
                         ThemeStyleSheet.squircleRowHighlight
-                        SiteTheme.stretchedLinkedRow(blockPad: .rem(0.36), inlinePad: .rem(0.55))
+                        SiteTheme.stretchedLinkedRow(
+                            blockPad: .rem(0.36),
+                            inlinePad: .rem(0.55),
+                            negInline: .rem(-0.55)
+                        )
                         CSSRuleItem.display(.grid)
                             .gridTemplateColumns(.length(.auto), .minmax(.zero, .fr(1)), .length(.auto))
                             .alignItems(.baseline)
