@@ -1,36 +1,9 @@
 internal import Esperluette
 
 enum SiteTheme {
-    static var hoverRevealUnderline: CSSRuleItem {
-        CSSRuleItem.textDecoration(.underline)
-            .textDecorationColor(.transparent)
-            .textUnderlineOffset(.em(0.2))
-            .transition("text-decoration-color", .ms(140), .ease)
-    }
-
-    static var inlineAccentLink: CSSRuleItem {
-        CSSRuleItem.textDecorationColor(.var(ThemeVars.faint))
-            .textUnderlineOffset(.em(0.2))
-            .transition("text-decoration-color", .ms(140), .ease)
-            .hover { .textDecorationColor(.var(ThemeVars.fg)) }
-    }
-
     /// Secondary text: small and muted. Shared by repo-card blurbs, CV meta lines and article meta.
     static var mutedSmall: CSSRuleItem {
         CSSRuleItem.fontSize(.rem(0.8125)).color(.var(ThemeVars.muted))
-    }
-
-    static var squircleRowSurface: CSSRuleItem {
-        CSSRuleItem.borderRadius(.px(10))
-            .transition("background-color", .ms(150), .ease)
-            .supports(.supportsCornerShape(.squircle)) {
-                .cornerShape(.superellipse(1.65)).borderRadius(.px(13))
-            }
-            .media(.raw("(hover:hover)")) {
-                .hover {
-                    .custom("background-color", "color-mix(in oklab,var(--fg) 6.5%,transparent)")
-                }
-            }
     }
 
     static var mutedHoverLink: CSSRuleItem {
@@ -84,7 +57,31 @@ enum SiteTheme {
 
     static var styleSheet: AemiCSS.StyleSheet {
         ThemeStyleSheet.base + homeAndLedger + CardLayoutStyles.sheet + CVStyles.sheet + ArticleStyles.sheet
-            + TouchPrintStyles.sheet
+            + hoverTaxonomySheet + TouchPrintStyles.sheet
+    }
+
+    private static var hoverTaxonomySheet: AemiCSS.StyleSheet {
+        let nonObfContactLink =
+            CSSSelector.class(CVClasses.cvContact)
+            >> .compound([.element("a"), .not(.class(.preserved("obf-text")))])
+        return ThemeStyleSheet.squirclePillRules(
+            for: [
+                .class(SiteClasses.sectionNote) >> .element("a"),
+                .class(SiteClasses.railHead) >> .element("a"),
+                .class(CVClasses.org),
+                .class(CVClasses.k),
+                nonObfContactLink
+            ],
+            in: .overrides
+        )
+            + ThemeStyleSheet.prosePillRules(
+                for: [
+                    .class(SiteClasses.lede) >> .element("a"),
+                    .class(SiteClasses.prose) >> .element("a"),
+                    .class(CVClasses.points) >> .element("a")
+                ],
+                in: .overrides
+            )
     }
 
     private static var homeAndLedger: AemiCSS.StyleSheet {
@@ -101,10 +98,7 @@ enum SiteTheme {
                         .color(.var(ThemeVars.muted))
                             .maxWidth(.em(34))
                             .margin(.blockEnd, .var(ThemeVars.space6))
-                            .descendant(.element("a")) {
-                                CSSRuleItem.color(.var(ThemeVars.fg))
-                                inlineAccentLink
-                            }
+                            .descendant(.element("a")) { .color(.var(ThemeVars.fg)) }
                     }
                     .rule(.class(SiteClasses.railWrap)) { .margin(.blockEnd, .var(ThemeVars.space6)) }
                     .rule(.class(SiteClasses.railHead)) {
@@ -246,8 +240,9 @@ enum SiteTheme {
                             .margin(.inline, .calc(.var(SiteVars.hug) - .var(SiteVars.pad)))
                             .flexNone()
                     }
+                    // On fine-pointer desktop, bleed row highlight softly; keep flush on narrow/touch viewports.
                     .rule(.class(SiteClasses.row)) {
-                        SiteTheme.squircleRowSurface
+                        ThemeStyleSheet.squircleRowHighlight
                         CSSRuleItem.position(.relative)
                             .zIndex(0)
                             .display(.grid)
@@ -255,8 +250,9 @@ enum SiteTheme {
                             .alignItems(.baseline)
                             .gap(.column, .var(ThemeVars.space2))
                             .padding(.block, .rem(0.36))
-                            .padding(.inline, .rem(0.55))
-                            .margin(.inline, .rem(-0.55))
+                            .media(.raw("(hover:hover) and (pointer:fine)")) {
+                                .padding(.inline, .rem(0.55)).margin(.inline, .rem(-0.55))
+                            }
                             .child(.element("a")) {
                                 CSSRuleItem.fontWeight(.medium)
                                     .textDecoration(.none)
@@ -288,7 +284,10 @@ enum SiteTheme {
                         .fontSize(.rem(0.8125))
                             .color(.var(ThemeVars.muted))
                             .margin(.blockStart, .var(ThemeVars.space3))
-                            .descendant(.element("a")) { mutedHoverLink }
+                            .descendant(.element("a")) {
+                                CSSRuleItem.display(.inlineFlex).alignItems(.center)
+                                mutedHoverLink
+                            }
                     }
                     .rule(.class(SiteClasses.sym), preserved: true) {
                         .display(.inlineBlock)

@@ -51,7 +51,7 @@ enum ArticleStyles {
                         .lineHeight(.unitless(1.65))
                         .child(.universal + .universal) { .margin(.blockStart, .rem(1)) }
                         .descendant(.element("strong")) { .color(.var(ThemeVars.fg)).fontWeight(.semibold) }
-                        .descendant(.element("a")) { SiteTheme.inlineAccentLink }
+                        .descendant(.element("a")) { .color(.var(ThemeVars.fg)) }
                         .descendant(.element("h2")) {
                             .fontFamily(.var(ThemeVars.fontDisplay))
                                 .fontSize(.rem(1.5))

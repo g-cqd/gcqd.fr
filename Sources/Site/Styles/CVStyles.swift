@@ -89,12 +89,12 @@ enum CVStyles {
                         .gap(.column, .var(ThemeVars.space4))
                         .alignItems(.baseline)
                 }
-                .rule(.class(CVClasses.org), .class(CVClasses.k)) {
-                    SiteTheme.hoverRevealUnderline
-                    CSSRuleItem.hover { .textDecorationColor(.var(ThemeVars.faint)) }
+                .rule(.class(CVClasses.org)) {
+                    .fontWeight(.semibold).custom("justify-self", "start")
                 }
-                .rule(.class(CVClasses.org)) { .fontWeight(.semibold) }
-                .rule(.class(CVClasses.k)) { .fontWeight(.medium).color(.var(ThemeVars.fg)) }
+                .rule(.class(CVClasses.k)) {
+                    .fontWeight(.medium).color(.var(ThemeVars.fg)).custom("justify-self", "start")
+                }
                 .rule(.class(CVClasses.v)) { .color(.var(ThemeVars.muted)) }
                 .rule(.class(CVClasses.metaLine)) {
                     mutedSmall
