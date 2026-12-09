@@ -39,11 +39,35 @@ struct SocialLink: Sendable, Hashable {
 struct ArchivedPostMeta: Sendable, Hashable {
     let file: String
     let date: String
+    let displayDate: String?
     let title: String
     let description: String
     let routePath: String
-    let thumbnailSVG: String
-    let openGraphJPG: String
+    let thumbnailSVG: String?
+    let openGraphJPG: String?
+    let locale: LocaleIdentifier
+
+    init(
+        file: String,
+        date: String,
+        displayDate: String? = nil,
+        title: String,
+        description: String,
+        routePath: String,
+        thumbnailSVG: String? = nil,
+        openGraphJPG: String? = nil,
+        locale: LocaleIdentifier = .english
+    ) {
+        self.file = file
+        self.date = date
+        self.displayDate = displayDate
+        self.title = title
+        self.description = description
+        self.routePath = routePath
+        self.thumbnailSVG = thumbnailSVG
+        self.openGraphJPG = openGraphJPG
+        self.locale = locale
+    }
 }
 
 struct OlderArticle: Sendable, Hashable {
@@ -173,12 +197,36 @@ enum GCQDData {
     ]
 
     static let olderArticles: [OlderArticle] = [
-        OlderArticle(title: "Les bases", year: "2019", url: "https://web.archive.org/web/20190820/https://www.originecode.fr/developpement/basics/"),
-        OlderArticle(title: "Apprendre à coder", year: "2019", url: "https://web.archive.org/web/20190820/https://www.originecode.fr/developpement/learn-to-code/"),
-        OlderArticle(title: "Bêta", year: "2019", url: "https://web.archive.org/web/20190820/https://www.originecode.fr/developpement/beta/"),
-        OlderArticle(title: "Typographie", year: "2019", url: "https://web.archive.org/web/20190820/https://www.originecode.fr/design/typography/"),
-        OlderArticle(title: "Summer Works", year: "2019", url: "https://web.archive.org/web/20190820/https://www.originecode.fr/design/summer-works/")
+        OlderArticle(title: "Les bases", year: "2019", url: "/19/basics"),
+        OlderArticle(title: "Apprendre à coder", year: "2019", url: "/19/learn-to-code"),
+        OlderArticle(title: "Bêta", year: "2019", url: "/19/beta"),
+        OlderArticle(title: "Typographie", year: "2019", url: "/19/typography"),
+        OlderArticle(title: "Summer Works", year: "2019", url: "/19/summer-works")
     ]
+
+    static let archived2019Posts: [ArchivedPostMeta] = [
+        ArchivedPostMeta(file: "archive-2019/basics.md", date: "2019-01-05", displayDate: "2019", title: "Les bases", description: "Les basiques de l’apprentissage de la programmation en autonomie.", routePath: "/19/basics", locale: .french),
+        ArchivedPostMeta(file: "archive-2019/learn-to-code.md", date: "2019-01-04", displayDate: "2019", title: "Apprendre à coder", description: "Deux plateformes pour apprendre ou approfondir les technologies de l’information depuis chez soi.", routePath: "/19/learn-to-code", locale: .french),
+        ArchivedPostMeta(file: "archive-2019/beta.md", date: "2019-01-03", displayDate: "2019", title: "Bêta", description: "Retour d’expérience sur une année en tant que bêta-testeur public sur iOS.", routePath: "/19/beta", locale: .french),
+        ArchivedPostMeta(file: "archive-2019/typography.md", date: "2019-01-02", displayDate: "2019", title: "Typographie", description: "Réflexions sur le web design, l’expérience utilisateur et la typographie.", routePath: "/19/typography", locale: .french),
+        ArchivedPostMeta(file: "archive-2019/summer-works.md", date: "2019-01-01", displayDate: "2019", title: "Summer Works", description: "Nouveau thème WordPress minimaliste aemi et travaux d’été.", routePath: "/19/summer-works", locale: .french)
+    ]
+
+    static func personJSONLD(locale: LocaleIdentifier) -> String {
+        let jobTitle = CVData.title.text(locale)
+        let city = locale.languageCode == "fr" ? "Aix-la-Chapelle" : "Aachen"
+        return """
+        {"@context":"https://schema.org","@type":"Person","name":"\(ownerName)","jobTitle":"\(jobTitle)","url":"https://gcqd.fr","email":"mailto:\(email)","address":{"@type":"PostalAddress","addressLocality":"\(city)","addressCountry":"DE"},"worksFor":{"@type":"Organization","name":"Maintastic","url":"https://www.maintastic.com/"},"sameAs":["https://github.com/g-cqd","https://www.linkedin.com/in/gcqd","https://bsky.app/profile/gcqd.fr","https://mastodon.social/@gcqd","https://aemi.studio"]}
+        """
+    }
+
+    static func articleJSONLD(_ post: ArchivedPostMeta) -> String {
+        let escapedTitle = post.title.replacingOccurrences(of: "\"", with: "\\\"")
+        let escapedDesc = post.description.replacingOccurrences(of: "\"", with: "\\\"")
+        return """
+        {"@context":"https://schema.org","@type":"BlogPosting","headline":"\(escapedTitle)","description":"\(escapedDesc)","datePublished":"\(post.date)","inLanguage":"\(post.locale.code)","url":"https://gcqd.fr\(post.routePath)","author":{"@type":"Person","name":"\(ownerName)","url":"https://gcqd.fr"}}
+        """
+    }
 
     static let artifacts: [ArtifactItem] = [
         ArtifactItem(name: "Aemi WordPress theme", years: "2018–2021", url: "https://github.com/g-cqd/aemi-wp"),

@@ -12,7 +12,8 @@ struct GCQDHomePage: Page {
             description: locale.languageCode == "fr"
                 ? "Ingénieur iOS. Swift, iOS et macOS, outils de développement et design d’interface."
                 : "iOS engineer working in Swift across iOS, macOS, developer tools and interface design.",
-            openGraphImage: "https://gcqd.fr/assets/images/thumbnails/home.opengraph.jpg"
+            openGraphImage: "https://gcqd.fr/assets/images/thumbnails/home.opengraph.jpg",
+            jsonLD: [GCQDData.personJSONLD(locale: locale)]
         )
     }
 

@@ -130,6 +130,18 @@
         "fr": { "stringUnit": { "state": "translated", "value": "Version ATS" } }
       }
     },
+    "cv.pdf": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "PDF" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "PDF" } }
+      }
+    },
+    "cv.ats_pdf": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "ATS PDF" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "PDF ATS" } }
+      }
+    },
     "cv.designed": {
       "localizations": {
         "en": { "stringUnit": { "state": "translated", "value": "Full layout" } },

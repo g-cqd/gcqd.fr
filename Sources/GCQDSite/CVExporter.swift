@@ -2,23 +2,23 @@ internal import Esperluette
 internal import Foundation
 
 enum CVExporter {
-    static func writeExports(to output: String) throws {
+    static func writeExports(to output: String, repos: [String: GitHubRepo]) throws {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
 
         for locale in [LocaleIdentifier.english, LocaleIdentifier.french] {
             let suffix = locale.languageCode == "fr" ? ".fr" : ""
             let txtURL = URL(fileURLWithPath: output).appendingPathComponent("cv\(suffix).txt")
-            try renderPlainText(locale: locale).write(to: txtURL, atomically: true, encoding: .utf8)
+            try renderPlainText(locale: locale, repos: repos).write(to: txtURL, atomically: true, encoding: .utf8)
 
-            let resume = buildJSONResume(locale: locale)
+            let resume = buildJSONResume(locale: locale, repos: repos)
             let data = try encoder.encode(resume)
             let jsonURL = URL(fileURLWithPath: output).appendingPathComponent("cv\(suffix).json")
             try data.write(to: jsonURL, options: .atomic)
         }
     }
 
-    private static func renderPlainText(locale: LocaleIdentifier) -> String {
+    private static func renderPlainText(locale: LocaleIdentifier, repos: [String: GitHubRepo]) -> String {
         let isFR = locale.languageCode == "fr"
         let present = isFR ? "aujourd’hui" : "Present"
         var lines: [String] = [
@@ -52,6 +52,14 @@ enum CVExporter {
             lines.append("- \(k.text(locale)): \(v.text(locale))")
         }
         lines.append("")
+        lines.append("OPEN SOURCE")
+        for key in GCQDData.cvProjects {
+            guard let repo = repos[key] else { continue }
+            let desc = GCQDData.shortDescriptions[key]?.text(locale) ?? repo.description
+            let rel = repo.release.map { " (\($0))" } ?? ""
+            lines.append("- \(repo.name)\(rel): \(desc) — https://github.com/\(repo.owner)/\(repo.name)")
+        }
+        lines.append("")
         lines.append(isFR ? "PRIX & CERTIFICATIONS" : "AWARDS & CERTIFICATIONS")
         for item in CVData.awards {
             lines.append("- \(item.name) (\(item.when.text(locale))): \(item.detail.text(locale))")
@@ -72,7 +80,7 @@ enum CVExporter {
         return lines.joined(separator: "\n") + "\n"
     }
 
-    private static func buildJSONResume(locale: LocaleIdentifier) -> JSONResume {
+    private static func buildJSONResume(locale: LocaleIdentifier, repos: [String: GitHubRepo]) -> JSONResume {
         JSONResume(
             basics: JSONResume.Basics(
                 name: GCQDData.ownerName,
@@ -113,6 +121,15 @@ enum CVExporter {
                 JSONResume.Skill(
                     name: k.text(locale),
                     keywords: v.text(locale).split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }
+                )
+            },
+            projects: GCQDData.cvProjects.compactMap { key -> JSONResume.Project? in
+                guard let repo = repos[key] else { return nil }
+                return JSONResume.Project(
+                    name: repo.name,
+                    description: GCQDData.shortDescriptions[key]?.text(locale) ?? repo.description,
+                    url: "https://github.com/\(repo.owner)/\(repo.name)",
+                    version: repo.release
                 )
             },
             awards: CVData.awards.map { item in
@@ -183,6 +200,12 @@ private struct JSONResume: Encodable {
         let name: String
         let keywords: [String]
     }
+    struct Project: Encodable {
+        let name: String
+        let description: String
+        let url: String
+        let version: String?
+    }
     struct Award: Encodable {
         let title: String
         let date: String
@@ -207,6 +230,7 @@ private struct JSONResume: Encodable {
     let work: [Work]
     let education: [Education]
     let skills: [Skill]
+    let projects: [Project]
     let awards: [Award]
     let volunteer: [Volunteer]
     let languages: [Language]
