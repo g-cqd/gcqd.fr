@@ -24,7 +24,7 @@ During the last year, PlanetHoster released a new hosting solution. It is totall
 
 Firstly, go to [World Lite – PlanetHoster](https://www.planethoster.com/en/World-Lite). It’s a free and easy-to-use web hosting solution. PHP, MySQL Database, Email and Site Builder are included.
 
-[![](/assets/images/attached/18/11/29/wordlite_opt.png)](https://www.planethoster.com/en/World-Lite)
+[![PlanetHoster World-Lite](asset:assets/images/attached/18/11/29/wordlite_opt.png)](https://www.planethoster.com/en/World-Lite)
 
 - Choose a domain name.
 - Choose a datacenter : France or Canada.

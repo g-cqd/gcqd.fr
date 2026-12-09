@@ -1,0 +1,250 @@
+internal import Esperluette
+
+enum SiteTheme {
+    static let hoverRevealUnderline: CSSRuleItem =
+        CSSRuleItem.textDecoration(.underline)
+        .textDecorationColor(.transparent)
+        .textUnderlineOffset(.em(0.2))
+        .transition("text-decoration-color", .ms(140), .ease)
+
+    static let inlineAccentLink: CSSRuleItem =
+        CSSRuleItem.textDecorationColor(.var(ThemeVars.faint))
+        .textUnderlineOffset(.em(0.2))
+        .transition("text-decoration-color", .ms(140), .ease)
+        .hover { .textDecorationColor(.var(ThemeVars.fg)) }
+
+    static let mutedHoverLink: CSSRuleItem =
+        CSSRuleItem.textDecoration(.none)
+        .transition("color", .ms(140), .ease)
+        .hover { .color(.var(ThemeVars.fg)) }
+
+    static let displayTitleSize = CSSLength.clamp(
+        min: .rem(1.75),
+        preferred: .calc(.rem(1.2) + .vw(2.4)),
+        max: .rem(2.75)
+    )
+
+    static func displayTitleBlock(
+        lineHeight: Double,
+        weight: CSSTypographyValue.FontWeight? = nil,
+        blockMargin: CSSLength? = nil
+    ) -> CSSRuleItem {
+        var item = CSSRuleItem.fontFamily(.var(ThemeVars.fontDisplay))
+            .fontSize(displayTitleSize)
+            .letterSpacing(.em(-0.025))
+            .lineHeight(.unitless(lineHeight))
+        if let weight { item = item.fontWeight(weight) }
+        if let blockMargin { item = item.margin(.block, blockMargin) }
+        return item
+    }
+
+    static func squircleRadius(_ radius: CSSLength) -> CSSRuleItem {
+        CSSRuleItem.supports(.supportsCornerShape(.squircle)) {
+            .cornerShape(.superellipse(1.65))
+                .borderRadius(radius)
+        }
+    }
+
+    static let metaFlexBaseline: CSSRuleItem =
+        CSSRuleItem.display(.flex)
+        .flexWrap(.wrap)
+        .alignItems(.baseline)
+        .color(.var(ThemeVars.muted))
+        .fontVariantNumeric(.tabularNums)
+
+    static func spaceBetweenRow(gap: CSSLength) -> CSSRuleItem {
+        CSSRuleItem.display(.flex)
+            .justifyContent(.spaceBetween)
+            .alignItems(.baseline)
+            .gap(gap)
+    }
+
+    static let styleSheet: AemiCSS.StyleSheet =
+        ThemeStyleSheet.base + homeAndLedger + CVStyles.sheet + ArticleStyles.sheet + TouchPrintStyles.sheet
+
+    private static let homeAndLedger = AemiCSS.StyleSheet {
+        .fontFace(family: "Inter Display Web", url: "/assets/fonts/InterDisplay-Medium.woff2", weight: .medium)
+            .fontFace(family: "Inter Display Web", url: "/assets/fonts/InterDisplay-SemiBold.woff2", weight: .semibold)
+
+            .layer(.overrides) {
+                .rule(.class(SiteClasses.lede)) {
+                    .color(.var(ThemeVars.muted))
+                        .maxWidth(.em(34))
+                        .margin(.blockEnd, .var(ThemeVars.space6))
+                        .descendant(.element("a")) {
+                            CSSRuleItem.color(.var(ThemeVars.fg))
+                            inlineAccentLink
+                        }
+                }
+                .rule(.class(SiteClasses.railWrap)) { .margin(.blockEnd, .var(ThemeVars.space6)) }
+                .rule(.class(SiteClasses.railHead)) {
+                    spaceBetweenRow(gap: .var(ThemeVars.space4))
+                    CSSRuleItem.descendant(.element("a")) {
+                        CSSRuleItem.fontSize(.rem(0.8125)).color(.var(ThemeVars.muted))
+                        mutedHoverLink
+                    }
+                }
+                .rule(.class(ThemeClasses.railTrack)) {
+                    .display(.flex)
+                        .gap(.var(ThemeVars.space4))
+                        .padding(.zero)
+                        .margin(.zero)
+                        .listStyleNone()
+                        .child(.element("li")) {
+                            .flex(0, 0, .min(.calc((.var(ThemeVars.measure) - .var(ThemeVars.space4)) / 2), .vw(78)))
+                                .scrollSnapAlign(.start)
+                                .display(.flex)
+                                .lastChild { .scrollSnapAlign(.end) }
+                        }
+                }
+                .rule(.class(SiteClasses.card)) {
+                    .set(SiteVars.pad, #cssLength("1rem"))
+                        .set(SiteVars.capsule, #cssLength("4px"))
+                        .set(SiteVars.capsuleGap, #cssLength("0.75rem"))
+                        .set(SiteVars.hug, #cssLength("8px"))
+                        .set(SiteVars.cardR, .calc(.var(SiteVars.hug) + .var(SiteVars.capsule) / 2 + .px(1)))
+                        .position(.relative)
+                        .flex(1)
+                        .display(.flex)
+                        .flexDirection(.column)
+                        .gap(.var(ThemeVars.space2))
+                        .minHeight(.rem(12.5))
+                        .padding(.var(SiteVars.pad), .var(SiteVars.pad), .var(SiteVars.hug))
+                        .background(.var(ThemeVars.surface))
+                        .border(.px(1), .solid, .var(ThemeVars.rule))
+                        .borderRadius(.var(SiteVars.cardR))
+                        .overflow(.clip)
+                        .textDecoration(.none)
+                        .color(.inherit)
+                        .transition("border-color", .ms(140), .ease)
+                        .hover { .borderColor(.var(ThemeVars.faint)) }
+                        .child(.not(.class(SiteClasses.spark))) { .position(.relative).zIndex(1) }
+                    squircleRadius(.calc(.var(SiteVars.cardR) * 1.28))
+                }
+                .rule(.class(SiteClasses.owner)) {
+                    .fontSize(.rem(0.8125))
+                        .letterSpacing(.var(ThemeVars.trackSmall))
+                        .color(.var(ThemeVars.muted))
+                        .lineHeight(.unitless(1.2))
+                }
+                .rule(.class(SiteClasses.repo)) {
+                    .fontFamily(.var(ThemeVars.fontDisplay))
+                        .fontWeight(.medium)
+                        .letterSpacing(.em(-0.025))
+                        .fontSize(.rem(1.6))
+                        .lineHeight(.unitless(1.05))
+                        .overflowWrap(.anywhere)
+                }
+                .rule(.class(SiteClasses.about)) {
+                    .color(.var(ThemeVars.muted))
+                        .fontSize(.rem(0.8125))
+                        .lineHeight(.unitless(1.45))
+                }
+                .rule(.class(SiteClasses.facts)) {
+                    metaFlexBaseline
+                    CSSRuleItem.margin(.blockStart, .auto)
+                        .padding(.blockStart, .var(ThemeVars.space3))
+                        .position(.relative)
+                        .zIndex(1)
+                        .gap(.rem(0.2), .rem(0.75))
+                        .fontSize(.rem(0.75))
+                        .letterSpacing(.var(ThemeVars.trackSmall))
+                        .descendant(.element("b")) { .color(.var(ThemeVars.fg)).fontWeight(.medium) }
+                }
+                .rule(.class(SiteClasses.mono)) {
+                    .fontFamily(.var(ThemeVars.fontMono))
+                        .fontSize(.em(0.92))
+                        .letterSpacing(.zero)
+                        .fontVariantNumeric(.tabularNums)
+                }
+                .rule(.class(SiteClasses.spark), preserved: true) {
+                    .position(.absolute)
+                        .zIndex(0)
+                        .inset(.inline, .zero)
+                        .width(.percent(100))
+                        .inset(
+                            .blockEnd,
+                            .calc(.var(SiteVars.hug) + .var(SiteVars.capsule) + .var(SiteVars.capsuleGap) / 2)
+                        )
+                        .height(.rem(2.75))
+                        .color(.var(ThemeVars.rule))
+                        .pointerEvents(.none)
+                        .maskImage(
+                            .linearGradient(
+                                .toBottom,
+                                [.stop(.validatedHex("#000000"), .percent(35)), .color(.transparent)]
+                            )
+                        )
+                }
+                .rule(.class(SiteClasses.capsule), preserved: true) {
+                    .display(.block)
+                        .width(.calc(.percent(100) + 2 * (.var(SiteVars.pad) - .var(SiteVars.hug))))
+                        .height(.var(SiteVars.capsule))
+                        .margin(.blockStart, .var(SiteVars.capsuleGap))
+                        .margin(.inline, .calc(.var(SiteVars.hug) - .var(SiteVars.pad)))
+                        .borderRadius(.px(999))
+                        .overflow(.clip)
+                        .flexNone()
+                }
+                .rule(.class(SiteClasses.row)) {
+                    .position(.relative)
+                        .display(.grid)
+                        .gridTemplateColumns(.length(.auto), .minmax(.zero, .fr(1)), .length(.auto))
+                        .alignItems(.baseline)
+                        .gap(.column, .var(ThemeVars.space2))
+                        .padding(.block, .rem(0.3))
+                        .child(.element("a")) {
+                            CSSRuleItem.fontWeight(.medium)
+                            hoverRevealUnderline
+                            CSSRuleItem.hover { .textDecorationColor(.var(ThemeVars.faint)) }
+                        }
+                }
+                .rule(.class(SiteClasses.desc)) {
+                    .color(.var(ThemeVars.muted))
+                        .overflow(.hidden)
+                        .textOverflow(.ellipsis)
+                        .whiteSpace(.nowrap)
+                        .minWidth(.zero)
+                }
+                .rule(.class(SiteClasses.meta), .class(CVClasses.when)) {
+                    .color(.var(ThemeVars.muted))
+                        .fontVariantNumeric(.tabularNums)
+                        .fontSize(.rem(0.8125))
+                        .letterSpacing(.var(ThemeVars.trackSmall))
+                        .whiteSpace(.nowrap)
+                }
+                .rule(.class(SiteClasses.tag)) {
+                    .fontSize(.rem(0.75))
+                        .color(.var(ThemeVars.muted))
+                        .border(.px(1), .solid, .var(ThemeVars.rule))
+                        .padding(.zero, .em(0.4))
+                        .borderRadius(.px(4))
+                }
+                .rule(.class(SiteClasses.sectionNote)) {
+                    .fontSize(.rem(0.8125))
+                        .color(.var(ThemeVars.muted))
+                        .margin(.blockStart, .var(ThemeVars.space3))
+                        .descendant(.element("a")) { mutedHoverLink }
+                }
+                .rule(.class(SiteClasses.sym), preserved: true) {
+                    .display(.inlineBlock)
+                        .height(.em(0.76))
+                        .width(.auto)
+                        .verticalAlign(.em(-0.06))
+                        .margin(.inlineStart, .em(0.22))
+                        .flexNone()
+                }
+                .rule(.class(SiteClasses.visuallyHidden)) {
+                    .position(.absolute)
+                        .width(.px(1))
+                        .height(.px(1))
+                        .padding(.zero)
+                        .margin(.px(-1))
+                        .overflow(.hidden)
+                        .clipPath(.inset(.percent(50)))
+                        .whiteSpace(.nowrap)
+                        .borderNone()
+                }
+            }
+    }
+}

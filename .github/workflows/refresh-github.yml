@@ -1,0 +1,80 @@
+name: Refresh GitHub Snapshot
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    name: Update _data/github.json
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch repository metrics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, urllib.request
+
+          site = json.loads(pathlib.Path("Sources/Site/Resources/site.json").read_text())
+          repos = sorted(set(site["nowRepos"] + site["swiftToolingRepos"] + site["aemiPackagesRepos"] + site["cvProjects"]))
+          headers = {"Accept": "application/vnd.github+json", "User-Agent": "gcqd-site-refresh"}
+          if os.environ.get("GH_TOKEN"):
+              headers["Authorization"] = f"Bearer {os.environ['GH_TOKEN']}"
+
+          def get(url):
+              req = urllib.request.Request(url, headers=headers)
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  return json.loads(resp.read().decode())
+
+          existing_path = pathlib.Path("_data/github.json")
+          snapshot = json.loads(existing_path.read_text()) if existing_path.exists() else {}
+
+          for full in repos:
+              try:
+                  info = get(f"https://api.github.com/repos/{full}")
+                  langs = get(f"https://api.github.com/repos/{full}/languages")
+                  release = None
+                  try:
+                      rel = get(f"https://api.github.com/repos/{full}/releases/latest")
+                      release = rel.get("tag_name")
+                  except Exception:
+                      pass
+                  weekly = snapshot.get(full, {}).get("weekly")
+                  try:
+                      part = get(f"https://api.github.com/repos/{full}/stats/participation")
+                      if isinstance(part, dict) and isinstance(part.get("all"), list):
+                          weekly = part["all"]
+                  except Exception:
+                      pass
+                  owner, name = full.split("/", 1)
+                  snapshot[full] = {
+                      "owner": owner,
+                      "name": name,
+                      "description": info.get("description") or snapshot.get(full, {}).get("description", ""),
+                      "release": release,
+                      "pushed": info.get("pushed_at", ""),
+                      "weekly": weekly,
+                      "languages": langs,
+                  }
+              except Exception as exc:
+                  print(f"Skipping {full}: {exc}")
+
+          existing_path.write_text(json.dumps(snapshot, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+          PY
+
+      - name: Commit updated snapshot if changed
+        run: |
+          if ! git diff --quiet _data/github.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add _data/github.json
+            git commit -m "chore(data): refresh GitHub repository snapshot"
+            git push
+          fi

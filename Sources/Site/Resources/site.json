@@ -1,0 +1,431 @@
+{
+  "ownerName": "Guillaume Coquard",
+  "email": "public@gcqd.fr",
+  "phone": "+33 7 61 37 01 07",
+  "nowRepos": [
+    "g-cqd/Ask",
+    "g-cqd/Sunset",
+    "g-cqd/deadwood",
+    "g-cqd/arcleak",
+    "g-cqd/swift-search",
+    "g-cqd/AemiHTTP",
+    "g-cqd/AemiJSON",
+    "g-cqd/litmus"
+  ],
+  "swiftToolingRepos": [
+    "g-cqd/deadwood",
+    "g-cqd/arcleak",
+    "g-cqd/swift-search",
+    "g-cqd/dolly",
+    "g-cqd/litmus",
+    "g-cqd/project-hooks",
+    "g-cqd/swift-ci"
+  ],
+  "aemiPackagesRepos": [
+    "g-cqd/Aemi",
+    "g-cqd/AemiHTTP",
+    "g-cqd/AemiJSON",
+    "g-cqd/AemiHTML",
+    "g-cqd/AemiMarkdown",
+    "g-cqd/AemiRegex",
+    "g-cqd/AemiMermaid",
+    "g-cqd/AemiTextUI",
+    "g-cqd/AemiHMMML"
+  ],
+  "cvProjects": [
+    "g-cqd/Ask",
+    "g-cqd/deadwood",
+    "g-cqd/arcleak",
+    "g-cqd/AemiHTTP",
+    "g-cqd/AemiJSON"
+  ],
+  "languageColors": {
+    "Swift": "#F05138",
+    "C": "#555555",
+    "C++": "#f34b7d",
+    "Objective-C": "#438eff",
+    "Python": "#3572A5",
+    "Shell": "#89e051",
+    "JavaScript": "#f1e05a",
+    "TypeScript": "#3178c6",
+    "HTML": "#e34c26",
+    "CSS": "#663399",
+    "Ruby": "#701516",
+    "Rust": "#dea584",
+    "Go": "#00ADD8",
+    "Makefile": "#427819",
+    "CMake": "#DA3434"
+  },
+  "shortDescriptions": {
+    "g-cqd/Ask": {
+      "en": "Minimal coding agent for the terminal",
+      "fr": "Agent de code minimal pour le terminal"
+    },
+    "g-cqd/Sunset": {
+      "en": "Native WebKit browser built from scratch for macOS",
+      "fr": "Navigateur WebKit natif développé de zéro pour macOS"
+    },
+    "g-cqd/deadwood": {
+      "en": "Unused-code analyzer for Swift",
+      "fr": "Analyseur de code mort pour Swift"
+    },
+    "g-cqd/arcleak": {
+      "en": "Static retain-cycle analyzer for Swift",
+      "fr": "Analyseur statique de cycles de rétention pour Swift"
+    },
+    "g-cqd/swift-search": {
+      "en": "Swift symbol & reference search CLI + MCP server",
+      "fr": "CLI et serveur MCP de recherche de symboles Swift"
+    },
+    "g-cqd/dolly": {
+      "en": "Code-duplication analyzer for Swift",
+      "fr": "Analyseur de duplication de code pour Swift"
+    },
+    "g-cqd/litmus": {
+      "en": "Mutation testing for Swift",
+      "fr": "Mutation testing pour Swift"
+    },
+    "g-cqd/project-hooks": {
+      "en": "Git hook runner for Swift & multi-language repos",
+      "fr": "Exécuteur de hooks Git pour projets Swift et polyglottes"
+    },
+    "g-cqd/swift-ci": {
+      "en": "Reusable GitHub Actions CI for Swift packages",
+      "fr": "Workflows GitHub Actions réutilisables pour packages Swift"
+    },
+    "g-cqd/Aemi": {
+      "en": "Foundational Swift primitives, IO, lexers, color & SIMD",
+      "fr": "Primitives Swift de base, IO, lexeurs, couleur & SIMD"
+    },
+    "g-cqd/AemiHTTP": {
+      "en": "Native Swift HTTP/1.1, HTTP/2 & HTTP/3 client/server",
+      "fr": "Client/serveur HTTP/1.1, HTTP/2 et HTTP/3 natif en Swift"
+    },
+    "g-cqd/AemiJSON": {
+      "en": "Zero-Foundation SIMD JSON engine, Codable & Schema",
+      "fr": "Moteur JSON SIMD sans Foundation, Codable & Schema"
+    },
+    "g-cqd/AemiHTML": {
+      "en": "WHATWG-conformant HTML5 parser & serializer",
+      "fr": "Parseur et sérialiseur HTML5 conforme WHATWG"
+    },
+    "g-cqd/AemiMarkdown": {
+      "en": "CommonMark + GFM + footnotes + front-matter parser",
+      "fr": "Parseur CommonMark + GFM + notes + front matter"
+    },
+    "g-cqd/AemiRegex": {
+      "en": "Linear-time NFA/DFA regular expression engine",
+      "fr": "Moteur d’expressions régulières NFA/DFA temps linéaire"
+    },
+    "g-cqd/AemiMermaid": {
+      "en": "Mermaid diagram parser & SVG renderer in Swift",
+      "fr": "Parseur et moteur SVG Mermaid en Swift"
+    },
+    "g-cqd/AemiTextUI": {
+      "en": "Terminal UI components in pure Swift",
+      "fr": "Composants d’interface terminal en Swift pur"
+    },
+    "g-cqd/AemiHMMML": {
+      "en": "Markup & document tooling in Swift",
+      "fr": "Outillage de balisage et de documents en Swift"
+    }
+  },
+  "work": [
+    {
+      "org": "Maintastic",
+      "role": {
+        "en": "iOS Software Engineer",
+        "fr": "Ingénieur logiciel iOS"
+      },
+      "start": "2024",
+      "end": null,
+      "url": {
+        "en": "https://www.maintastic.com/",
+        "fr": "https://www.maintastic.com/"
+      }
+    },
+    {
+      "org": "Aemi Studio",
+      "role": {
+        "en": "Independent apps",
+        "fr": "Apps indépendantes"
+      },
+      "start": "2024",
+      "end": null,
+      "url": {
+        "en": "https://aemi.studio",
+        "fr": "https://aemi.studio/fr/"
+      }
+    },
+    {
+      "org": "Apple Developer Academy",
+      "role": {
+        "en": "Student · Naples",
+        "fr": "Étudiant · Naples"
+      },
+      "start": "2023",
+      "end": "2024",
+      "url": {
+        "en": "https://www.developeracademy.unina.it/en/",
+        "fr": "https://www.developeracademy.unina.it/en/"
+      }
+    },
+    {
+      "org": "SERMA Safety & Security",
+      "role": {
+        "en": "Cybersecurity Engineer",
+        "fr": "Ingénieur cybersécurité"
+      },
+      "start": "2021",
+      "end": "2023",
+      "url": {
+        "en": "https://www.serma-safety-security.com/en/",
+        "fr": "https://www.serma-safety-security.com/"
+      }
+    },
+    {
+      "org": "Orange",
+      "role": {
+        "en": "Apprentice Software Engineer",
+        "fr": "Ingénieur logiciel en alternance"
+      },
+      "start": "2018",
+      "end": "2021",
+      "url": {
+        "en": "https://www.orange.com/en",
+        "fr": "https://www.orange.com/fr"
+      }
+    }
+  ],
+  "appsAndSystems": [
+    {
+      "name": "Ask",
+      "url": "https://github.com/g-cqd/Ask",
+      "desc": {
+        "en": "Minimal coding agent for the terminal",
+        "fr": "Agent de code minimal pour le terminal"
+      }
+    },
+    {
+      "name": "Sunset",
+      "url": "https://github.com/g-cqd/Sunset",
+      "desc": {
+        "en": "Native WebKit browser built from scratch for macOS",
+        "fr": "Navigateur WebKit natif développé de zéro pour macOS"
+      }
+    },
+    {
+      "name": "Aemi Studio",
+      "url": "https://aemi.studio",
+      "desc": {
+        "en": "Cami Calendar, Nad & Stations for Apple platforms",
+        "fr": "Cami Calendar, Nad & Stations pour plateformes Apple"
+      }
+    },
+    {
+      "name": "ProcessMonitor",
+      "url": "https://github.com/g-cqd/ProcessMonitor",
+      "desc": {
+        "en": "Lightweight macOS menu-bar process monitor",
+        "fr": "Moniteur de processus léger pour la barre des menus macOS"
+      }
+    },
+    {
+      "name": "GameHub",
+      "url": "https://github.com/g-cqd/GameHub",
+      "desc": {
+        "en": "Native macOS game launcher & library",
+        "fr": "Lanceur et bibliothèque de jeux natif pour macOS"
+      }
+    },
+    {
+      "name": "xcode-themes",
+      "url": "https://github.com/g-cqd/xcode-themes",
+      "desc": {
+        "en": "Monochrome & calm Xcode color themes",
+        "fr": "Thèmes de couleurs calmes et monochromes pour Xcode"
+      }
+    }
+  ],
+  "socials": [
+    {
+      "name": "GitHub",
+      "handle": "@g-cqd",
+      "url": "https://github.com/g-cqd",
+      "isMe": false
+    },
+    {
+      "name": "LinkedIn",
+      "handle": "in/gcqd",
+      "url": "https://www.linkedin.com/in/gcqd",
+      "isMe": false
+    },
+    {
+      "name": "Bluesky",
+      "handle": "@gcqd.fr",
+      "url": "https://bsky.app/profile/gcqd.fr",
+      "isMe": false
+    },
+    {
+      "name": "Mastodon",
+      "handle": "@gcqd@mastodon.social",
+      "url": "https://mastodon.social/@gcqd",
+      "isMe": true
+    },
+    {
+      "name": "Threads",
+      "handle": "@g.cqd",
+      "url": "https://www.threads.net/@g.cqd",
+      "isMe": false
+    },
+    {
+      "name": "X",
+      "handle": "@gcqd_",
+      "url": "https://x.com/gcqd_",
+      "isMe": false
+    },
+    {
+      "name": "Instagram",
+      "handle": "@g.cqd",
+      "url": "https://www.instagram.com/g.cqd",
+      "isMe": false
+    },
+    {
+      "name": "Email",
+      "handle": "public@gcqd.fr",
+      "url": "mailto:public@gcqd.fr",
+      "isMe": false
+    }
+  ],
+  "archivedPosts": [
+    {
+      "file": "2024-04-10-suibridge-an-interface-between-swiftui-and-uikit.md",
+      "date": "2024-04-10",
+      "title": "SUIBridge: an interface between SwiftUI and UIKit",
+      "description": "Bridging SwiftUI and UIKit cleanly across iOS applications.",
+      "routePath": "/24/04/10/suibridge-an-interface-between-swiftui-and-uikit",
+      "thumbnailSVG": "/assets/images/thumbnails/24/04/10/suibridge.svg",
+      "locale": "en"
+    },
+    {
+      "file": "2022-07-04-Wireguard-full-power-with-warp-and-nextdns.md",
+      "date": "2022-07-04",
+      "title": "WireGuard full power with WARP and NextDNS",
+      "description": "Combining WireGuard, Cloudflare WARP and NextDNS for encrypted mobile traffic.",
+      "routePath": "/22/07/04/Wireguard-full-power-with-warp-and-nextdns",
+      "thumbnailSVG": "/assets/images/thumbnails/22/07/04/wg-warp-nextdns.svg",
+      "locale": "en"
+    },
+    {
+      "file": "2022-06-20-yet-another-way-to-enumerate-wordpress-users-through-login-page.md",
+      "date": "2022-06-20",
+      "title": "Yet another way to enumerate WordPress users through login page",
+      "description": "Observing login-page timing and error behavior to enumerate WordPress accounts.",
+      "routePath": "/22/06/20/yet-another-way-to-enumerate-wordpress-users-through-login-page",
+      "thumbnailSVG": "/assets/images/thumbnails/22/06/20/wordpress-enumeration.svg",
+      "locale": "en"
+    },
+    {
+      "file": "2021-05-20-aemijs-vanilla-independent-but-powerful.md",
+      "date": "2021-05-20",
+      "title": "AemiJS: vanilla, independent, but powerful",
+      "description": "Building a tiny zero-dependency JavaScript framework.",
+      "routePath": "/21/05/20/aemijs-vanilla-independent-but-powerful",
+      "thumbnailSVG": "/assets/images/thumbnails/21/05/20/aemijs.svg",
+      "locale": "en"
+    },
+    {
+      "file": "2021-05-19-install-wordpress-with-xampp-on-macos.md",
+      "date": "2021-05-19",
+      "title": "Install WordPress with XAMPP on macOS",
+      "description": "Setting up a local WordPress instance with XAMPP on macOS.",
+      "routePath": "/21/05/19/install-wordpress-with-xampp-on-macos",
+      "thumbnailSVG": "/assets/images/thumbnails/21/05/19/wordpress-xampp.svg",
+      "locale": "en"
+    },
+    {
+      "file": "archive-2019/basics.md",
+      "date": "2019-01-05",
+      "displayDate": "2019",
+      "title": "Les bases",
+      "description": "Les basiques de l’apprentissage de la programmation en autonomie.",
+      "routePath": "/19/basics",
+      "locale": "fr"
+    },
+    {
+      "file": "archive-2019/learn-to-code.md",
+      "date": "2019-01-04",
+      "displayDate": "2019",
+      "title": "Apprendre à coder",
+      "description": "Deux plateformes pour apprendre ou approfondir les technologies de l’information depuis chez soi.",
+      "routePath": "/19/learn-to-code",
+      "locale": "fr"
+    },
+    {
+      "file": "archive-2019/beta.md",
+      "date": "2019-01-03",
+      "displayDate": "2019",
+      "title": "Bêta",
+      "description": "Retour d’expérience sur une année en tant que bêta-testeur public sur iOS.",
+      "routePath": "/19/beta",
+      "locale": "fr"
+    },
+    {
+      "file": "archive-2019/typography.md",
+      "date": "2019-01-02",
+      "displayDate": "2019",
+      "title": "Typographie",
+      "description": "Réflexions sur le web design, l’expérience utilisateur et la typographie.",
+      "routePath": "/19/typography",
+      "locale": "fr"
+    },
+    {
+      "file": "archive-2019/summer-works.md",
+      "date": "2019-01-01",
+      "displayDate": "2019",
+      "title": "Summer Works",
+      "description": "Nouveau thème WordPress minimaliste aemi et travaux d’été.",
+      "routePath": "/19/summer-works",
+      "locale": "fr"
+    },
+    {
+      "file": "2018-11-29-virtual-hosts-with-xampp.md",
+      "date": "2018-11-29",
+      "title": "Virtual Hosts with XAMPP",
+      "description": "Configuring Apache Virtual Hosts with XAMPP on macOS.",
+      "routePath": "/18/11/29/virtual-hosts-with-xampp",
+      "thumbnailSVG": "/assets/images/thumbnails/18/11/29/vhosts-xampp.svg",
+      "locale": "en"
+    },
+    {
+      "file": "2018-11-29-first-database-with-xampp.md",
+      "date": "2018-11-29",
+      "title": "First database with XAMPP",
+      "description": "Creating a first local MySQL database with XAMPP.",
+      "routePath": "/18/11/29/first-database-with-xampp",
+      "thumbnailSVG": "/assets/images/thumbnails/18/11/29/db-xampp.svg",
+      "locale": "en"
+    },
+    {
+      "file": "2018-11-29-free-web-hosting.md",
+      "date": "2018-11-29",
+      "title": "Free Web Hosting",
+      "description": "Hosting a first personal site with PlanetHoster World-Lite.",
+      "routePath": "/18/11/29/free-web-hosting",
+      "thumbnailSVG": "/assets/images/thumbnails/18/11/29/free-web-hosting.svg",
+      "locale": "en"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "Aemi WordPress theme",
+      "years": "2018–2020",
+      "url": "https://github.com/g-cqd/aemi"
+    },
+    {
+      "name": "AemiJS",
+      "years": "2020–2021",
+      "url": "https://github.com/g-cqd/AemiJS"
+    }
+  ]
+}

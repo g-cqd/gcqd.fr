@@ -26,18 +26,18 @@ _You can skip all the prior explainations and go to the tutorial by [clicking he
 
 Whoever you are reading this, you probably already felt concerned about whether your Internet browsing was safe from unwelcome eyes... or ears.
 
-The topic of today's post is the [Wireguard®](https://wireguard.com/) [VPN](https://www.cloudflare.com/learning/access-management/what-is-a-vpn/){:target="_blank"} protocol and how to completely browse the Web without worrying about your privacy, for free thanks to [Cloudflare WARP](https://1.1.1.1/){:target="_blank"} VPN, [NextDNS](https://nextdns.io/){:target="_blank"} DNS service, and [WGCF tool](https://github.com/ViRb3/wgcf){:target=""}.
+The topic of today's post is the [Wireguard®](https://wireguard.com/) [VPN](https://www.cloudflare.com/learning/access-management/what-is-a-vpn/) protocol and how to completely browse the Web without worrying about your privacy, for free thanks to [Cloudflare WARP](https://1.1.1.1/) VPN, [NextDNS](https://nextdns.io/) DNS service, and [WGCF tool](https://github.com/ViRb3/wgcf).
 
 
 ### WireGuard®
 
-> WireGuard® is an extremely simple yet fast and modern VPN that utilizes state-of-the-art cryptography. It aims to be faster, simpler, leaner, and more useful than IPsec, while avoiding the massive headache. It intends to be considerably more performant than OpenVPN.<br>—&nbsp;<cite>[WireGuard](https://www.wireguard.com/){:target="_blank"}</cite>
+> WireGuard® is an extremely simple yet fast and modern VPN that utilizes state-of-the-art cryptography. It aims to be faster, simpler, leaner, and more useful than IPsec, while avoiding the massive headache. It intends to be considerably more performant than OpenVPN.<br>—&nbsp;<cite>[WireGuard](https://www.wireguard.com/)</cite>
 
 I can't explain it better than that.
 
 ### Cloudflare WARP
 
-Cloudflare WARP[^1] is a cross-platform VPN, designed to be free and fast, using [1.1.1.1](https://www.cloudflare.com/learning/dns/what-is-1.1.1.1/){:target="_blank"}[^2] DNS servers combined with WARP application to provide a secure connection using Cloudflare infrastructure. The 1.1.1.1 DNS service is claimed by Cloudflare to be the fastest DNS service around there. They state that they don't log your IP address and don't know whatever you're doing on Internet. WARP is a software that redirects all the traffic from your device to the Cloudflare network, not just DNS traffic. WARP uses [BoringTun](https://github.com/cloudflare/boringtun){:target="_blank"}[^3] which consists of a _userspace WireGuard implementation_.
+Cloudflare WARP[^1] is a cross-platform VPN, designed to be free and fast, using [1.1.1.1](https://www.cloudflare.com/learning/dns/what-is-1.1.1.1/)[^2] DNS servers combined with WARP application to provide a secure connection using Cloudflare infrastructure. The 1.1.1.1 DNS service is claimed by Cloudflare to be the fastest DNS service around there. They state that they don't log your IP address and don't know whatever you're doing on Internet. WARP is a software that redirects all the traffic from your device to the Cloudflare network, not just DNS traffic. WARP uses [BoringTun](https://github.com/cloudflare/boringtun)[^3] which consists of a _userspace WireGuard implementation_.
 
 However, WARP is not a _kind of flexible_ VPN. You can't change your location. You have no control over your outbound IP address and Cloudflare does not even guarantee that your IP address will be different from the requested website point-of-view. The IP address it will see when you'll be visiting it may be the same as your real IP address. So, don't expect to virtually travel around the world, you won't be circumventing RTBF restrictions to watch Formula 1 Grand Prix from France.
 
@@ -79,7 +79,7 @@ You could install both applications on mobile and/or desktop and try to enable t
 
 ### 2nd Idea: Use Cloudflare WARP Proxy feature alongside NextDNS official client
 
-[I wrote about it on Reddit weeks ago](https://www.reddit.com/r/nextdns/comments/v1kvmd/nextdns_and_cloudflare_warp_can_work_together/){:target="_blank"} and it's an interesting solution. Cloudflare has a proxy feature that can be used alongside NextDNS. This feature is designed to redirect traffic from a specific application to the Cloudflare network with the downside that 1.1.1.1 DNS resolution is disabled. But as you can understand, we're not interested in Cloudflare DNS resolution, so this is not a problem.
+[I wrote about it on Reddit weeks ago](https://www.reddit.com/r/nextdns/comments/v1kvmd/nextdns_and_cloudflare_warp_can_work_together/) and it's an interesting solution. Cloudflare has a proxy feature that can be used alongside NextDNS. This feature is designed to redirect traffic from a specific application to the Cloudflare network with the downside that 1.1.1.1 DNS resolution is disabled. But as you can understand, we're not interested in Cloudflare DNS resolution, so this is not a problem.
 
 Now, the only thing you have to do is to use NextDNS official client application and set WARP as a proxy on OS level. You can also change your Network Settings and manually replace DNS addresses by ones from NextDNS. To ensure that every interface will use WARP Proxy, I made a script (in fish language, sorry) to set the proxy and DNS addresses on every interface on macOS:
 
@@ -159,7 +159,7 @@ But there are many potential problems with this solution, starting from the fact
 
 ## The 3rd Way: The Good Way
 
-To ensure you're using both services there's only one method that guarantees it. Using [`wgcf`](https://github.com/ViRb3/wgcf){:target="_blank"} tool. This tool has been made by ViRb3, is open-source, and written in Go. The main purpose of `wgcf` is to generate WireGuard profile from Cloudflare WARP connection.
+To ensure you're using both services there's only one method that guarantees it. Using [`wgcf`](https://github.com/ViRb3/wgcf) tool. This tool has been made by ViRb3, is open-source, and written in Go. The main purpose of `wgcf` is to generate WireGuard profile from Cloudflare WARP connection.
 
 You just have to:
 
@@ -188,16 +188,16 @@ Endpoint = engage.cloudflareclient.com:2408
 This is the file generated in step 2.
 
 
-For the remaining steps we need to use a WireGuard client and to do so we'll use [the official one for macOS](https://apps.apple.com/fr/app/wireguard/id1451685025){:target="_blank"}.
+For the remaining steps we need to use a WireGuard client and to do so we'll use [the official one for macOS](https://apps.apple.com/fr/app/wireguard/id1451685025).
 
 
-{% include image-caption.html name="/assets/images/attached/22/07/04/Capture-AppStore-1" alt="WireGuard on the macOS App Store" %}
+![WireGuard on the macOS App Store](asset:assets/images/attached/22/07/04/Capture-AppStore-1 "WireGuard on the macOS App Store")
 
-{% include image-caption.html name="/assets/images/attached/22/07/04/Capture-WireGuard-1" caption="Screenshot of WireGuard application" %}
+![Screenshot of WireGuard application](asset:assets/images/attached/22/07/04/Capture-WireGuard-1 "Screenshot of WireGuard application")
 
-{% include image-caption.html name="/assets/images/attached/22/07/04/Capture-WireGuard-2" caption="Import a \"Tunnel\" from a file" %}
+![Import a "Tunnel" from a file](asset:assets/images/attached/22/07/04/Capture-WireGuard-2 "Import a \"Tunnel\" from a file")
 
-{% include image-caption.html name="/assets/images/attached/22/07/04/Capture-WireGuard-3" caption="You should obtain something like that" %}
+![You should obtain something like that](asset:assets/images/attached/22/07/04/Capture-WireGuard-3 "You should obtain something like that")
 
 
 Then you add your custom NextDNS IP addresses as shown below:
@@ -230,26 +230,26 @@ ListenPort = 53
 
 It should prevent anyone who tries to block your VPN to achieve it. Your Internet traffic will be shown as DNS packets on the network.
 
-{% include image-caption.html name="/assets/images/attached/22/07/04/Capture-WireGuard-4" caption="Eventually, you'll likely get this" %}
+![Eventually, you'll likely get this](asset:assets/images/attached/22/07/04/Capture-WireGuard-4 "Eventually, you'll likely get this")
 
 Now, you can enable "On-Demand" for Ethernet or WiFi mode to ensure your device connects to this tunnel whatever you're doing. Click "Save".
 
 Finally, you'll get your profile set:
 
-{% include image.html name="/assets/images/attached/22/07/04/Capture-WireGuard-5" alt="WireGuard with Mixed Profile Saved" %}
+![WireGuard with Mixed Profile Saved](asset:assets/images/attached/22/07/04/Capture-WireGuard-5)
 
 And now, you just have to enable it:
 
-{% include image-caption.html name="/assets/images/attached/22/07/04/Capture-WireGuard-6" caption="WireGuard with Mixed Profile Enabled" %}
+![WireGuard with Mixed Profile Enabled](asset:assets/images/attached/22/07/04/Capture-WireGuard-6 "WireGuard with Mixed Profile Enabled")
 
 ## Results
 
 To illustrate it better, I have set my NextDNS profile to block most of the ads thanks to the NextDNS predefined ad-blocking domain lists. Here are some french press websites, on the left the Home profile is enabled, on the right, it is disabled:
 
-{% include image-caption.html name="/assets/images/attached/22/07/04/Capture-Browser-1-Liberation" caption="Comparison on liberation.fr: Left: Enabled / Right: Disabled" %}
-{% include image-caption.html name="/assets/images/attached/22/07/04/Capture-Browser-2-Figaro" caption="Comparison on figaro.fr: Left: Enabled / Right: Disabled" %}
-{% include image-caption.html name="/assets/images/attached/22/07/04/Capture-Browser-3-LeMonde" caption="Comparison on lemonde.fr: Left: Enabled / Right: Disabled" %}
-{% include image-caption.html name="/assets/images/attached/22/07/04/Capture-Wireshark-1" caption="Comparison of packet traffic from/to current device: Left: Enabled / Right: Disabled" %}
+![Comparison on liberation.fr: Left: Enabled / Right: Disabled](asset:assets/images/attached/22/07/04/Capture-Browser-1-Liberation "Comparison on liberation.fr: Left: Enabled / Right: Disabled")
+![Comparison on figaro.fr: Left: Enabled / Right: Disabled](asset:assets/images/attached/22/07/04/Capture-Browser-2-Figaro "Comparison on figaro.fr: Left: Enabled / Right: Disabled")
+![Comparison on lemonde.fr: Left: Enabled / Right: Disabled](asset:assets/images/attached/22/07/04/Capture-Browser-3-LeMonde "Comparison on lemonde.fr: Left: Enabled / Right: Disabled")
+![Comparison of packet traffic from/to current device: Left: Enabled / Right: Disabled](asset:assets/images/attached/22/07/04/Capture-Wireshark-1 "Comparison of packet traffic from/to current device: Left: Enabled / Right: Disabled")
 
 
 ## Conclusion
@@ -259,15 +259,15 @@ Your traffic is now _mostly_ private and nobody can see what you're doing on the
 
 
 
-[^1]: _Introducing WARP: Fixing Mobile Internet Performance and Security_, Cloudflare<br>[https://blog.cloudflare.com/1111-warp-better-vpn/](https://blog.cloudflare.com/1111-warp-better-vpn/){:target="_blank"}
-[^2]: _Introducing DNS Resolver, 1.1.1.1 (not a joke)_, Cloudflare<br>[https://blog.cloudflare.com/dns-resolver-1-1-1-1/](https://blog.cloudflare.com/dns-resolver-1-1-1-1/){:target="_blank"}
-[^3]: _BoringTun, a userspace WireGuard implementation in Rust_, Cloudflare<br>[https://blog.cloudflare.com/boringtun-userspace-wireguard-rust/](https://blog.cloudflare.com/boringtun-userspace-wireguard-rust/){:target="_blank"}
-[^4]: _DNS over TLS_, Wikipedia<br>[https://fr.wikipedia.org/wiki/DNS_over_TLS](https://fr.wikipedia.org/wiki/DNS_over_TLS){:target="_blank"}
-[^5]: _QUIC_, Wikipedia<br>[https://fr.wikipedia.org/wiki/QUIC](https://fr.wikipedia.org/wiki/QUIC){:target="_blank"}
-[^6]: _DNS over HTTPS_, Wikipedia<br>[https://en.wikipedia.org/wiki/DNS_over_HTTPS](https://en.wikipedia.org/wiki/DNS_over_HTTPS){:target="_blank"}
-[^7]: _DNS over TLS vs. DNS over HTTPS_, Cloudflare<br>[https://www.cloudflare.com/fr-fr/learning/dns/dns-over-tls/](https://www.cloudflare.com/fr-fr/learning/dns/dns-over-tls/){:target="_blank"}
-[^8]: _Web3_, Wikipedia<br>[https://en.wikipedia.org/wiki/Web3](https://en.wikipedia.org/wiki/Web3){:target="_blank"}
-[^9]: _"NextDNS now supports \[web3\]"_, [@NextDNS](https://twitter.com/NextDNS){:target="_blank"}<br>[https://twitter.com/NextDNS/status/1491034351391305731](https://fr.wikipedia.org/wiki/Web3){:target="_blank"}
+[^1]: _Introducing WARP: Fixing Mobile Internet Performance and Security_, Cloudflare<br>[https://blog.cloudflare.com/1111-warp-better-vpn/](https://blog.cloudflare.com/1111-warp-better-vpn/)
+[^2]: _Introducing DNS Resolver, 1.1.1.1 (not a joke)_, Cloudflare<br>[https://blog.cloudflare.com/dns-resolver-1-1-1-1/](https://blog.cloudflare.com/dns-resolver-1-1-1-1/)
+[^3]: _BoringTun, a userspace WireGuard implementation in Rust_, Cloudflare<br>[https://blog.cloudflare.com/boringtun-userspace-wireguard-rust/](https://blog.cloudflare.com/boringtun-userspace-wireguard-rust/)
+[^4]: _DNS over TLS_, Wikipedia<br>[https://fr.wikipedia.org/wiki/DNS_over_TLS](https://fr.wikipedia.org/wiki/DNS_over_TLS)
+[^5]: _QUIC_, Wikipedia<br>[https://fr.wikipedia.org/wiki/QUIC](https://fr.wikipedia.org/wiki/QUIC)
+[^6]: _DNS over HTTPS_, Wikipedia<br>[https://en.wikipedia.org/wiki/DNS_over_HTTPS](https://en.wikipedia.org/wiki/DNS_over_HTTPS)
+[^7]: _DNS over TLS vs. DNS over HTTPS_, Cloudflare<br>[https://www.cloudflare.com/fr-fr/learning/dns/dns-over-tls/](https://www.cloudflare.com/fr-fr/learning/dns/dns-over-tls/)
+[^8]: _Web3_, Wikipedia<br>[https://en.wikipedia.org/wiki/Web3](https://en.wikipedia.org/wiki/Web3)
+[^9]: _"NextDNS now supports \[web3\]"_, [@NextDNS](https://twitter.com/NextDNS)<br>[https://twitter.com/NextDNS/status/1491034351391305731](https://fr.wikipedia.org/wiki/Web3)
 [^10]: _Web3_, Cloudflare<br>[https://www.cloudflare.com/web3/](https://www.cloudflare.com/web3/)
 
 

@@ -1,0 +1,61 @@
+internal import Esperluette
+
+struct CVExperience: Decodable, Sendable, Hashable {
+    let org: String
+    let url: LocalizedPair?
+    let role: LocalizedPair
+    let kind: LocalizedPair
+    let start: String
+    let end: String?
+    let place: LocalizedPair?
+    let points: [LocalizedPair]
+}
+
+struct CVEducation: Decodable, Sendable, Hashable {
+    let org: String
+    let url: String?
+    let degree: LocalizedPair
+    let start: String
+    let end: String
+    let place: LocalizedPair?
+    let focus: LocalizedPair?
+    let topics: LocalizedPair
+}
+
+struct CVNamedItem: Decodable, Sendable, Hashable {
+    let name: String
+    let when: LocalizedPair
+    let detail: LocalizedPair
+    let url: String?
+}
+
+struct CVKeyValue: Decodable, Sendable, Hashable {
+    let key: LocalizedPair
+    let value: LocalizedPair
+}
+
+struct CVContent: Decodable, Sendable {
+    let title: LocalizedPair
+    let location: LocalizedPair
+    let summary: LocalizedPair
+    let experience: [CVExperience]
+    let education: [CVEducation]
+    let skills: [CVKeyValue]
+    let awards: [CVNamedItem]
+    let involvement: [CVNamedItem]
+    let languages: [CVKeyValue]
+    let interests: LocalizedPair
+
+    static let shared: CVContent = SiteContent.loadResource("cv")
+
+    static func formatSpan(_ start: String, _ end: String?, locale: LocaleIdentifier, ats: Bool) -> String {
+        let isFR = locale.languageCode == "fr"
+        if ats {
+            return "\(start) - \(end ?? (isFR ? "aujourd’hui" : "Present"))"
+        }
+        let s = String(start.prefix(4))
+        guard let end else { return isFR ? "\(s) – aujourd’hui" : "\(s) – present" }
+        let e = String(end.prefix(4))
+        return s == e ? s : "\(s)–\(e)"
+    }
+}

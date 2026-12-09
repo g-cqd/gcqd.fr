@@ -1,0 +1,12 @@
+# Hook configuration for `project-hooks` (https://github.com/g-cqd/project-hooks).
+pre-push:
+  test-override:
+    type: swift
+    skip: true
+  tasks:
+    - name: "CI quality (swift-format, swiftlint, deadwood, arcleak, dolly, discipline)"
+      run: ".ci/swift-ci run quality"
+      timeout: 600
+    - name: "Site check (W3C HTML5, AemiCSS linter, l10n audit)"
+      run: "swift run -c release Site check"
+      timeout: 600

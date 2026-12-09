@@ -16,7 +16,7 @@ description: "A new way to enumerate WordPress users through login page that was
 
 ## Introduction
 
-As a pentester, you surely already encountered some unsecure WordPress websites, and I bet you ran [WPScan](https://wpscan.com/wordpress-security-scanner){:target="_blank"} on it. You might have discovered vulnerable themes or plugins, obsolete WordPress versions and I guess you tried the user enumeration available through WPScan. However, WPScan may not be enough to perform a reliable user enumeration. Thomas and I have recently discovered a _new_ way to enumerate WordPress users through the login page ; a method to bypass most of the security protections that can be enabled on the WordPress login page apart from the HTTP Authentication to access this page of course. This is what today's post is about.
+As a pentester, you surely already encountered some unsecure WordPress websites, and I bet you ran [WPScan](https://wpscan.com/wordpress-security-scanner) on it. You might have discovered vulnerable themes or plugins, obsolete WordPress versions and I guess you tried the user enumeration available through WPScan. However, WPScan may not be enough to perform a reliable user enumeration. Thomas and I have recently discovered a _new_ way to enumerate WordPress users through the login page ; a method to bypass most of the security protections that can be enabled on the WordPress login page apart from the HTTP Authentication to access this page of course. This is what today's post is about.
 
 
 ## The State of Art
@@ -24,14 +24,14 @@ As a pentester, you surely already encountered some unsecure WordPress websites,
 
 WPScan gathers every known methods to enumerate WordPress users which are the following ones:
 
-1. [Author ID Brute Forcing](https://github.com/wpscanteam/wpscan/blob/master/app/finders/users/author_id_brute_forcing.rb){:target="_blank"}
-2. [Author Posts](https://github.com/wpscanteam/wpscan/blob/master/app/finders/users/author_posts.rb){:target="_blank"}
-3. [Author Sitemap](https://github.com/wpscanteam/wpscan/blob/master/app/finders/users/author_sitemap.rb){:target="_blank"}
-4. [Login Error Messages](https://github.com/wpscanteam/wpscan/blob/master/app/finders/users/login_error_messages.rb){:target="_blank"}
-5. [oEmbed API](https://github.com/wpscanteam/wpscan/blob/master/app/finders/users/oembed_api.rb){:target="_blank"}
-6. [RSS Generator](https://github.com/wpscanteam/wpscan/blob/master/app/finders/users/rss_generator.rb){:target="_blank"}
-7. [WP JSON API](https://github.com/wpscanteam/wpscan/blob/master/app/finders/users/wp_json_api.rb){:target="_blank"}
-8. [YoastSEO Author Sitemap](https://github.com/wpscanteam/wpscan/blob/master/app/finders/users/yoast_seo_author_sitemap.rb){:target="_blank"}
+1. [Author ID Brute Forcing](https://github.com/wpscanteam/wpscan/blob/master/app/finders/users/author_id_brute_forcing.rb)
+2. [Author Posts](https://github.com/wpscanteam/wpscan/blob/master/app/finders/users/author_posts.rb)
+3. [Author Sitemap](https://github.com/wpscanteam/wpscan/blob/master/app/finders/users/author_sitemap.rb)
+4. [Login Error Messages](https://github.com/wpscanteam/wpscan/blob/master/app/finders/users/login_error_messages.rb)
+5. [oEmbed API](https://github.com/wpscanteam/wpscan/blob/master/app/finders/users/oembed_api.rb)
+6. [RSS Generator](https://github.com/wpscanteam/wpscan/blob/master/app/finders/users/rss_generator.rb)
+7. [WP JSON API](https://github.com/wpscanteam/wpscan/blob/master/app/finders/users/wp_json_api.rb)
+8. [YoastSEO Author Sitemap](https://github.com/wpscanteam/wpscan/blob/master/app/finders/users/yoast_seo_author_sitemap.rb)
 
 You might have noticed that the **#4** seems close to the one we're announcing today... and it is, but it's less reliable since login error messages can be disabled or changed to prevent user enumeration. And in fact, _most of the above methods are not much reliable because it exists many ways to make these attack vectors useless_.
 
@@ -43,25 +43,25 @@ During a recent pentest audit, we were looking for login usernames and we found 
 
 When you try to log in with a bad login username, WordPress reloads the login page and erase values of both username and password fields. But when you try to log in with a correct username and a bad password, WordPress only erases the password field value. Here's is a step by step illustrated explanation of the 9th method:
 
-{% include image-caption.html name="/assets/images/attached/22/06/20/Capture-PoC-1" alt="Capture 1 - WordPress Installation" %}
+![Capture 1 - WordPress Installation](asset:assets/images/attached/22/06/20/Capture-PoC-1 "Capture 1 - WordPress Installation")
 
-{% include image-caption.html name="/assets/images/attached/22/06/20/Capture-PoC-2" alt="Capture 2 - First Connection Try - Using Good Login and Good Password" %}
+![Capture 2 - First Connection Try - Using Good Login and Good Password](asset:assets/images/attached/22/06/20/Capture-PoC-2 "Capture 2 - First Connection Try - Using Good Login and Good Password")
 
-{% include image-caption.html name="/assets/images/attached/22/06/20/Capture-PoC-3" alt="Capture 3 - Connection Succeed" %}
+![Capture 3 - Connection Succeed](asset:assets/images/attached/22/06/20/Capture-PoC-3 "Capture 3 - Connection Succeed")
 
-{% include image-caption.html name="/assets/images/attached/22/06/20/Capture-PoC-4" alt="Capture 4 - Current List of Users on this WordPress Instance" %}
+![Capture 4 - Current List of Users on this WordPress Instance](asset:assets/images/attached/22/06/20/Capture-PoC-4 "Capture 4 - Current List of Users on this WordPress Instance")
 
-{% include image-caption.html name="/assets/images/attached/22/06/20/Capture-PoC-5" alt="Capture 5 - Second Connection Try - Using Good Login and Bad Password" %}
+![Capture 5 - Second Connection Try - Using Good Login and Bad Password](asset:assets/images/attached/22/06/20/Capture-PoC-5 "Capture 5 - Second Connection Try - Using Good Login and Bad Password")
 
-{% include image-caption.html name="/assets/images/attached/22/06/20/Capture-PoC-6" alt="Capture 6 - Failed - We can notice username is still filled with previously set value" %}
+![Capture 6 - Failed - We can notice username is still filled with previously set value](asset:assets/images/attached/22/06/20/Capture-PoC-6 "Capture 6 - Failed - We can notice username is still filled with previously set value")
 
-{% include image-caption.html name="/assets/images/attached/22/06/20/Capture-PoC-7" alt="Capture 7 - Failed - Checking the filled value with page source code" %}
+![Capture 7 - Failed - Checking the filled value with page source code](asset:assets/images/attached/22/06/20/Capture-PoC-7 "Capture 7 - Failed - Checking the filled value with page source code")
 
-{% include image-caption.html name="/assets/images/attached/22/06/20/Capture-PoC-8" alt="Capture 8 - Third Connection Try - Using Bad Login and Bad Password" %}
+![Capture 8 - Third Connection Try - Using Bad Login and Bad Password](asset:assets/images/attached/22/06/20/Capture-PoC-8 "Capture 8 - Third Connection Try - Using Bad Login and Bad Password")
 
-{% include image-caption.html name="/assets/images/attached/22/06/20/Capture-PoC-9" alt="Capture 9 - Failed - We can notice username input has been emptied this time" %}
+![Capture 9 - Failed - We can notice username input has been emptied this time](asset:assets/images/attached/22/06/20/Capture-PoC-9 "Capture 9 - Failed - We can notice username input has been emptied this time")
 
-{% include image-caption.html name="/assets/images/attached/22/06/20/Capture-PoC-10" alt="Capture 10 - Failed - Checking the empty value with page source code" %}
+![Capture 10 - Failed - Checking the empty value with page source code](asset:assets/images/attached/22/06/20/Capture-PoC-10 "Capture 10 - Failed - Checking the empty value with page source code")
 
 
 ### Summing this Up
@@ -139,4 +139,4 @@ volumes:
   wordpress_data: {}
 ```
 
-{% include video-caption.html name="/assets/videos/22/06/20/0/Video-PoC" alt="Screen Recording of Exploitation of 9th Method" autoplay=true muted=true controls=true loop=true %}
+![Screen Recording of Exploitation of 9th Method](asset:assets/videos/22/06/20/0/Video-PoC "Screen Recording of Exploitation of 9th Method")

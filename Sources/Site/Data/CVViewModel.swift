@@ -1,0 +1,125 @@
+internal import Esperluette
+
+struct CVViewModel: Sendable {
+    let isFR: Bool
+    let ownerName: String
+    let subtitle: String
+    let summary: String
+    let email: String
+    let phone: String
+    let interests: String
+    let experience: [ATSEntryItem]
+    let education: [ATSEntryItem]
+    let experienceEntries: [CVTimelineItem]
+    let educationEntries: [CVTimelineItem]
+    let skills: [CVLabeledRow]
+    let openSource: [CVLabeledRow]
+    let awards: [CVLabeledRow]
+    let involvement: [CVLabeledRow]
+    let languages: [CVLabeledRow]
+
+    struct CVTimelineItem: Sendable {
+        let org: String
+        let url: String?
+        let span: String
+        let heading: String
+        let meta: String?
+        let focus: String?
+        let topics: String?
+        let bullets: [String]
+    }
+
+    init(locale: LocaleIdentifier, repos: [String: GitHubRepo], ats: Bool) {
+        let site = SiteContent.shared
+        let cv = CVContent.shared
+        isFR = locale.languageCode == "fr"
+        ownerName = site.ownerName
+        subtitle = "\(cv.title.text(locale)) · \(cv.location.text(locale))"
+        summary = cv.summary.text(locale)
+        email = site.email
+        phone = site.phone
+        interests = cv.interests.text(locale)
+
+        experienceEntries = cv.experience.map { exp in
+            CVTimelineItem(
+                org: exp.org,
+                url: exp.url?.text(locale),
+                span: CVContent.formatSpan(exp.start, exp.end, locale: locale, ats: ats),
+                heading: exp.role.text(locale),
+                meta: [exp.kind.text(locale), exp.place?.text(locale)].compactMap(\.self).joined(separator: " · "),
+                focus: nil,
+                topics: nil,
+                bullets: exp.points.map { $0.text(locale) }
+            )
+        }
+        educationEntries = cv.education.map { edu in
+            CVTimelineItem(
+                org: edu.org,
+                url: edu.url,
+                span: CVContent.formatSpan(edu.start, edu.end, locale: locale, ats: ats),
+                heading: edu.degree.text(locale),
+                meta: edu.place?.text(locale),
+                focus: edu.focus?.text(locale),
+                topics: edu.topics.text(locale),
+                bullets: []
+            )
+        }
+        experience = experienceEntries.map {
+            ATSEntryItem(
+                heading: "\($0.heading), \($0.org)",
+                span: $0.span,
+                meta: $0.meta,
+                summary: nil,
+                topics: nil,
+                bullets: $0.bullets
+            )
+        }
+        education = educationEntries.map {
+            ATSEntryItem(
+                heading: "\($0.heading), \($0.org)",
+                span: $0.span,
+                meta: $0.meta,
+                summary: $0.focus,
+                topics: $0.topics,
+                bullets: []
+            )
+        }
+        skills = cv.skills.map { CVLabeledRow(label: $0.key.text(locale), detail: $0.value.text(locale)) }
+        openSource = site.cvProjects.compactMap { key in
+            guard let repo = repos[key] else { return nil }
+            return CVLabeledRow(
+                label: repo.name,
+                url: "https://github.com/\(repo.owner)/\(repo.name)",
+                detail: site.shortDescriptions[key]?.text(locale) ?? repo.description,
+                trailing: repo.release,
+                trailingClasses: [CVClasses.when, SiteClasses.mono]
+            )
+        }
+        awards = cv.awards.map {
+            CVLabeledRow(label: $0.name, url: $0.url, detail: $0.detail.text(locale), trailing: $0.when.text(locale))
+        }
+        involvement = cv.involvement.map {
+            CVLabeledRow(label: $0.name, url: $0.url, detail: $0.detail.text(locale), trailing: $0.when.text(locale))
+        }
+        languages = cv.languages.map { CVLabeledRow(label: $0.key.text(locale), detail: $0.value.text(locale)) }
+    }
+
+    func sectionTitle(_ en: String, fr: String) -> String { isFR ? fr : en }
+
+    var contactLinks: [(label: String, href: String)] {
+        [
+            ("gcqd.fr", "https://gcqd.fr"),
+            ("github.com/g-cqd", "https://github.com/g-cqd"),
+            ("linkedin.com/in/gcqd", "https://www.linkedin.com/in/gcqd"),
+            ("aemi.studio", "https://aemi.studio")
+        ]
+    }
+
+    var trailingSections: [(id: String, title: String, rows: [CVLabeledRow])] {
+        [
+            ("awards", sectionTitle("Awards & certifications", fr: "Prix & certifications"), awards),
+            ("involvement", sectionTitle("Involvement", fr: "Engagements"), involvement),
+            ("languages", sectionTitle("Languages", fr: "Langues"), languages)
+        ]
+    }
+}

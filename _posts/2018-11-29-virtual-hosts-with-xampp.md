@@ -108,4 +108,4 @@ User yourSessionUsername
 Group deamon
 ```
 
-#### Then you can restart Apache Server of XAMPP and if you have an index.\[html/php\] file at paths of your sites, you can access them with browser by reaching your defined domain names.
+### Then you can restart Apache Server of XAMPP and if you have an index.\[html/php\] file at paths of your sites, you can access them with browser by reaching your defined domain names.

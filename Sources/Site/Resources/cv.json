@@ -1,0 +1,351 @@
+{
+  "title": {
+    "en": "iOS Software Engineer",
+    "fr": "Ingénieur logiciel iOS"
+  },
+  "location": {
+    "en": "Aachen, Germany",
+    "fr": "Aix-la-Chapelle, Allemagne"
+  },
+  "summary": {
+    "en": "iOS software engineer working in Swift across iOS and macOS, developer tools, static analysis and interface design. Two master’s degrees — software engineering, then cybersecurity and AI — and the Apple Developer Academy.",
+    "fr": "Ingénieur logiciel iOS en Swift sur iOS et macOS, outils de développement, analyse statique et design d’interface. Deux masters — génie logiciel puis cybersécurité et IA — et l’Apple Developer Academy."
+  },
+  "experience": [
+    {
+      "org": "Maintastic",
+      "url": {
+        "en": "https://www.maintastic.com/",
+        "fr": "https://www.maintastic.com/"
+      },
+      "role": {
+        "en": "iOS Software Engineer",
+        "fr": "Ingénieur logiciel iOS"
+      },
+      "kind": {
+        "en": "Full-time",
+        "fr": "CDI"
+      },
+      "start": "2024-09",
+      "end": null,
+      "place": {
+        "en": "Aachen, Germany",
+        "fr": "Aix-la-Chapelle, Allemagne"
+      },
+      "points": [
+        {
+          "en": "iOS application engineering in Swift and SwiftUI for industrial maintenance teams.",
+          "fr": "Développement de l’application iOS en Swift et SwiftUI pour les équipes de maintenance industrielle."
+        },
+        {
+          "en": "Ownership of mobile architecture, offline reliability and interface craft.",
+          "fr": "Architecture mobile, fiabilité hors-ligne et exigence sur le design d’interface."
+        }
+      ]
+    },
+    {
+      "org": "Aemi Studio",
+      "url": {
+        "en": "https://aemi.studio",
+        "fr": "https://aemi.studio/fr/"
+      },
+      "role": {
+        "en": "Development & design",
+        "fr": "Développement & design"
+      },
+      "kind": {
+        "en": "Independent",
+        "fr": "Indépendant"
+      },
+      "start": "2024",
+      "end": null,
+      "place": null,
+      "points": [
+        {
+          "en": "Apple platform apps built with Giuseppe Casillo: Cami Calendar, Nad (with Aploide) and Stations (in beta).",
+          "fr": "Apps Apple développées avec Giuseppe Casillo : Cami Calendar, Nad (avec Aploide) et Stations (en bêta)."
+        }
+      ]
+    },
+    {
+      "org": "Apple Developer Academy",
+      "url": {
+        "en": "https://www.developeracademy.unina.it/en/",
+        "fr": "https://www.developeracademy.unina.it/en/"
+      },
+      "role": {
+        "en": "Student",
+        "fr": "Étudiant"
+      },
+      "kind": {
+        "en": "Full-time",
+        "fr": "Temps plein"
+      },
+      "start": "2023-09",
+      "end": "2024-06",
+      "place": {
+        "en": "Naples, Italy",
+        "fr": "Naples, Italie"
+      },
+      "points": [
+        {
+          "en": "Challenge-based Apple platform engineering, product design and team collaboration.",
+          "fr": "Développement Apple, design produit et travail en équipe par défis."
+        },
+        {
+          "en": "Built Pasitea, Bilbary, Stations and early Cami Calendar & Nad prototypes.",
+          "fr": "Conception de Pasitea, Bilbary, Stations et des premiers prototypes de Cami Calendar et Nad."
+        }
+      ]
+    },
+    {
+      "org": "SERMA Safety & Security",
+      "url": {
+        "en": "https://www.serma-safety-security.com/en/",
+        "fr": "https://www.serma-safety-security.com/"
+      },
+      "role": {
+        "en": "Cybersecurity Engineer",
+        "fr": "Ingénieur cybersécurité"
+      },
+      "kind": {
+        "en": "Full-time",
+        "fr": "CDI"
+      },
+      "start": "2021-10",
+      "end": "2023-09",
+      "place": {
+        "en": "Paris area, France",
+        "fr": "Région parisienne, France"
+      },
+      "points": [
+        {
+          "en": "Security audits, penetration testing and code reviews across web, mobile and embedded targets.",
+          "fr": "Audits de sécurité, tests d’intrusion et revues de code sur cibles web, mobiles et embarquées."
+        },
+        {
+          "en": "Security advisory and technical reporting for industrial and enterprise clients.",
+          "fr": "Conseil en sécurité et rédaction de rapports techniques pour clients industriels et grands comptes."
+        }
+      ]
+    },
+    {
+      "org": "Orange",
+      "url": {
+        "en": "https://www.orange.com/en",
+        "fr": "https://www.orange.com/fr"
+      },
+      "role": {
+        "en": "Apprentice Software Engineer",
+        "fr": "Ingénieur logiciel en alternance"
+      },
+      "kind": {
+        "en": "Apprenticeship",
+        "fr": "Alternance"
+      },
+      "start": "2018-09",
+      "end": "2021-09",
+      "place": {
+        "en": "Châtillon, France",
+        "fr": "Châtillon, France"
+      },
+      "points": [
+        {
+          "en": "Three-year engineering apprenticeship spanning software development, internal tooling and security-minded backend services.",
+          "fr": "Alternance de trois ans en ingénierie logicielle, outillage interne et services backend."
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "org": "EFREI Paris",
+      "url": "https://www.efrei.fr/",
+      "degree": {
+        "en": "MSc Cybersecurity & Artificial Intelligence (RNCP Level 7)",
+        "fr": "MSc Cybersécurité & Intelligence Artificielle (RNCP niveau 7)"
+      },
+      "start": "2020",
+      "end": "2021",
+      "place": {
+        "en": "Villejuif, France",
+        "fr": "Villejuif, France"
+      },
+      "focus": {
+        "en": "Graduated July 2021 — defensive & offensive security, applied machine learning.",
+        "fr": "Diplômé en juillet 2021 — sécurité offensive et défensive, machine learning appliqué."
+      },
+      "topics": {
+        "en": "Cryptography, penetration testing, secure architecture, machine learning, deep learning, incident response",
+        "fr": "Cryptographie, tests d’intrusion, architecture sécurisée, machine learning, deep learning, réponse à incident"
+      }
+    },
+    {
+      "org": "Université Paris-Saclay",
+      "url": "https://www.universite-paris-saclay.fr/",
+      "degree": {
+        "en": "Master 1 & Master 2 — CILS (Conception et Ingénierie des Logiciels et Systèmes)",
+        "fr": "Master 1 & Master 2 — CILS (Conception et Ingénierie des Logiciels et Systèmes)"
+      },
+      "start": "2018",
+      "end": "2020",
+      "place": {
+        "en": "Évry-Courcouronnes, France",
+        "fr": "Évry-Courcouronnes, France"
+      },
+      "focus": {
+        "en": "Completed in apprenticeship with Orange.",
+        "fr": "Réalisé en alternance chez Orange."
+      },
+      "topics": {
+        "en": "Software architecture, distributed systems, compilers, algorithms, formal methods, web & mobile engineering",
+        "fr": "Architecture logicielle, systèmes distribués, compilateurs, algorithmique, méthodes formelles, ingénierie web et mobile"
+      }
+    },
+    {
+      "org": "Université d’Évry",
+      "url": "https://www.univ-evry.fr/",
+      "degree": {
+        "en": "Licence — Computer Science (CILS)",
+        "fr": "Licence — Informatique (CILS)"
+      },
+      "start": "2015",
+      "end": "2018",
+      "place": {
+        "en": "Évry-Courcouronnes, France",
+        "fr": "Évry-Courcouronnes, France"
+      },
+      "focus": null,
+      "topics": {
+        "en": "Algorithms, data structures, C, Java, operating systems, databases, networks",
+        "fr": "Algorithmique, structures de données, C, Java, systèmes d’exploitation, bases de données, réseaux"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "key": {
+        "en": "Apple platforms",
+        "fr": "Plateformes Apple"
+      },
+      "value": {
+        "en": "Swift 6, SwiftUI, UIKit, AppKit, WidgetKit, Metal, CoreGraphics, WebKit, Swift Concurrency",
+        "fr": "Swift 6, SwiftUI, UIKit, AppKit, WidgetKit, Metal, CoreGraphics, WebKit, Swift Concurrency"
+      }
+    },
+    {
+      "key": {
+        "en": "Tooling & systems",
+        "fr": "Outillage & systèmes"
+      },
+      "value": {
+        "en": "SwiftPM, SwiftSyntax, sourcekit-lsp, static analysis, C, Python, Git, GitHub Actions, Linux",
+        "fr": "SwiftPM, SwiftSyntax, sourcekit-lsp, analyse statique, C, Python, Git, GitHub Actions, Linux"
+      }
+    },
+    {
+      "key": {
+        "en": "Web & design",
+        "fr": "Web & design"
+      },
+      "value": {
+        "en": "HTML5, modern CSS, typography, interface design, accessibility, Cloudflare Pages",
+        "fr": "HTML5, CSS moderne, typographie, design d’interface, accessibilité, Cloudflare Pages"
+      }
+    },
+    {
+      "key": {
+        "en": "Security",
+        "fr": "Sécurité"
+      },
+      "value": {
+        "en": "Web & mobile pentesting, code auditing, CSP, cryptography fundamentals, secure coding",
+        "fr": "Tests d’intrusion web et mobile, audit de code, CSP, bases de cryptographie, code sécurisé"
+      }
+    }
+  ],
+  "awards": [
+    {
+      "name": "Apple Developer Academy",
+      "when": {
+        "en": "2024",
+        "fr": "2024"
+      },
+      "detail": {
+        "en": "Graduated from the Naples Academy cohort (Università degli Studi di Napoli Federico II).",
+        "fr": "Diplômé de la promotion de Naples (Università degli Studi di Napoli Federico II)."
+      }
+    },
+    {
+      "name": "TOEIC",
+      "when": {
+        "en": "2021",
+        "fr": "2021"
+      },
+      "detail": {
+        "en": "985 / 990 (Listening & Reading).",
+        "fr": "985 / 990 (Listening & Reading)."
+      }
+    }
+  ],
+  "involvement": [
+    {
+      "name": "Apple Developer Academy Alumni Board",
+      "when": {
+        "en": "2024–2025",
+        "fr": "2024–2025"
+      },
+      "detail": {
+        "en": "Alumni board member supporting community mentoring and events.",
+        "fr": "Membre du bureau des alumni, mentorat et événements communautaires."
+      },
+      "url": "https://www.developeracademy.unina.it/en/"
+    }
+  ],
+  "languages": [
+    {
+      "key": {
+        "en": "French",
+        "fr": "Français"
+      },
+      "value": {
+        "en": "Native",
+        "fr": "Langue maternelle"
+      }
+    },
+    {
+      "key": {
+        "en": "English",
+        "fr": "Anglais"
+      },
+      "value": {
+        "en": "Fluent (C1/C2 · TOEIC 985)",
+        "fr": "Courant (C1/C2 · TOEIC 985)"
+      }
+    },
+    {
+      "key": {
+        "en": "Italian",
+        "fr": "Italien"
+      },
+      "value": {
+        "en": "Conversational",
+        "fr": "Conversationnel"
+      }
+    },
+    {
+      "key": {
+        "en": "German",
+        "fr": "Allemand"
+      },
+      "value": {
+        "en": "Learning",
+        "fr": "En cours d’apprentissage"
+      }
+    }
+  ],
+  "interests": {
+    "en": "Typography, editorial web design, open-source developer tooling, native macOS software, public transit.",
+    "fr": "Typographie, design web éditorial, outillage open source, logiciels natifs macOS, transports en commun."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "swift": {
+    "versions": ["6.4.1"]
+  },
+  "quality": {
+    "paths": ["Sources"],
+    "discipline": {
+      "shipped": ["Sources"],
+      "forceUnwrap": true,
+      "rules": ["strtod", "inline-prng", "untyped-throws", "wall-clock"]
+    }
+  }
+}

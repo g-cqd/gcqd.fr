@@ -2,18 +2,26 @@ name: CI
 
 on:
   push:
-    branches: [main, revamp]
+    branches: [main]
   pull_request:
     branches: [main]
 
 permissions:
   contents: read
+  deployments: write
 
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  quality:
+    name: Quality (swift-ci)
+    uses: g-cqd/swift-ci/.github/workflows/swift-ci.yml@b53fa36a3673a39aa0c83359c1bbec84a0d1ef32 # swift-ci b53fa36
+    permissions:
+      contents: read
+      actions: write
+
   build:
     name: Build & verify
     runs-on: ubuntu-latest
@@ -23,22 +31,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Cache SwiftPM build
-        uses: actions/cache@v4
-        with:
-          path: .build
-          key: swift-6.4.1-release-${{ hashFiles('Package.resolved') }}
-          restore-keys: swift-6.4.1-release-
-
       - name: Install OpenGraph rasterizer & fonts
         run: |
           apt-get update -qq
           apt-get install -y -qq --no-install-recommends librsvg2-bin fonts-inter
 
-      - name: Build static site
-        run: swift run -c release GCQDSite --output dist
+      - name: Cache SwiftPM build
+        uses: actions/cache@v4
+        with:
+          path: .build
+          key: swift-6.4.1-site-release-${{ hashFiles('Package.resolved') }}
+          restore-keys: swift-6.4.1-site-release-
 
-      - name: Verify build outputs & privacy invariants
+      - name: Build static site
+        run: swift run -c release Site build --output dist
+
+      - name: Verify build outputs, W3C compliance & privacy invariants
         run: |
           test -f dist/index.html
           test -f dist/fr/index.html
@@ -72,20 +80,36 @@ jobs:
           test -f dist/assets/og/cv-ats-en.png
           test -f dist/assets/og/archive.png
           test -f dist/assets/og/post-19-typography.png
-          # Public CV pages must never expose raw phone digits in HTML.
+          ! test -f dist/index.html.gz
           ! grep -q "61 37" dist/cv/index.html
           ! grep -q "61 37" dist/fr/cv/index.html
-          # ATS & machine exports keep the plain number.
           grep -q "61 37" dist/cv/ats/index.html
           grep -q "61 37" dist/cv.txt
-          # Zero inline style="" attributes (strict CSP compliance).
           ! grep -q 'style="' dist/index.html
           ! grep -q 'style="' dist/fr/index.html
 
       - name: Upload site artifact
-        if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: dist-${{ github.sha }}
           path: dist
           retention-days: 7
+
+  deploy:
+    name: Deploy to Cloudflare Pages
+    needs: [quality, build]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.CF_PAGES_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download built site
+        uses: actions/download-artifact@v4
+        with:
+          name: dist-${{ github.sha }}
+          path: dist
+
+      - name: Deploy dist/ to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=gcqd-fr

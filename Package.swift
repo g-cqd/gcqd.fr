@@ -9,25 +9,28 @@ let esperluetteDep: Package.Dependency =
     : .package(url: "https://github.com/g-cqd/Esperluette.git", branch: "main")
 
 let package = Package(
-    name: "GCQDSite",
+    name: "Site",
+    defaultLocalization: "en",
     platforms: [.macOS("15.6")],
     dependencies: [
-        esperluetteDep,
-        .package(url: "https://github.com/apple/swift-argument-parser.git", exact: "1.8.2")
+        esperluetteDep
     ],
     targets: [
         .executableTarget(
-            name: "GCQDSite",
+            name: "Site",
             dependencies: [
-                .product(name: "ArgumentParser", package: "swift-argument-parser"),
-                .product(name: "Esperluette", package: "Esperluette"),
-                .product(name: "EsperluetteTheme", package: "Esperluette")
+                .product(name: "Esperluette", package: "Esperluette")
             ],
-            resources: [.copy("Localizable.xcstrings")],
+            resources: [
+                .process("Resources/Localizable.xcstrings"),
+                .copy("Resources/site.json"),
+                .copy("Resources/cv.json")
+            ],
             swiftSettings: [
                 .swiftLanguageMode(.v6),
                 .treatAllWarnings(as: .error),
                 .enableUpcomingFeature("ExistentialAny"),
+                .enableUpcomingFeature("InferIsolatedConformances"),
                 .enableUpcomingFeature("InternalImportsByDefault"),
                 .enableUpcomingFeature("MemberImportVisibility")
             ],
