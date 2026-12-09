@@ -16,11 +16,12 @@ struct GitHubRepo: Decodable, Sendable, Hashable {
     let description: String
     let release: String?
     let pushed: String
+    let stars: Int?
     let weekly: [Int]?
     let languages: [String: Int]
 
     enum CodingKeys: String, CodingKey {
-        case owner, name, description, release, pushed, languages
+        case owner, name, description, release, pushed, stars, languages
         case weekly = "weekly_commits"
     }
 }

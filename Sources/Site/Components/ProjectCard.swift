@@ -1,46 +1,40 @@
 internal import Esperluette
 internal import Foundation
 
-/// Typed GitHub preview card with Fritsch–Carlson monotone spline (`SVGNode`), Foundation
-/// locale-formatted bold commit count, monospace release tag, and hugged SVG language capsule.
+/// Typed GitHub preview card with Fritsch–Carlson monotone spline (`SVGNode`), star count,
+/// Foundation locale-formatted bold commit count, and hugged SVG language capsule.
 struct ProjectCard: ScopedView {
-    let key: String
     let repo: GitHubRepo
 
     func body(in scope: RenderScope) -> some View {
         let locale = scope.effectiveLocaleIdentifier
-        let isFR = locale.languageCode == "fr"
-        let desc =
-            !isFR && !repo.description.isEmpty
-            ? repo.description
-            : (SiteContent.shared.shortDescriptions[key]?.text(locale) ?? repo.description)
         let weekly = repo.weekly ?? []
         let commits = weekly.reduce(0, +)
-        let suffix: String =
-            if isFR {
-                commits == 1 ? " commit cette année" : " commits cette année"
-            } else {
-                commits == 1 ? " commit this year" : " commits this year"
-            }
+        let stars = repo.stars ?? 0
 
         return HTMLFlow.a(
             href: "https://github.com/\(repo.owner)/\(repo.name)",
             classes: .class(SiteClasses.card)
         ) {
-            HTMLInteractiveSafe.span(classes: .class(SiteClasses.owner)) { "\(repo.owner)/" }
+            HTMLInteractiveSafe.span(classes: .class(SiteClasses.owner)) { repo.owner }
             HTMLInteractiveSafe.span(classes: .class(SiteClasses.repo)) { repo.name }
-            HTMLInteractiveSafe.span(classes: .class(SiteClasses.about)) { desc }
+            HTMLInteractiveSafe.span(classes: .class(SiteClasses.about)) { repo.description }
             if let spark = sparklineSVG(weekly: weekly) {
                 HTMLInteractiveSafe.svg(spark)
             }
             HTMLInteractiveSafe.span(classes: .class(SiteClasses.facts)) {
-                if let rel = repo.release {
-                    HTMLInteractiveSafe.span(classes: .class(SiteClasses.mono)) { rel }
+                HTMLInteractiveSafe.span(classes: .class(SiteClasses.stars)) {
+                    HTMLInteractiveSafe.symbol("star.fill")
+                    Text(stars, format: .number)
                 }
                 if commits > 0 {
+                    let full = L10n.string(.commitsYear(Int64(commits)), locale: locale)
+                    let token = "\(commits)"
+                    let parts = full.components(separatedBy: token)
                     HTMLInteractiveSafe.span {
+                        if let before = parts.first, !before.isEmpty { before }
                         HTMLInteractiveSafe.b { Text(commits, format: .number) }
-                        suffix
+                        if parts.count > 1 { parts.dropFirst().joined(separator: token) }
                     }
                 }
             }

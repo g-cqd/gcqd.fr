@@ -1,6 +1,7 @@
 internal import Esperluette
 
 struct CVViewModel: Sendable {
+    let locale: LocaleIdentifier
     let isFR: Bool
     let ownerName: String
     let subtitle: String
@@ -32,6 +33,7 @@ struct CVViewModel: Sendable {
     init(locale: LocaleIdentifier, repos: [String: GitHubRepo], ats: Bool) {
         let site = SiteContent.shared
         let cv = CVContent.shared
+        self.locale = locale
         isFR = locale.languageCode == "fr"
         ownerName = site.ownerName
         subtitle = "\(cv.title.text(locale)) · \(cv.location.text(locale))"
@@ -104,7 +106,7 @@ struct CVViewModel: Sendable {
         languages = cv.languages.map { CVLabeledRow(label: $0.key.text(locale), detail: $0.value.text(locale)) }
     }
 
-    func sectionTitle(_ en: String, fr: String) -> String { isFR ? fr : en }
+    func label(_ resource: LocalizedResource) -> String { L10n.string(resource, locale: locale) }
 
     var contactLinks: [(label: String, href: String)] {
         [
@@ -117,9 +119,9 @@ struct CVViewModel: Sendable {
 
     var trailingSections: [(id: String, title: String, rows: [CVLabeledRow])] {
         [
-            ("awards", sectionTitle("Awards & certifications", fr: "Prix & certifications"), awards),
-            ("involvement", sectionTitle("Involvement", fr: "Engagements"), involvement),
-            ("languages", sectionTitle("Languages", fr: "Langues"), languages)
+            ("awards", label(.cvSecAwards), awards),
+            ("involvement", label(.cvSecInvolvement), involvement),
+            ("languages", label(.cvSecLanguages), languages)
         ]
     }
 }

@@ -16,7 +16,8 @@ struct GCQDSite: Site {
         return SiteConfiguration(
             identity: SiteIdentity(
                 title: site.ownerName,
-                summary: "iOS engineer working in Swift across iOS, macOS, developer tools and interface design.",
+                summary:
+                    "Software engineer and interface designer working in Swift across iOS, macOS, and developer tools.",
                 host: "gcqd.fr",
                 baseURL: "https://gcqd.fr"
             ),

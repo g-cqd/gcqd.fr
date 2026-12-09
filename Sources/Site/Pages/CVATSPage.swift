@@ -21,19 +21,19 @@ struct CVATSPage: Page {
             HTMLFlow.div(classes: .class(ATSClasses.ats)) {
                 ATSContactHeader(model: model, locale: locale)
 
-                HTMLFlow.h2 { model.sectionTitle("Summary", fr: "Résumé") }
+                HTMLFlow.h2 { Text(.cvSecSummary) }
                 HTMLFlow.p { model.summary }
 
-                HTMLFlow.h2 { model.sectionTitle("Experience", fr: "Expérience") }
+                HTMLFlow.h2 { Text(.cvSecExperience) }
                 SitePageHelpers.atsEntryList(model.experience)
 
-                HTMLFlow.h2 { model.sectionTitle("Education", fr: "Formation") }
+                HTMLFlow.h2 { Text(.cvSecEducation) }
                 SitePageHelpers.atsEntryList(model.education)
 
-                HTMLFlow.h2 { model.sectionTitle("Skills", fr: "Compétences") }
+                HTMLFlow.h2 { Text(.cvSecSkills) }
                 atsRowBlock(model.skills)
 
-                HTMLFlow.h2 { "Open source" }
+                HTMLFlow.h2 { Text(.cvSecOss) }
                 HTMLFlow.forEach(model.openSource) { row in
                     HTMLFlow.p(classes: .class(ATSClasses.atsKv)) {
                         HTMLPhrasing.strong { row.label }
@@ -47,7 +47,7 @@ struct CVATSPage: Page {
                     atsRowBlock(group.rows)
                 }
 
-                HTMLFlow.h2 { model.sectionTitle("Interests", fr: "Centres d’intérêt") }
+                HTMLFlow.h2 { Text(.cvSecInterests) }
                 HTMLFlow.p { model.interests }
             }
         }

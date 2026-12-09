@@ -1,13 +1,6 @@
 internal import Esperluette
 
 enum SiteOpenGraph {
-    private struct CVCardVariant {
-        let slug: String
-        let eyebrow: String
-        let locale: LocaleIdentifier
-        let footer: String
-    }
-
     static func cards(in context: SiteBuildContext, repos: [String: GitHubRepo]) -> [OpenGraphCardSpec] {
         let site = SiteContent.shared
         let brand = OpenGraphBrand(bold: site.ownerName, host: "gcqd.fr")
@@ -41,29 +34,24 @@ enum SiteOpenGraph {
         ogDir: String,
         segments: [OpenGraphAccentSegment]
     ) -> [OpenGraphCardSpec] {
-        [
-            OpenGraphCardSpec(
-                outputPath: "\(ogDir)/home-en.png",
-                brand: brand,
-                title: "iOS Engineer & Swift Tooling",
-                subtitle: "Swift across iOS and macOS, developer tools, static analysis and interface design.",
-                footer: "Aachen, Germany · Maintastic · Aemi Studio",
-                accentSegments: segments
-            ),
-            OpenGraphCardSpec(
-                outputPath: "\(ogDir)/home-fr.png",
-                brand: brand,
-                title: "Ingénieur iOS & outils Swift",
-                subtitle: "Swift sur iOS et macOS, outils de développement, analyse statique et design d’interface.",
-                footer: "Aix-la-Chapelle · Maintastic · Aemi Studio",
-                accentSegments: segments
-            ),
+        let homeCards = [LocaleIdentifier.english, .french]
+            .map { locale in
+                OpenGraphCardSpec(
+                    outputPath: "\(ogDir)/home-\(locale.languageCode).png",
+                    brand: brand,
+                    title: L10n.string(.ogHomeTitle, locale: locale),
+                    subtitle: L10n.string(.ogHomeSubtitle, locale: locale),
+                    footer: L10n.string(.ogHomeFooter, locale: locale),
+                    accentSegments: segments
+                )
+            }
+        return homeCards + [
             OpenGraphCardSpec(
                 outputPath: "\(ogDir)/archive.png",
                 brand: brand,
-                eyebrow: "Writing",
-                title: "Archive",
-                subtitle: "Older articles kept at their original URLs, plus earlier web projects.",
+                eyebrow: L10n.string(.secWriting, locale: .english),
+                title: L10n.string(.navArchive, locale: .english),
+                subtitle: L10n.string(.archiveIntro, locale: .english),
                 footer: "2018–2024 · gcqd.fr/archive"
             )
         ]
@@ -75,52 +63,33 @@ enum SiteOpenGraph {
         segments: [OpenGraphAccentSegment]
     ) -> [OpenGraphCardSpec] {
         let cv = CVContent.shared
-        let variants = [
-            CVCardVariant(
-                slug: "cv-en",
-                eyebrow: "Curriculum Vitae",
-                locale: .english,
-                footer: "Aachen, Germany · PDF, ATS, TXT & JSON Resume"
-            ),
-            CVCardVariant(
-                slug: "cv-fr",
-                eyebrow: "Curriculum Vitae",
-                locale: .french,
-                footer: "Aix-la-Chapelle · PDF, ATS, TXT & JSON Resume"
-            ),
-            CVCardVariant(
-                slug: "cv-ats-en",
-                eyebrow: "ATS Resume",
-                locale: .english,
-                footer: "Single-column plain ATS format · gcqd.fr/cv/ats"
-            ),
-            CVCardVariant(
-                slug: "cv-ats-fr",
-                eyebrow: "CV (format ATS)",
-                locale: .french,
-                footer: "Format ATS simple colonne · gcqd.fr/fr/cv/ats"
-            )
+        let layouts: [(slug: String, eyebrow: LocalizedResource, footer: LocalizedResource)] = [
+            ("cv", .ogCvEyebrow, .ogCvFooter),
+            ("cv-ats", .ogCvAtsEyebrow, .ogCvAtsFooter)
         ]
-        return variants.map { variant in
-            OpenGraphCardSpec(
-                outputPath: "\(ogDir)/\(variant.slug).png",
-                brand: brand,
-                eyebrow: variant.eyebrow,
-                title: cv.title.text(variant.locale),
-                subtitle: cv.summary.text(variant.locale),
-                footer: variant.footer,
-                accentSegments: segments
-            )
-        }
+        return [LocaleIdentifier.english, .french]
+            .flatMap { locale in
+                layouts.map { layout in
+                    OpenGraphCardSpec(
+                        outputPath: "\(ogDir)/\(layout.slug)-\(locale.languageCode).png",
+                        brand: brand,
+                        eyebrow: L10n.string(layout.eyebrow, locale: locale),
+                        title: cv.title.text(locale),
+                        subtitle: cv.summary.text(locale),
+                        footer: L10n.string(layout.footer, locale: locale),
+                        accentSegments: segments
+                    )
+                }
+            }
     }
 
     private static func postCards(brand: OpenGraphBrand, ogDir: String) -> [OpenGraphCardSpec] {
         SiteContent.shared.archivedPosts.map { post in
-            let eyebrow = "\(post.displayDate ?? post.date) · \(post.locale == "fr" ? "Archivé" : "Archived")"
+            let badge = L10n.string(.badgeArchived, locale: post.localeIdentifier)
             return OpenGraphCardSpec(
                 outputPath: "\(ogDir)/\(post.ogSlug).png",
                 brand: brand,
-                eyebrow: eyebrow,
+                eyebrow: "\(post.displayDate ?? post.date) · \(badge)",
                 title: post.title,
                 subtitle: post.description,
                 footer: "gcqd.fr\(post.routePath)"

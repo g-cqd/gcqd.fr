@@ -167,6 +167,19 @@ enum SiteTheme {
                             .letterSpacing(.var(ThemeVars.trackSmall))
                             .descendant(.element("b")) { .color(.var(ThemeVars.fg)).fontWeight(.medium) }
                     }
+                    .rule(.class(SiteClasses.stars)) {
+                        .display(.inlineFlex)
+                            .alignItems(.center)
+                            .gap(.em(0.28))
+                            .color(.var(ThemeVars.fg))
+                            .fontWeight(.medium)
+                            .descendant(.class(SiteClasses.sym)) {
+                                .height(.em(0.92))
+                                    .margin(.inlineStart, .zero)
+                                    .verticalAlign(.zero)
+                                    .color(.var(ThemeVars.muted))
+                            }
+                    }
                     .rule(.class(SiteClasses.mono)) {
                         .fontFamily(.var(ThemeVars.fontMono))
                             .fontSize(.em(0.92))
@@ -178,6 +191,7 @@ enum SiteTheme {
                             .zIndex(0)
                             .inset(.inline, .zero)
                             .width(.percent(100))
+                            .maxWidth(.none)
                             .inset(
                                 .blockEnd,
                                 .calc(.var(SiteVars.hug) + .var(SiteVars.capsule) + .var(SiteVars.capsuleGap) / 2)

@@ -29,8 +29,7 @@ struct ArticlePage: Page {
     var body: some View {
         let rendered = MarkdownHTMLRenderer.render(markdownBody, siteHost: "gcqd.fr", assetsRoot: assetsRoot)
         let isFR = post.locale == "fr"
-        let readLabel = isFR ? "\(rendered.readingMinutes) min de lecture" : "\(rendered.readingMinutes) min read"
-        let badgeLabel = isFR ? "Archivé" : "Archived"
+        let readLabel = L10n.string(.articleReadMinutes(Int64(rendered.readingMinutes)), locale: post.localeIdentifier)
         let parsedDate = SiteContent.shared.parseISODate(post.date)
 
         SiteShell {
@@ -49,7 +48,7 @@ struct ArticlePage: Page {
                             }
                         }
                         " · \(readLabel) · "
-                        HTMLPhrasing.span(classes: .class(SiteClasses.tag)) { badgeLabel }
+                        HTMLPhrasing.span(classes: .class(SiteClasses.tag)) { Text(.badgeArchived) }
                     }
                     HTMLFlow.h1 { post.title }
                     HTMLFlow.p(classes: .class(ArticleClasses.articleLede)) { post.description }

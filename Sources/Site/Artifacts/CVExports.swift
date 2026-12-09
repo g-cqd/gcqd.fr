@@ -33,7 +33,7 @@ enum CVExports {
     }
 
     private static func renderPlainText(locale: LocaleIdentifier, repos: [String: GitHubRepo]) -> String {
-        let isFR = locale.languageCode == "fr"
+        let heading: (LocalizedResource) -> String = { L10n.string($0, locale: locale).uppercased() }
         let site = SiteContent.shared
         let cv = CVContent.shared
         var lines: [String] = [
@@ -52,7 +52,7 @@ enum CVExports {
             return ["\(exp.role.text(locale)) — \(exp.org) (\(span))", "  \(sub)"]
                 + exp.points.map { "  - \($0.text(locale))" }
         }
-        appendSection(isFR ? "EXPÉRIENCE" : "EXPERIENCE", items: expLines, to: &lines)
+        appendSection(heading(.cvSecExperience), items: expLines, to: &lines)
 
         let eduLines = cv.education.flatMap { edu -> [String] in
             var rows = ["\(edu.degree.text(locale)) — \(edu.org) (\(edu.start) - \(edu.end))"]
@@ -61,9 +61,8 @@ enum CVExports {
             rows.append("  \(edu.topics.text(locale))")
             return rows
         }
-        appendSection(isFR ? "FORMATION" : "EDUCATION", items: eduLines, to: &lines)
-
-        appendSection(isFR ? "COMPÉTENCES" : "SKILLS", items: formatKV(cv.skills, locale: locale), to: &lines)
+        appendSection(heading(.cvSecEducation), items: eduLines, to: &lines)
+        appendSection(heading(.cvSecSkills), items: formatKV(cv.skills, locale: locale), to: &lines)
 
         let ossLines: [String] = site.cvProjects.compactMap { key in
             guard let repo = repos[key] else { return nil }
@@ -71,20 +70,20 @@ enum CVExports {
             let rel = repo.release.map { " (\($0))" } ?? ""
             return "- \(repo.name)\(rel): \(desc) — https://github.com/\(repo.owner)/\(repo.name)"
         }
-        appendSection("OPEN SOURCE", items: ossLines, to: &lines)
+        appendSection(heading(.cvSecOss), items: ossLines, to: &lines)
 
         appendSection(
-            isFR ? "PRIX & CERTIFICATIONS" : "AWARDS & CERTIFICATIONS",
+            heading(.cvSecAwards),
             items: formatBullets(cv.awards) { "\($0.name) (\($0.when.text(locale))): \($0.detail.text(locale))" },
             to: &lines
         )
         appendSection(
-            isFR ? "ENGAGEMENTS" : "INVOLVEMENT",
+            heading(.cvSecInvolvement),
             items: formatBullets(cv.involvement) { "\($0.name) (\($0.when.text(locale))): \($0.detail.text(locale))" },
             to: &lines
         )
-        appendSection(isFR ? "LANGUES" : "LANGUAGES", items: formatKV(cv.languages, locale: locale), to: &lines)
-        appendSection(isFR ? "CENTRES D’INTÉRÊT" : "INTERESTS", items: [cv.interests.text(locale)], to: &lines)
+        appendSection(heading(.cvSecLanguages), items: formatKV(cv.languages, locale: locale), to: &lines)
+        appendSection(heading(.cvSecInterests), items: [cv.interests.text(locale)], to: &lines)
         return lines.joined(separator: "\n") + "\n"
     }
 
@@ -105,7 +104,7 @@ enum CVExports {
                 phone: site.phone,
                 url: "https://gcqd.fr",
                 summary: cv.summary.text(locale),
-                location: .init(city: locale.languageCode == "fr" ? "Aix-la-Chapelle" : "Aachen", countryCode: "DE"),
+                location: .init(city: L10n.string(.cvLocationCity, locale: locale), countryCode: "DE"),
                 profiles: [
                     .init(network: "GitHub", username: "g-cqd", url: "https://github.com/g-cqd"),
                     .init(network: "LinkedIn", username: "gcqd", url: "https://www.linkedin.com/in/gcqd"),
@@ -157,7 +156,7 @@ enum CVExports {
             languages: cv.languages.map { .init(language: $0.key.text(locale), fluency: $0.value.text(locale)) },
             interests: [
                 .init(
-                    name: locale.languageCode == "fr" ? "Centres d’intérêt" : "Interests",
+                    name: L10n.string(.cvSecInterests, locale: locale),
                     keywords: splitCSV(cv.interests.text(locale))
                 )
             ]

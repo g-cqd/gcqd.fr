@@ -49,12 +49,11 @@ struct CVContent: Decodable, Sendable {
     static let shared: CVContent = SiteContent.loadResource("cv")
 
     static func formatSpan(_ start: String, _ end: String?, locale: LocaleIdentifier, ats: Bool) -> String {
-        let isFR = locale.languageCode == "fr"
         if ats {
-            return "\(start) - \(end ?? (isFR ? "aujourd’hui" : "Present"))"
+            return "\(start) - \(end ?? L10n.string(.datePresentAts, locale: locale))"
         }
         let s = String(start.prefix(4))
-        guard let end else { return isFR ? "\(s) – aujourd’hui" : "\(s) – present" }
+        guard let end else { return "\(s) – \(L10n.string(.datePresent, locale: locale))" }
         let e = String(end.prefix(4))
         return s == e ? s : "\(s)–\(e)"
     }

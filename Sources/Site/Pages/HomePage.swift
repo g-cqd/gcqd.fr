@@ -6,12 +6,9 @@ struct HomePage: Page {
     let repos: [String: GitHubRepo]
 
     var metadata: PageMetadata {
-        let isFR = locale.languageCode == "fr"
-        return SitePageHelpers.personMetadata(
+        SitePageHelpers.personMetadata(
             title: SiteContent.shared.ownerName,
-            description: isFR
-                ? "Ingénieur iOS. Swift, iOS et macOS, outils de développement et design d’interface."
-                : "iOS engineer working in Swift across iOS, macOS, developer tools and interface design.",
+            description: L10n.string(.metaHomeDescription, locale: locale),
             ogSlug: "home",
             locale: locale
         )
@@ -25,7 +22,7 @@ struct HomePage: Page {
                 href: item.url.text(locale),
                 label: item.org,
                 detail: item.role.text(locale),
-                meta: Self.formatHomeSpan(item.start, item.end, isFR: isFR)
+                meta: Self.formatHomeSpan(item.start, item.end, locale: locale)
             )
         }
         let socialRows = site.socials.map {
@@ -46,10 +43,10 @@ struct HomePage: Page {
                         HTMLInteractiveSafe.symbol("arrow.right")
                     }
                 }
-                SiteScrollRail(label: isFR ? "En ce moment" : "Working on") {
+                SiteScrollRail(label: .localized(.secNow)) {
                     HTMLListItems.forEach(site.nowRepos) { key in
                         if let repo = repos[key] {
-                            HTMLListItems.li { ProjectCard(key: key, repo: repo) }
+                            HTMLListItems.li { ProjectCard(repo: repo) }
                         }
                     }
                 }
@@ -117,8 +114,8 @@ struct HomePage: Page {
         }
     }
 
-    private static func formatHomeSpan(_ start: String, _ end: String?, isFR: Bool) -> String {
-        guard let end else { return isFR ? "depuis \(start)" : "since \(start)" }
+    private static func formatHomeSpan(_ start: String, _ end: String?, locale: LocaleIdentifier) -> String {
+        guard let end else { return L10n.string(.dateSince(start), locale: locale) }
         return start == end ? start : "\(start)–\(end)"
     }
 }

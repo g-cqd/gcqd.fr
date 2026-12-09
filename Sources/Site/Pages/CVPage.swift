@@ -18,8 +18,8 @@ struct CVPage: Page {
         let model = CVViewModel(locale: locale, repos: repos, ats: false)
         let labeledSections: [(id: String, title: String, rows: [CVLabeledRow])] =
             [
-                ("skills", model.sectionTitle("Skills", fr: "Compétences"), model.skills),
-                ("oss", "Open source", model.openSource)
+                ("skills", model.label(.cvSecSkills), model.skills),
+                ("oss", model.label(.cvSecOss), model.openSource)
             ] + model.trailingSections
 
         SiteShell {
@@ -31,9 +31,7 @@ struct CVPage: Page {
                 HTMLFlow.p { model.summary }
                 HTMLFlow.ul(classes: .class(CVClasses.cvContact), .role(.list)) {
                     HTMLListItems.li { HTMLFlow.a(href: "mailto:\(model.email)") { model.email } }
-                    HTMLListItems.li {
-                        ObfuscatedText(model.phone, ariaLabel: model.sectionTitle("Phone", fr: "Téléphone"))
-                    }
+                    HTMLListItems.li { ObfuscatedText(model.phone, ariaLabel: model.label(.cvContactPhone)) }
                     HTMLListItems.forEach(model.contactLinks) { link in
                         HTMLListItems.li { HTMLFlow.a(href: link.href) { link.label } }
                     }
@@ -41,25 +39,14 @@ struct CVPage: Page {
                 CVDownloadsBar(locale: locale, atsMode: false)
             }
 
-            timelineSection(
-                id: "experience",
-                title: model.sectionTitle("Experience", fr: "Expérience"),
-                items: model.experienceEntries
-            )
-            timelineSection(
-                id: "education",
-                title: model.sectionTitle("Education", fr: "Formation"),
-                items: model.educationEntries
-            )
+            timelineSection(id: "experience", title: model.label(.cvSecExperience), items: model.experienceEntries)
+            timelineSection(id: "education", title: model.label(.cvSecEducation), items: model.educationEntries)
 
             HTMLFlow.forEach(labeledSections) { section in
                 SitePageHelpers.cvLabeledSection(id: section.id, title: section.title, rows: section.rows)
             }
 
-            SiteLedgerSection(
-                id: "interests",
-                title: .verbatim(model.sectionTitle("Interests", fr: "Centres d’intérêt"))
-            ) {
+            SiteLedgerSection(id: "interests", title: .localized(.cvSecInterests)) {
                 HTMLFlow.p { model.interests }
             }
         }
