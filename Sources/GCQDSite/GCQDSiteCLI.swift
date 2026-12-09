@@ -71,6 +71,7 @@ struct GCQDSiteCLI: ParsableCommand {
         let report = try SiteBuilder.build(pages: entries, config: config, outputDirectory: outPath)
         try CVExporter.writeExports(to: outPath, repos: repos)
         try copyStaticAssets(root: root, output: outPath)
+        try generateOpenGraphImages(output: outPath, repos: repos)
         try syncOrGeneratePDFs(root: root, output: outPath)
 
         for finding in report.auditFindings {
@@ -194,6 +195,107 @@ struct GCQDSiteCLI: ParsableCommand {
             if fm.fileExists(atPath: dst) { try fm.removeItem(atPath: dst) }
             try fm.copyItem(atPath: src, toPath: dst)
         }
+    }
+
+    private func generateOpenGraphImages(output: String, repos: [String: GitHubRepo]) throws {
+        let brand = OpenGraphBrand(bold: GCQDData.ownerName, host: "gcqd.fr")
+        let ogDir = "\(output)/assets/og"
+
+        var langTotals: [String: Int] = [:]
+        for key in GCQDData.nowRepos {
+            if let repo = repos[key] {
+                for (lang, bytes) in repo.languages { langTotals[lang, default: 0] += bytes }
+            }
+        }
+        let grandTotal = Double(max(1, langTotals.values.reduce(0, +)))
+        let segments: [OpenGraphAccentSegment] = langTotals
+            .sorted { $0.value > $1.value }
+            .compactMap { lang, bytes in
+                let share = Double(bytes) / grandTotal
+                guard share >= 0.03 else { return nil }
+                return OpenGraphAccentSegment(color: GCQDData.languageColors[lang] ?? "#9a9a9a", share: share)
+            }
+
+        var specs: [OpenGraphCardSpec] = [
+            OpenGraphCardSpec(
+                outputPath: "\(ogDir)/home-en.png",
+                brand: brand,
+                title: "iOS Engineer & Swift Tooling",
+                subtitle: "Swift across iOS and macOS, developer tools, static analysis and interface design.",
+                footer: "Aachen, Germany · Maintastic · Aemi Studio",
+                accentSegments: segments
+            ),
+            OpenGraphCardSpec(
+                outputPath: "\(ogDir)/home-fr.png",
+                brand: brand,
+                title: "Ingénieur iOS & outils Swift",
+                subtitle: "Swift sur iOS et macOS, outils de développement, analyse statique et design d’interface.",
+                footer: "Aix-la-Chapelle · Maintastic · Aemi Studio",
+                accentSegments: segments
+            ),
+            OpenGraphCardSpec(
+                outputPath: "\(ogDir)/cv-en.png",
+                brand: brand,
+                eyebrow: "Curriculum Vitae",
+                title: CVData.title.en,
+                subtitle: CVData.summary.en,
+                footer: "Aachen, Germany · PDF, ATS, TXT & JSON Resume",
+                accentSegments: segments
+            ),
+            OpenGraphCardSpec(
+                outputPath: "\(ogDir)/cv-fr.png",
+                brand: brand,
+                eyebrow: "Curriculum Vitae",
+                title: CVData.title.fr,
+                subtitle: CVData.summary.fr,
+                footer: "Aix-la-Chapelle · PDF, ATS, TXT & JSON Resume",
+                accentSegments: segments
+            ),
+            OpenGraphCardSpec(
+                outputPath: "\(ogDir)/cv-ats-en.png",
+                brand: brand,
+                eyebrow: "ATS Resume",
+                title: CVData.title.en,
+                subtitle: CVData.summary.en,
+                footer: "Single-column plain ATS format · gcqd.fr/cv/ats",
+                accentSegments: segments
+            ),
+            OpenGraphCardSpec(
+                outputPath: "\(ogDir)/cv-ats-fr.png",
+                brand: brand,
+                eyebrow: "CV (format ATS)",
+                title: CVData.title.fr,
+                subtitle: CVData.summary.fr,
+                footer: "Format ATS simple colonne · gcqd.fr/fr/cv/ats",
+                accentSegments: segments
+            ),
+            OpenGraphCardSpec(
+                outputPath: "\(ogDir)/archive.png",
+                brand: brand,
+                eyebrow: "Writing",
+                title: "Archive",
+                subtitle: "Older articles kept at their original URLs, plus earlier web projects.",
+                footer: "2018–2024 · gcqd.fr/archive"
+            )
+        ]
+
+        for post in GCQDData.archivedPosts + GCQDData.archived2019Posts {
+            let isFR = post.locale.languageCode == "fr"
+            let eyebrow = "\(post.displayDate ?? post.date) · \(isFR ? "Archivé" : "Archived")"
+            specs.append(
+                OpenGraphCardSpec(
+                    outputPath: "\(ogDir)/\(post.ogSlug).png",
+                    brand: brand,
+                    eyebrow: eyebrow,
+                    title: post.title,
+                    subtitle: post.description,
+                    footer: "gcqd.fr\(post.routePath)"
+                )
+            )
+        }
+
+        try OpenGraphGenerator.generate(specs)
+        print("Generated \(specs.count) OpenGraph images -> \(output)/assets/og/")
     }
 
     /// Cleans Jekyll-only liquid tags (`{% include image-caption.html ... %}`, `{% include video-caption.html ... %}`)

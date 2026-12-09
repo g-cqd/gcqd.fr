@@ -30,9 +30,6 @@ struct ProjectCardView: ScopedView {
                             Text(Self.commitsSuffix(commits, locale: locale))
                         }
                     }
-                    if let updated = Self.formatUpdated(repo.pushed, locale: locale) {
-                        Element("span") { Text(updated) }
-                    }
                 }
                 RawHTML(Self.capsuleHTML(languages: repo.languages))
             }
@@ -134,18 +131,6 @@ struct ProjectCardView: ScopedView {
             return count == 1 ? " commit cette année" : " commits cette année"
         }
         return count == 1 ? " commit this year" : " commits this year"
-    }
-
-    private static func formatUpdated(_ iso: String, locale: LocaleIdentifier) -> String? {
-        let parts = iso.prefix(7).split(separator: "-")
-        guard parts.count == 2, let month = Int(parts[1]), (1 ... 12).contains(month) else { return nil }
-        let year = parts[0]
-        let enMonths = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-        let frMonths = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
-        if locale.languageCode == "fr" {
-            return "Mis à jour \(frMonths[month - 1]) \(year)"
-        }
-        return "Updated \(enMonths[month - 1]) \(year)"
     }
 }
 

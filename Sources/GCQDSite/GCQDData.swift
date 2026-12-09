@@ -68,6 +68,11 @@ struct ArchivedPostMeta: Sendable, Hashable {
         self.openGraphJPG = openGraphJPG
         self.locale = locale
     }
+
+    var ogSlug: String {
+        let trimmed = routePath.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+        return "post-\(trimmed.replacingOccurrences(of: "/", with: "-").lowercased())"
+    }
 }
 
 struct OlderArticle: Sendable, Hashable {

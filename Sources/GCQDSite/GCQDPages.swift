@@ -8,9 +8,12 @@ struct GCQDCVPage: Page {
     let atsMode: Bool
 
     var metadata: PageMetadata {
-        PageMetadata(
+        let lang = locale.languageCode == "fr" ? "fr" : "en"
+        let ogName = atsMode ? "cv-ats-\(lang)" : "cv-\(lang)"
+        return PageMetadata(
             title: atsMode ? "CV (ATS) · \(GCQDData.ownerName)" : "CV · \(GCQDData.ownerName)",
             description: CVData.summary.text(locale),
+            openGraphImage: "https://gcqd.fr/assets/og/\(ogName).png",
             jsonLD: [GCQDData.personJSONLD(locale: locale)]
         )
     }
@@ -368,7 +371,11 @@ struct GCQDArchivePage: Page {
     let posts: [ArchivedPostMeta]
 
     var metadata: PageMetadata {
-        PageMetadata(title: "Archive · \(GCQDData.ownerName)", description: "Archived articles and earlier projects.")
+        PageMetadata(
+            title: "Archive · \(GCQDData.ownerName)",
+            description: "Archived articles and earlier projects.",
+            openGraphImage: "https://gcqd.fr/assets/og/archive.png"
+        )
     }
 
     var body: some View {
@@ -433,7 +440,7 @@ struct GCQDArticlePage: Page {
             title: "\(post.title) · \(GCQDData.ownerName)",
             description: post.description,
             openGraphType: "article",
-            openGraphImage: post.openGraphJPG.map { "https://gcqd.fr\($0)" },
+            openGraphImage: "https://gcqd.fr/assets/og/\(post.ogSlug).png",
             jsonLD: [GCQDData.articleJSONLD(post)]
         )
     }

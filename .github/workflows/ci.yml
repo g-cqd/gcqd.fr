@@ -30,6 +30,11 @@ jobs:
           key: swift-6.4.1-release-${{ hashFiles('Package.resolved') }}
           restore-keys: swift-6.4.1-release-
 
+      - name: Install OpenGraph rasterizer & fonts
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq --no-install-recommends librsvg2-bin fonts-inter
+
       - name: Build static site
         run: swift run -c release GCQDSite --output dist
 
@@ -61,6 +66,12 @@ jobs:
           test -f dist/robots.txt
           test -f dist/sitemap.xml
           test -f dist/llms.txt
+          test -f dist/assets/og/home-en.png
+          test -f dist/assets/og/home-fr.png
+          test -f dist/assets/og/cv-en.png
+          test -f dist/assets/og/cv-ats-en.png
+          test -f dist/assets/og/archive.png
+          test -f dist/assets/og/post-19-typography.png
           # Public CV pages must never expose raw phone digits in HTML.
           ! grep -q "61 37" dist/cv/index.html
           ! grep -q "61 37" dist/fr/cv/index.html

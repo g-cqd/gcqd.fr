@@ -7,12 +7,13 @@ struct GCQDHomePage: Page {
     let repos: [String: GitHubRepo]
 
     var metadata: PageMetadata {
-        PageMetadata(
+        let lang = locale.languageCode == "fr" ? "fr" : "en"
+        return PageMetadata(
             title: GCQDData.ownerName,
             description: locale.languageCode == "fr"
                 ? "Ingénieur iOS. Swift, iOS et macOS, outils de développement et design d’interface."
                 : "iOS engineer working in Swift across iOS, macOS, developer tools and interface design.",
-            openGraphImage: "https://gcqd.fr/assets/images/thumbnails/home.opengraph.jpg",
+            openGraphImage: "https://gcqd.fr/assets/og/home-\(lang).png",
             jsonLD: [GCQDData.personJSONLD(locale: locale)]
         )
     }
