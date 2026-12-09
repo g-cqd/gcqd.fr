@@ -31,12 +31,12 @@ enum CVData {
             org: "Aemi Studio",
             url: LocalizedPair(en: "https://aemi.studio", fr: "https://aemi.studio/fr/"),
             role: LocalizedPair(en: "Development & design", fr: "Développement & design"),
-            kind: LocalizedPair(en: "Side project, non-profit", fr: "Side project, sans but lucratif"),
+            kind: LocalizedPair(en: "Independent", fr: "Indépendant"),
             start: "2024",
             end: nil,
             place: nil,
             points: [
-                LocalizedPair(en: "Non-profit side project co-run with Giuseppe Casillo. Publishes Cami Calendar, Nad (in partnership with Aploide) and Stations (in beta).", fr: "Side project sans but lucratif mené avec Giuseppe Casillo. Publie Cami Calendar, Nad (en partenariat avec Aploide) et Stations (en bêta).")
+                LocalizedPair(en: "Apple platform apps built with Giuseppe Casillo: Cami Calendar, Nad (with Aploide) and Stations (in beta).", fr: "Apps Apple développées avec Giuseppe Casillo\u{202F}: Cami Calendar, Nad (avec Aploide) et Stations (en bêta).")
             ]
         ),
         CVEntry(

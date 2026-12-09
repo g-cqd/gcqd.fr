@@ -184,7 +184,7 @@ enum GCQDData {
 
     static let workSummary: [WorkItem] = [
         WorkItem(org: "Maintastic", role: LocalizedPair(en: "iOS engineer & technical coordinator", fr: "Ingénieur iOS & coordinateur technique"), start: "2025", end: nil, url: LocalizedPair(en: "https://www.maintastic.com/", fr: "https://www.maintastic.com/")),
-        WorkItem(org: "Aemi Studio", role: LocalizedPair(en: "Side project, non-profit", fr: "Side project, sans but lucratif"), start: "2024", end: nil, url: LocalizedPair(en: "https://aemi.studio", fr: "https://aemi.studio/fr/")),
+        WorkItem(org: "Aemi Studio", role: LocalizedPair(en: "Independent apps", fr: "Apps indépendantes"), start: "2024", end: nil, url: LocalizedPair(en: "https://aemi.studio", fr: "https://aemi.studio/fr/")),
         WorkItem(org: "Apple Developer Academy", role: LocalizedPair(en: "Naples", fr: "Naples"), start: "2023", end: "2024", url: LocalizedPair(en: "https://developeracademy.unina.it", fr: "https://developeracademy.unina.it")),
         WorkItem(org: "SERMA Safety & Security", role: LocalizedPair(en: "Web & mobile pentester", fr: "Pentester web & mobile"), start: "2021", end: "2023", url: LocalizedPair(en: "https://www.serma-safety-security.com/en/", fr: "https://www.serma-safety-security.com/")),
         WorkItem(org: "XWiki", role: LocalizedPair(en: "Web developer, security", fr: "Développeur web, sécurité"), start: "2021", end: "2021", url: LocalizedPair(en: "https://xwiki.com/en/", fr: "https://xwiki.com/fr/"))
