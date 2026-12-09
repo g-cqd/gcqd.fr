@@ -16,7 +16,7 @@
       "location" : "https://github.com/g-cqd/AemiCSS.git",
       "state" : {
         "branch" : "main",
-        "revision" : "71f9ba0aa5dc746f72e9bbbcc6e4f518748f07b5"
+        "revision" : "5bbfb45b2f62231e6a4bcc81d1545f8aa80c959e"
       }
     },
     {
@@ -97,7 +97,7 @@
       "location" : "https://github.com/g-cqd/Esperluette.git",
       "state" : {
         "branch" : "main",
-        "revision" : "29465bc7fb7ec3a428497830a43fabb08d09d709"
+        "revision" : "cae968fe31b1d8b31d07cbb97e38bf374aacb88e"
       }
     },
     {
