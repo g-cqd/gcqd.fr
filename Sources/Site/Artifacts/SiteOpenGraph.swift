@@ -61,8 +61,8 @@ enum SiteOpenGraph {
                 brand: brand,
                 eyebrow: L10n.string(.secWriting, locale: .english),
                 title: L10n.string(.navArchive, locale: .english),
-                subtitle: L10n.string(.archiveIntro, locale: .english),
-                footer: "2018–2024 · gcqd.fr/archive",
+                subtitle: L10n.string(.ogArchiveSubtitle, locale: .english),
+                footer: "gcqd.fr/archive",
                 accentSegments: swiftOrange
             )
         ]
@@ -82,7 +82,7 @@ enum SiteOpenGraph {
                         brand: brand,
                         eyebrow: L10n.string(layout.eyebrow, locale: locale),
                         title: cv.title.text(locale),
-                        subtitle: cv.summary.text(locale),
+                        subtitle: "",
                         footer: L10n.string(layout.footer, locale: locale),
                         accentSegments: swiftOrange
                     )
