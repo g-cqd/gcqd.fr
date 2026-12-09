@@ -10,6 +10,14 @@ struct LocalizedPair: Decodable, Sendable, Hashable {
     }
 }
 
+struct GitHubProfile: Decodable, Sendable, Hashable {
+    let publicRepos: Int
+
+    enum CodingKeys: String, CodingKey {
+        case publicRepos = "public_repos"
+    }
+}
+
 struct GitHubRepo: Decodable, Sendable, Hashable {
     let owner: String
     let name: String
@@ -69,11 +77,6 @@ struct SiteContent: Decodable, Sendable {
     let ownerName: String
     let email: String
     let phone: String
-    let nowRepos: [String]
-    let swiftToolingRepos: [String]
-    let aemiPackagesRepos: [String]
-    let appRepos: [String]
-    let cvProjects: [String]
     let languageColors: [String: String]
     let shortDescriptions: [String: LocalizedPair]
     let work: [WorkItem]
@@ -82,6 +85,8 @@ struct SiteContent: Decodable, Sendable {
     let artifacts: [ArtifactItem]
 
     static let shared: SiteContent = loadResource("site")
+    static let featuredRepoLimit = 8
+    private static let excludedRepoNames: Set<String> = ["gcqd.fr", "g-cqd"]
 
     static func loadResource<T: Decodable>(_ name: String) -> T {
         guard
@@ -101,6 +106,60 @@ struct SiteContent: Decodable, Sendable {
             let decoded = try? JSONDecoder().decode([String: GitHubRepo].self, from: data)
         else { return [:] }
         return decoded
+    }
+
+    static func loadGitHubProfile(root: String) -> GitHubProfile? {
+        let url = URL(fileURLWithPath: root).appendingPathComponent("_data/github-profile.json")
+        guard let data = try? Data(contentsOf: url) else { return nil }
+        return try? JSONDecoder().decode(GitHubProfile.self, from: data)
+    }
+
+    /// Deterministically ranks `g-cqd` public repositories by recency × stars × recent activity
+    /// relative to the newest push in the snapshot, returning the top `limit` (default 8) for both
+    /// Home's "Working on" section (filling a 3×3 grid with the 9th GitHub CTA slot) and CV's "Open source".
+    static func curatedRepos(
+        from repos: [String: GitHubRepo],
+        limit: Int = featuredRepoLimit
+    ) -> [(key: String, repo: GitHubRepo)] {
+        let candidates = repos.compactMap { key, repo -> (key: String, repo: GitHubRepo, pushedDate: Date)? in
+            guard
+                repo.owner == "g-cqd",
+                !excludedRepoNames.contains(repo.name),
+                !repo.description.isEmpty,
+                !repo.description.hasPrefix("Read-only compatibility mirror"),
+                let date = parseISO8601(repo.pushed)
+            else { return nil }
+            return (key, repo, date)
+        }
+        guard let referenceDate = candidates.map(\.pushedDate).max() else { return [] }
+
+        let scored = candidates.map { entry -> (score: Double, key: String, repo: GitHubRepo) in
+            let days = max(0.0, referenceDate.timeIntervalSince(entry.pushedDate) / 86_400.0)
+            let recency = pow(0.5, days / 90.0)
+            let stars = Double(max(0, entry.repo.stars ?? 0))
+            let starWeight = 1.0 + 0.25 * log1p(stars)
+            let weekly = entry.repo.weekly ?? []
+            let recent12w = weekly.suffix(12).reduce(0, +)
+            let year52w = weekly.reduce(0, +)
+            let activity = (recent12w + year52w) > 0 ? log1p(Double(recent12w * 2 + year52w)) : 1.0
+            return (recency * starWeight * activity, entry.key, entry.repo)
+        }
+        return
+            scored
+            .sorted { lhs, rhs in
+                if lhs.score != rhs.score { return lhs.score > rhs.score }
+                if lhs.repo.pushed != rhs.repo.pushed { return lhs.repo.pushed > rhs.repo.pushed }
+                if (lhs.repo.stars ?? 0) != (rhs.repo.stars ?? 0) {
+                    return (lhs.repo.stars ?? 0) > (rhs.repo.stars ?? 0)
+                }
+                return lhs.repo.name < rhs.repo.name
+            }
+            .prefix(limit)
+            .map { (key: $0.key, repo: $0.repo) }
+    }
+
+    private static func parseISO8601(_ value: String) -> Date? {
+        try? Date.ISO8601FormatStyle().parse(value)
     }
 
     func personEntity(locale: LocaleIdentifier) -> SchemaPerson {

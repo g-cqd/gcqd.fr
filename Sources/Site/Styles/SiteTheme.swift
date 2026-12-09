@@ -80,6 +80,10 @@ enum SiteTheme {
                 )
 
                 .layer(.overrides) {
+                    .rule(.class(ThemeClasses.ledger)) {
+                        .alignItems(.baseline)
+                            .container(name: "page", "width < 34rem") { .alignItems(.start) }
+                    }
                     .rule(.class(SiteClasses.lede)) {
                         .color(.var(ThemeVars.muted))
                             .maxWidth(.em(34))
@@ -96,14 +100,6 @@ enum SiteTheme {
                                     .fontWeight(.regular)
                                     .color(.var(ThemeVars.muted))
                                     .whiteSpace(.nowrap)
-                            }
-                            .descendant(.element("a")) {
-                                CSSRuleItem.display(.inlineFlex)
-                                    .alignItems(.center)
-                                    .whiteSpace(.nowrap)
-                                    .fontSize(.rem(0.8125))
-                                    .color(.var(ThemeVars.muted))
-                                mutedHoverLink
                             }
                     }
                     .rule(.class(ThemeClasses.railTrack)) {
@@ -265,6 +261,9 @@ enum SiteTheme {
                                 CSSRuleItem.display(.inlineFlex).alignItems(.center)
                                 mutedHoverLink
                             }
+                    }
+                    .rule(.class(ThemeClasses.ledger) >> .class(SiteClasses.sectionNote)) {
+                        .display(.flex).justifyContent(.end)
                     }
                     .rule(.class(SiteClasses.sym), preserved: true) {
                         .display(.inlineBlock)

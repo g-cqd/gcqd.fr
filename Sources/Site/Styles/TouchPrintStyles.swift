@@ -109,10 +109,7 @@ enum TouchPrintStyles {
                                 }
                         }
                         .rule(.class(SiteClasses.row), .class(CVClasses.named)) { .minSize(.block, .px(44)) }
-                        .rule(
-                            .class(SiteClasses.railHead) >> .element("a"),
-                            .class(SiteClasses.sectionNote) >> .element("a")
-                        ) {
+                        .rule(.class(SiteClasses.sectionNote) >> .element("a")) {
                             touchInlineLink
                         }
                         .rule(.class(CVClasses.downloads) >> .element("a")) {

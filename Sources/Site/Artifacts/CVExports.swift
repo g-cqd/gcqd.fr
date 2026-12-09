@@ -64,12 +64,12 @@ enum CVExports {
         appendSection(heading(.cvSecEducation), items: eduLines, to: &lines)
         appendSection(heading(.cvSecSkills), items: formatKV(cv.skills, locale: locale), to: &lines)
 
-        let ossLines: [String] = site.cvProjects.compactMap { key in
-            guard let repo = repos[key] else { return nil }
-            let desc = site.shortDescriptions[key]?.text(locale) ?? repo.description
-            let rel = repo.release.map { " (\($0))" } ?? ""
-            return "- \(repo.name)\(rel): \(desc) — https://github.com/\(repo.owner)/\(repo.name)"
-        }
+        let ossLines: [String] = SiteContent.curatedRepos(from: repos)
+            .map { key, repo in
+                let desc = site.shortDescriptions[key]?.text(locale) ?? repo.description
+                let rel = repo.release.map { " (\($0))" } ?? ""
+                return "- \(repo.name)\(rel): \(desc) — https://github.com/\(repo.owner)/\(repo.name)"
+            }
         appendSection(heading(.cvSecOss), items: ossLines, to: &lines)
 
         appendSection(
@@ -133,15 +133,15 @@ enum CVExports {
                 )
             },
             skills: cv.skills.map { .init(name: $0.key.text(locale), keywords: splitCSV($0.value.text(locale))) },
-            projects: site.cvProjects.compactMap { key in
-                guard let repo = repos[key] else { return nil }
-                return .init(
-                    name: repo.name,
-                    description: site.shortDescriptions[key]?.text(locale) ?? repo.description,
-                    url: "https://github.com/\(repo.owner)/\(repo.name)",
-                    version: repo.release
-                )
-            },
+            projects: SiteContent.curatedRepos(from: repos)
+                .map { key, repo in
+                    .init(
+                        name: repo.name,
+                        description: site.shortDescriptions[key]?.text(locale) ?? repo.description,
+                        url: "https://github.com/\(repo.owner)/\(repo.name)",
+                        version: repo.release
+                    )
+                },
             awards: cv.awards.map {
                 .init(title: $0.name, date: $0.when.text(locale), summary: $0.detail.text(locale))
             },

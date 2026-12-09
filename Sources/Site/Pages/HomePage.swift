@@ -4,6 +4,7 @@ struct HomePage: Page {
     static let routePath = "/"
     let locale: LocaleIdentifier
     let repos: [String: GitHubRepo]
+    let publicRepoCount: Int
 
     var metadata: PageMetadata {
         SitePageHelpers.personMetadata(
@@ -69,32 +70,57 @@ struct HomePage: Page {
                 }
                 HTMLFlow.div(classes: .class(SiteClasses.railHead)) {
                     HTMLFlow.h2(id: "now") { Text(.secNow) }
-                    HTMLFlow.div(classes: .class(SiteClasses.railActions)) {
-                        HTMLFlow.div(
-                            classes: .class(SiteClasses.layoutSwitch),
-                            .custom("role", "group"),
-                            .aria(.label, .localized(.layoutSwitcher)),
-                            .data("markdown", "skip")
-                        ) {
-                            HTMLFlow.forEach(Self.layoutModes) { mode in
-                                HTMLFlow.label(.for(mode.id), .title(.localized(mode.label))) {
-                                    HTMLInteractiveSafe.symbol(mode.symbol)
-                                    HTMLInteractiveSafe.span(classes: .class(SiteClasses.visuallyHidden)) {
-                                        Text(mode.label)
-                                    }
+                    HTMLFlow.div(
+                        classes: .class(SiteClasses.layoutSwitch),
+                        .custom("role", "group"),
+                        .aria(.label, .localized(.layoutSwitcher)),
+                        .data("markdown", "skip")
+                    ) {
+                        HTMLFlow.forEach(Self.layoutModes) { mode in
+                            HTMLFlow.label(.for(mode.id), .title(.localized(mode.label))) {
+                                HTMLInteractiveSafe.symbol(mode.symbol)
+                                HTMLInteractiveSafe.span(classes: .class(SiteClasses.visuallyHidden)) {
+                                    Text(mode.label)
                                 }
                             }
                         }
-                        HTMLFlow.a(href: "https://github.com/g-cqd") {
-                            Text(.actionAllGithub)
-                            HTMLInteractiveSafe.symbol("arrow.right")
-                        }
                     }
                 }
+                let featured = SiteContent.curatedRepos(from: repos)
+                let remainingRepos = Int64(max(0, publicRepoCount - featured.count))
                 SiteScrollRail(label: .localized(.secNow)) {
-                    HTMLListItems.forEach(site.nowRepos) { key in
-                        if let repo = repos[key] {
-                            HTMLListItems.li { ProjectCard(repo: repo) }
+                    HTMLListItems.forEach(featured) { entry in
+                        HTMLListItems.li { ProjectCard(repo: entry.repo) }
+                    }
+                    if remainingRepos > 0 {
+                        let cardSubtitle = L10n.string(.githubOtherRepos(remainingRepos), locale: locale)
+                        HTMLListItems.li(classes: .class(CardLayoutClasses.cardMoreItem)) {
+                            HTMLFlow.a(
+                                href: "https://github.com/g-cqd",
+                                classes: ClassList([
+                                    .cssClass(SiteClasses.card),
+                                    .cssClass(CardLayoutClasses.cardGhost)
+                                ]),
+                                .aria(.label, .verbatim("GitHub — \(cardSubtitle)"))
+                            ) {
+                                HTMLInteractiveSafe.span(classes: .class(CardLayoutClasses.ghostCardBody)) {
+                                    HTMLInteractiveSafe.span(classes: .class(SiteClasses.repo)) {
+                                        "GitHub"
+                                        HTMLInteractiveSafe.symbol("arrow.up.right")
+                                    }
+                                    HTMLInteractiveSafe.span(classes: .class(SiteClasses.about)) {
+                                        Text(.githubOtherRepos(remainingRepos))
+                                    }
+                                }
+                                HTMLInteractiveSafe.span(
+                                    classes: .class(CardLayoutClasses.ghostListLabel),
+                                    .ariaHidden(),
+                                    .data("markdown", "skip")
+                                ) {
+                                    Text(.githubMoreList(remainingRepos))
+                                    HTMLInteractiveSafe.symbol("arrow.up.right")
+                                }
+                            }
                         }
                     }
                 }
@@ -109,22 +135,6 @@ struct HomePage: Page {
                     }
                 }
             }
-
-            SitePageHelpers.ledgerListSection(
-                id: "tools",
-                title: .localized(.secTools),
-                rows: repoRows(site.swiftToolingRepos)
-            )
-            SitePageHelpers.ledgerListSection(
-                id: "packages",
-                title: .localized(.secPackages),
-                rows: repoRows(site.aemiPackagesRepos)
-            )
-            SitePageHelpers.ledgerListSection(
-                id: "apps",
-                title: .localized(.secApps),
-                rows: repoRows(site.appRepos)
-            )
 
             SiteLedgerSection(id: "writing", title: .localized(.secWriting)) {
                 HTMLFlow.ul(classes: .class(SiteClasses.rows), .role(.list)) {
@@ -147,18 +157,6 @@ struct HomePage: Page {
             }
 
             SitePageHelpers.ledgerListSection(id: "socials", title: .localized(.secSocials), rows: socialRows)
-        }
-    }
-
-    private func repoRows(_ keys: [String]) -> [LedgerRowItem] {
-        keys.compactMap { key -> LedgerRowItem? in
-            guard let repo = repos[key] else { return nil }
-            return LedgerRowItem(
-                href: "https://github.com/\(repo.owner)/\(repo.name)",
-                label: repo.name,
-                detail: SiteContent.shared.shortDescriptions[key]?.text(locale) ?? repo.description,
-                meta: repo.release ?? ""
-            )
         }
     }
 

@@ -14,7 +14,7 @@ extension SiteTheme {
         return ThemeStyleSheet.squirclePillRules(
             for: [
                 .class(SiteClasses.sectionNote) >> .element("a"),
-                .class(SiteClasses.railHead) >> .element("a"),
+                .class(CardLayoutClasses.ghostListLabel),
                 linkedOrg,
                 nonObfContactLink
             ],

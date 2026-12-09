@@ -9,7 +9,6 @@ internal import Esperluette
     "tag",
     "rail-wrap",
     "rail-head",
-    "rail-actions",
     "layout-switch",
     "card",
     "card-top",

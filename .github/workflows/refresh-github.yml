@@ -22,8 +22,6 @@ jobs:
           python3 - <<'PY'
           import json, os, pathlib, urllib.request
 
-          site = json.loads(pathlib.Path("Sources/Site/Resources/site.json").read_text())
-          repos = sorted(set(site["nowRepos"] + site["swiftToolingRepos"] + site["aemiPackagesRepos"] + site["appRepos"] + site["cvProjects"]))
           headers = {"Accept": "application/vnd.github+json", "User-Agent": "gcqd-site-refresh"}
           if os.environ.get("GH_TOKEN"):
               headers["Authorization"] = f"Bearer {os.environ['GH_TOKEN']}"
@@ -34,11 +32,37 @@ jobs:
                   return json.loads(resp.read().decode())
 
           existing_path = pathlib.Path("_data/github.json")
-          snapshot = json.loads(existing_path.read_text()) if existing_path.exists() else {}
+          existing = json.loads(existing_path.read_text()) if existing_path.exists() else {}
 
-          for full in repos:
+          # Discover all public non-fork, non-archived g-cqd repositories with descriptions.
+          discovered = []
+          page = 1
+          while True:
+              batch = get(f"https://api.github.com/users/g-cqd/repos?per_page=100&type=owner&sort=pushed&page={page}")
+              if not batch:
+                  break
+              discovered.extend(batch)
+              if len(batch) < 100:
+                  break
+              page += 1
+
+          excluded = {"gcqd.fr", "g-cqd"}
+          eligible = [
+              r for r in discovered
+              if not r.get("fork")
+              and not r.get("archived")
+              and r.get("name") not in excluded
+              and (r.get("description") or "").strip()
+              and not (r.get("description") or "").startswith("Read-only compatibility mirror")
+          ]
+          by_recent = eligible[:24]
+          by_stars = sorted(eligible, key=lambda r: r.get("stargazers_count", 0), reverse=True)[:16]
+          selected = {r["full_name"]: r for r in (by_recent + by_stars)}
+
+          snapshot = {}
+          for full in sorted(selected):
+              info = selected[full]
               try:
-                  info = get(f"https://api.github.com/repos/{full}")
                   langs = get(f"https://api.github.com/repos/{full}/languages")
                   release = None
                   try:
@@ -46,7 +70,7 @@ jobs:
                       release = rel.get("tag_name")
                   except Exception:
                       pass
-                  weekly = snapshot.get(full, {}).get("weekly_commits")
+                  weekly = existing.get(full, {}).get("weekly_commits")
                   try:
                       part = get(f"https://api.github.com/repos/{full}/stats/participation")
                       if isinstance(part, dict) and isinstance(part.get("all"), list):
@@ -57,25 +81,37 @@ jobs:
                   snapshot[full] = {
                       "owner": owner,
                       "name": name,
-                      "description": info.get("description") or snapshot.get(full, {}).get("description", ""),
+                      "description": info.get("description") or existing.get(full, {}).get("description", ""),
                       "release": release,
                       "pushed": info.get("pushed_at", ""),
-                      "stars": info.get("stargazers_count", snapshot.get(full, {}).get("stars", 0)),
+                      "stars": info.get("stargazers_count", existing.get(full, {}).get("stars", 0)),
                       "weekly_commits": weekly,
                       "languages": langs,
                   }
               except Exception as exc:
                   print(f"Skipping {full}: {exc}")
 
-          existing_path.write_text(json.dumps(snapshot, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+          if snapshot:
+              existing_path.write_text(json.dumps(snapshot, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+          profile_path = pathlib.Path("_data/github-profile.json")
+          try:
+              user = get("https://api.github.com/users/g-cqd")
+              if isinstance(user.get("public_repos"), int):
+                  profile_path.write_text(
+                      json.dumps({"public_repos": user["public_repos"]}, indent=2, sort_keys=True) + "\n",
+                      encoding="utf-8",
+                  )
+          except Exception as exc:
+              print(f"Skipping user profile: {exc}")
           PY
 
       - name: Commit updated snapshot if changed
         run: |
-          if ! git diff --quiet _data/github.json; then
+          if ! git diff --quiet _data/github.json _data/github-profile.json; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add _data/github.json
+            git add _data/github.json _data/github-profile.json
             git commit -m "chore(data): refresh GitHub repository snapshot"
             git push
           fi

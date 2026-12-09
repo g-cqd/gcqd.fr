@@ -37,7 +37,10 @@ struct GCQDSite: Site {
 
     func routes(in context: SiteBuildContext) throws -> [SitePageEntry] {
         let repos = SiteContent.loadGitHubSnapshot(root: context.rootDirectory)
-        context.localizedEntries(basePath: "/", section: "pages") { HomePage(locale: $0, repos: repos) }
+        let publicRepoCount = SiteContent.loadGitHubProfile(root: context.rootDirectory)?.publicRepos ?? repos.count
+        context.localizedEntries(basePath: "/", section: "pages") {
+            HomePage(locale: $0, repos: repos, publicRepoCount: publicRepoCount)
+        }
         context.localizedEntries(basePath: "/cv", section: "cv") { CVPage(locale: $0, repos: repos) }
         context.localizedEntries(basePath: "/cv/ats", section: "cv") {
             CVATSPage(model: CVViewModel(locale: $0, repos: repos, ats: true), locale: $0)

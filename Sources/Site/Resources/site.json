@@ -2,99 +2,227 @@
   "ownerName": "Guillaume Coquard",
   "email": "public@gcqd.fr",
   "phone": "+33 7 61 37 01 07",
-  "nowRepos": [
-    "g-cqd/Ask", "g-cqd/Sunset", "g-cqd/deadwood", "g-cqd/arcleak",
-    "g-cqd/swift-search", "g-cqd/AemiHTTP", "g-cqd/AemiJSON", "g-cqd/litmus"
-  ],
-  "swiftToolingRepos": [
-    "g-cqd/deadwood", "g-cqd/arcleak", "g-cqd/dolly", "g-cqd/fcheck",
-    "g-cqd/litmus", "g-cqd/swift-search", "g-cqd/AnalyzerKit", "g-cqd/apple-docs"
-  ],
-  "aemiPackagesRepos": [
-    "g-cqd/Aemi", "g-cqd/AemiJSON", "g-cqd/AemiHTTP", "g-cqd/AemiRegex",
-    "g-cqd/AemiMarkdown", "g-cqd/AemiHTML", "g-cqd/AemiMCP", "g-cqd/AemiProtobuf"
-  ],
-  "appRepos": [
-    "g-cqd/Ask", "g-cqd/Sunset", "g-cqd/VMRunner", "g-cqd/MacFS", "g-cqd/TerminalKit", "g-cqd/Basalt"
-  ],
-  "cvProjects": [
-    "g-cqd/Ask", "g-cqd/deadwood", "g-cqd/arcleak", "g-cqd/AemiHTTP", "g-cqd/AemiJSON"
-  ],
   "languageColors": {
-    "Swift": "#F05138", "C": "#555555", "C++": "#f34b7d", "Objective-C": "#438eff",
-    "Shell": "#89e051", "Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6",
-    "Go": "#00ADD8", "Rust": "#dea584", "HTML": "#e34c26", "CSS": "#663399", "Metal": "#8f14e9"
+    "Swift": "#F05138",
+    "C": "#555555",
+    "C++": "#f34b7d",
+    "Objective-C": "#438eff",
+    "Shell": "#89e051",
+    "Python": "#3572A5",
+    "JavaScript": "#f1e05a",
+    "TypeScript": "#3178c6",
+    "Go": "#00ADD8",
+    "Rust": "#dea584",
+    "HTML": "#e34c26",
+    "CSS": "#663399",
+    "Metal": "#8f14e9"
   },
   "shortDescriptions": {
-    "g-cqd/Ask": { "en": "Coding agent for the terminal, on macOS", "fr": "Agent de code pour le terminal, sur macOS" },
-    "g-cqd/Sunset": { "en": "Terminal, browser & documents in one Mac workspace", "fr": "Terminal, navigateur & documents dans un même espace Mac" },
-    "g-cqd/deadwood": { "en": "Dead-code analyzer", "fr": "Détection de code mort" },
-    "g-cqd/arcleak": { "en": "Retain cycles & memory leaks", "fr": "Retain cycles & fuites mémoire" },
-    "g-cqd/dolly": { "en": "Duplicate-code detector", "fr": "Détection de code dupliqué" },
-    "g-cqd/fcheck": { "en": "Concurrency & reentrancy checks", "fr": "Vérification de la concurrence & de la réentrance" },
-    "g-cqd/litmus": { "en": "Mutation testing", "fr": "Mutation testing" },
-    "g-cqd/swift-search": { "en": "Symbol search over LSP & MCP", "fr": "Recherche de symboles via LSP & MCP" },
-    "g-cqd/AnalyzerKit": { "en": "Shared core of the analyzers", "fr": "Socle commun des analyseurs" },
-    "g-cqd/apple-docs": { "en": "Apple documentation, offline", "fr": "La documentation Apple, hors ligne" },
-    "g-cqd/Aemi": { "en": "Foundation: SIMD kernels, I/O, runtime", "fr": "Socle\u202f: kernels SIMD, I/O, runtime" },
-    "g-cqd/AemiJSON": { "en": "SIMD JSON, JSON5, Schema, JSON-RPC", "fr": "JSON SIMD, JSON5, Schema, JSON-RPC" },
-    "g-cqd/AemiHTTP": { "en": "HTTP/1.1, 2 & 3 without SwiftNIO", "fr": "HTTP/1.1, 2 & 3 sans SwiftNIO" },
-    "g-cqd/AemiRegex": { "en": "Linear-time RE2 engine", "fr": "Moteur RE2 en temps linéaire" },
-    "g-cqd/AemiMarkdown": { "en": "Streaming CommonMark & GFM", "fr": "CommonMark & GFM en streaming" },
-    "g-cqd/AemiHTML": { "en": "WHATWG HTML5 parser", "fr": "Parser HTML5 conforme WHATWG" },
-    "g-cqd/AemiMCP": { "en": "Model Context Protocol", "fr": "Model Context Protocol" },
-    "g-cqd/AemiProtobuf": { "en": "Protocol Buffers without Foundation", "fr": "Protocol Buffers sans Foundation" },
-    "g-cqd/VMRunner": { "en": "Virtual machines on Apple silicon", "fr": "Machines virtuelles sur Apple silicon" },
-    "g-cqd/MacFS": { "en": "Btrfs, NTFS, ext4 & XFS on macOS", "fr": "Btrfs, NTFS, ext4 & XFS sur macOS" },
-    "g-cqd/TerminalKit": { "en": "Terminal I/O & rendering", "fr": "I/O & rendu pour le terminal" },
-    "g-cqd/Basalt": { "en": "Local LLM inference on Apple silicon", "fr": "Inférence LLM en local sur Apple silicon" }
+    "g-cqd/Ask": {
+      "en": "Coding agent for the terminal, on macOS",
+      "fr": "Agent de code pour le terminal, sur macOS"
+    },
+    "g-cqd/Sunset": {
+      "en": "Terminal, browser & documents in one Mac workspace",
+      "fr": "Terminal, navigateur & documents dans un même espace Mac"
+    },
+    "g-cqd/deadwood": {
+      "en": "Dead-code analyzer",
+      "fr": "Détection de code mort"
+    },
+    "g-cqd/arcleak": {
+      "en": "Retain cycles & memory leaks",
+      "fr": "Retain cycles & fuites mémoire"
+    },
+    "g-cqd/dolly": {
+      "en": "Duplicate-code detector",
+      "fr": "Détection de code dupliqué"
+    },
+    "g-cqd/fcheck": {
+      "en": "Concurrency & reentrancy checks",
+      "fr": "Vérification de la concurrence & de la réentrance"
+    },
+    "g-cqd/litmus": {
+      "en": "Mutation testing",
+      "fr": "Mutation testing"
+    },
+    "g-cqd/swift-search": {
+      "en": "Symbol search over LSP & MCP",
+      "fr": "Recherche de symboles via LSP & MCP"
+    },
+    "g-cqd/AnalyzerKit": {
+      "en": "Shared core of the analyzers",
+      "fr": "Socle commun des analyseurs"
+    },
+    "g-cqd/apple-docs": {
+      "en": "Apple documentation, offline",
+      "fr": "La documentation Apple, hors ligne"
+    },
+    "g-cqd/Aemi": {
+      "en": "Foundation: SIMD kernels, I/O, runtime",
+      "fr": "Socle : kernels SIMD, I/O, runtime"
+    },
+    "g-cqd/AemiJSON": {
+      "en": "SIMD JSON, JSON5, Schema, JSON-RPC",
+      "fr": "JSON SIMD, JSON5, Schema, JSON-RPC"
+    },
+    "g-cqd/AemiHTTP": {
+      "en": "HTTP/1.1, 2 & 3 without SwiftNIO",
+      "fr": "HTTP/1.1, 2 & 3 sans SwiftNIO"
+    },
+    "g-cqd/AemiRegex": {
+      "en": "Linear-time RE2 engine",
+      "fr": "Moteur RE2 en temps linéaire"
+    },
+    "g-cqd/AemiMarkdown": {
+      "en": "Streaming CommonMark & GFM",
+      "fr": "CommonMark & GFM en streaming"
+    },
+    "g-cqd/AemiHTML": {
+      "en": "WHATWG HTML5 parser",
+      "fr": "Parser HTML5 conforme WHATWG"
+    },
+    "g-cqd/AemiMCP": {
+      "en": "Model Context Protocol",
+      "fr": "Model Context Protocol"
+    },
+    "g-cqd/AemiProtobuf": {
+      "en": "Protocol Buffers without Foundation",
+      "fr": "Protocol Buffers sans Foundation"
+    },
+    "g-cqd/VMRunner": {
+      "en": "Virtual machines on Apple silicon",
+      "fr": "Machines virtuelles sur Apple silicon"
+    },
+    "g-cqd/MacFS": {
+      "en": "Btrfs, NTFS, ext4 & XFS on macOS",
+      "fr": "Btrfs, NTFS, ext4 & XFS sur macOS"
+    },
+    "g-cqd/TerminalKit": {
+      "en": "Terminal I/O & rendering",
+      "fr": "I/O & rendu pour le terminal"
+    },
+    "g-cqd/Basalt": {
+      "en": "Local LLM inference on Apple silicon",
+      "fr": "Inférence LLM en local sur Apple silicon"
+    }
   },
   "work": [
     {
       "org": "Maintastic",
-      "role": { "en": "iOS engineer & technical coordinator", "fr": "Ingénieur iOS & coordinateur technique" },
+      "role": {
+        "en": "iOS engineer & technical coordinator",
+        "fr": "Ingénieur iOS & coordinateur technique"
+      },
       "start": "2025",
       "end": null,
-      "url": { "en": "https://www.maintastic.com/", "fr": "https://www.maintastic.com/" }
+      "url": {
+        "en": "https://www.maintastic.com/",
+        "fr": "https://www.maintastic.com/"
+      }
     },
     {
       "org": "Aemi Studio",
-      "role": { "en": "Independent apps", "fr": "Apps indépendantes" },
+      "role": {
+        "en": "Independent apps",
+        "fr": "Apps indépendantes"
+      },
       "start": "2024",
       "end": null,
-      "url": { "en": "https://aemi.studio", "fr": "https://aemi.studio/fr/" }
+      "url": {
+        "en": "https://aemi.studio",
+        "fr": "https://aemi.studio/fr/"
+      }
     },
     {
       "org": "Apple Developer Academy",
-      "role": { "en": "Naples", "fr": "Naples" },
+      "role": {
+        "en": "Naples",
+        "fr": "Naples"
+      },
       "start": "2023",
       "end": "2024",
-      "url": { "en": "https://developeracademy.unina.it", "fr": "https://developeracademy.unina.it" }
+      "url": {
+        "en": "https://developeracademy.unina.it",
+        "fr": "https://developeracademy.unina.it"
+      }
     },
     {
       "org": "SERMA Safety & Security",
-      "role": { "en": "Web & mobile pentester", "fr": "Pentester web & mobile" },
+      "role": {
+        "en": "Web & mobile pentester",
+        "fr": "Pentester web & mobile"
+      },
       "start": "2021",
       "end": "2023",
-      "url": { "en": "https://www.serma-safety-security.com/en/", "fr": "https://www.serma-safety-security.com/" }
+      "url": {
+        "en": "https://www.serma-safety-security.com/en/",
+        "fr": "https://www.serma-safety-security.com/"
+      }
     },
     {
       "org": "XWiki",
-      "role": { "en": "Web developer, security", "fr": "Développeur web, sécurité" },
+      "role": {
+        "en": "Web developer, security",
+        "fr": "Développeur web, sécurité"
+      },
       "start": "2021",
       "end": "2021",
-      "url": { "en": "https://xwiki.com/en/", "fr": "https://xwiki.com/fr/" }
+      "url": {
+        "en": "https://xwiki.com/en/",
+        "fr": "https://xwiki.com/fr/"
+      }
     }
   ],
   "socials": [
-    { "name": "GitHub", "handle": "@g-cqd", "url": "https://github.com/g-cqd", "isMe": false },
-    { "name": "LinkedIn", "handle": "in/gcqd", "url": "https://www.linkedin.com/in/gcqd", "isMe": false },
-    { "name": "Bluesky", "handle": "@gcqd.fr", "url": "https://bsky.app/profile/gcqd.fr", "isMe": false },
-    { "name": "Mastodon", "handle": "@gcqd@mastodon.social", "url": "https://mastodon.social/@gcqd", "isMe": true },
-    { "name": "Threads", "handle": "@g.cqd", "url": "https://www.threads.net/@g.cqd", "isMe": false },
-    { "name": "X", "handle": "@gcqd_", "url": "https://x.com/gcqd_", "isMe": false },
-    { "name": "Instagram", "handle": "@g.cqd", "url": "https://www.instagram.com/g.cqd", "isMe": false },
-    { "name": "Email", "handle": "public@gcqd.fr", "url": "mailto:public@gcqd.fr", "isMe": false }
+    {
+      "name": "GitHub",
+      "handle": "@g-cqd",
+      "url": "https://github.com/g-cqd",
+      "isMe": false
+    },
+    {
+      "name": "LinkedIn",
+      "handle": "in/gcqd",
+      "url": "https://www.linkedin.com/in/gcqd",
+      "isMe": false
+    },
+    {
+      "name": "Bluesky",
+      "handle": "@gcqd.fr",
+      "url": "https://bsky.app/profile/gcqd.fr",
+      "isMe": false
+    },
+    {
+      "name": "Mastodon",
+      "handle": "@gcqd@mastodon.social",
+      "url": "https://mastodon.social/@gcqd",
+      "isMe": true
+    },
+    {
+      "name": "Threads",
+      "handle": "@g.cqd",
+      "url": "https://www.threads.net/@g.cqd",
+      "isMe": false
+    },
+    {
+      "name": "X",
+      "handle": "@gcqd_",
+      "url": "https://x.com/gcqd_",
+      "isMe": false
+    },
+    {
+      "name": "Instagram",
+      "handle": "@g.cqd",
+      "url": "https://www.instagram.com/g.cqd",
+      "isMe": false
+    },
+    {
+      "name": "Email",
+      "handle": "public@gcqd.fr",
+      "url": "mailto:public@gcqd.fr",
+      "isMe": false
+    }
   ],
   "archivedPosts": [
     {
@@ -229,11 +357,35 @@
     }
   ],
   "artifacts": [
-    { "name": "Aemi WordPress theme", "years": "2018–2021", "url": "https://github.com/g-cqd/aemi-wp" },
-    { "name": "aemi-jekyll-theme", "years": "2022–2026", "url": "https://github.com/g-cqd/aemi-jekyll-theme" },
-    { "name": "aemiJS", "years": "2020", "url": "https://github.com/g-cqd/aemijs" },
-    { "name": "aemi-lightbox", "years": "2019", "url": "https://github.com/g-cqd/aemi-lightbox" },
-    { "name": "Taquin (A* puzzle)", "years": "2019–2021", "url": "https://g-cqd.github.io/Taquin" },
-    { "name": "Sudoku", "years": "2020", "url": "https://g-cqd.github.io/Sudoku" }
+    {
+      "name": "Aemi WordPress theme",
+      "years": "2018–2021",
+      "url": "https://github.com/g-cqd/aemi-wp"
+    },
+    {
+      "name": "aemi-jekyll-theme",
+      "years": "2022–2026",
+      "url": "https://github.com/g-cqd/aemi-jekyll-theme"
+    },
+    {
+      "name": "aemiJS",
+      "years": "2020",
+      "url": "https://github.com/g-cqd/aemijs"
+    },
+    {
+      "name": "aemi-lightbox",
+      "years": "2019",
+      "url": "https://github.com/g-cqd/aemi-lightbox"
+    },
+    {
+      "name": "Taquin (A* puzzle)",
+      "years": "2019–2021",
+      "url": "https://g-cqd.github.io/Taquin"
+    },
+    {
+      "name": "Sudoku",
+      "years": "2020",
+      "url": "https://g-cqd.github.io/Sudoku"
+    }
   ]
 }

@@ -91,18 +91,18 @@ struct CVViewModel: Sendable {
             )
         }
         skills = cv.skills.map { CVLabeledRow(label: $0.key.text(locale), detail: $0.value.text(locale)) }
-        openSource = site.cvProjects.compactMap { key in
-            guard let repo = repos[key] else { return nil }
-            let langs = Self.primaryLanguages(repo.languages)
-            return CVLabeledRow(
-                label: repo.name,
-                url: "https://github.com/\(repo.owner)/\(repo.name)",
-                detail: site.shortDescriptions[key]?.text(locale) ?? repo.description,
-                trailing: langs.isEmpty ? repo.release : langs.joined(separator: ", "),
-                trailingClasses: [CVClasses.when],
-                languagePills: ats ? [] : langs
-            )
-        }
+        openSource = SiteContent.curatedRepos(from: repos)
+            .map { key, repo in
+                let langs = Self.primaryLanguages(repo.languages)
+                return CVLabeledRow(
+                    label: repo.name,
+                    url: "https://github.com/\(repo.owner)/\(repo.name)",
+                    detail: site.shortDescriptions[key]?.text(locale) ?? repo.description,
+                    trailing: langs.isEmpty ? repo.release : langs.joined(separator: ", "),
+                    trailingClasses: [CVClasses.when],
+                    languagePills: ats ? [] : langs
+                )
+            }
         awards = cv.awards.map {
             CVLabeledRow(label: $0.name, url: $0.url, detail: $0.detail.text(locale), trailing: $0.when.text(locale))
         }

@@ -26,4 +26,52 @@ struct SiteTests {
         #expect(!cv.experience.isEmpty)
         #expect(!cv.education.isEmpty)
     }
+
+    @Test("Curated repos rank by recency × stars × recent activity and cap at 8")
+    func curatedReposRanking() {
+        let sample: [String: GitHubRepo] = [
+            "g-cqd/gcqd.fr": GitHubRepo(
+                owner: "g-cqd",
+                name: "gcqd.fr",
+                description: "Personal website",
+                release: nil,
+                pushed: "2026-12-09T12:00:00Z",
+                stars: 50,
+                weekly: [100],
+                languages: ["Swift": 100]
+            ),
+            "g-cqd/StarredActive": GitHubRepo(
+                owner: "g-cqd",
+                name: "StarredActive",
+                description: "Starred and active",
+                release: nil,
+                pushed: "2026-12-09T10:00:00Z",
+                stars: 28,
+                weekly: [40, 50],
+                languages: ["Swift": 100]
+            ),
+            "g-cqd/HighMomentum": GitHubRepo(
+                owner: "g-cqd",
+                name: "HighMomentum",
+                description: "Very high recent commit activity",
+                release: nil,
+                pushed: "2026-12-09T12:00:00Z",
+                stars: 1,
+                weekly: [800, 600],
+                languages: ["Swift": 100]
+            ),
+            "g-cqd/Stale": GitHubRepo(
+                owner: "g-cqd",
+                name: "Stale",
+                description: "Old repo",
+                release: nil,
+                pushed: "2024-01-01T00:00:00Z",
+                stars: 5,
+                weekly: [10],
+                languages: ["Swift": 100]
+            )
+        ]
+        let ranked = SiteContent.curatedRepos(from: sample, limit: 8)
+        #expect(ranked.map(\.repo.name) == ["StarredActive", "HighMomentum", "Stale"])
+    }
 }
