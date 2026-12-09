@@ -31,6 +31,7 @@ struct GCQDSite: Site {
                 "/cv.pdf", "/cv.fr.pdf", "/cv-ats.pdf", "/cv-ats.fr.pdf"
             ]
             $0.additionalSitemapEntries = cvArtifacts
+            $0.agentDiscovery = SiteAgentDiscovery.config(ownerName: site.ownerName)
         }
     }
 
@@ -71,7 +72,7 @@ struct GCQDSite: Site {
         SiteArtifact.copyItem(source: "favicon.ico", destination: "favicon.ico")
         SiteArtifact.copyItem(source: "favicon.svg", destination: "favicon.svg")
         SiteArtifact.copyItem(source: "apple-touch-icon.png", destination: "apple-touch-icon.png")
-        SiteArtifact.copyItem(source: ".well-known", destination: ".well-known")
+        SiteArtifact.mergeDirectory(source: ".well-known", destination: ".well-known")
         SiteArtifact.custom { ctx in
             try CVExports.write(to: ctx.outputDirectory, repos: repos)
         }
