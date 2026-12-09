@@ -18,9 +18,11 @@ struct ProjectCard: ScopedView {
         ) {
             HTMLInteractiveSafe.span(classes: .class(SiteClasses.cardTop)) {
                 HTMLInteractiveSafe.span(classes: .class(SiteClasses.owner)) { repo.owner }
-                HTMLInteractiveSafe.span(classes: .class(SiteClasses.stars)) {
-                    HTMLInteractiveSafe.symbol("star.fill")
-                    Text(stars, format: .number)
+                if stars > 0 {
+                    HTMLInteractiveSafe.span(classes: .class(SiteClasses.stars)) {
+                        HTMLInteractiveSafe.symbol("star.fill")
+                        Text(stars, format: .number)
+                    }
                 }
             }
             HTMLInteractiveSafe.span(classes: .class(SiteClasses.repo)) { repo.name }
