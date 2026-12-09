@@ -37,6 +37,21 @@ let package = Package(
             plugins: [
                 .plugin(name: "EsperluetteLocalizationPlugin", package: "Esperluette")
             ]
+        ),
+        .testTarget(
+            name: "SiteTests",
+            dependencies: [
+                "Site",
+                .product(name: "Esperluette", package: "Esperluette")
+            ],
+            swiftSettings: [
+                .swiftLanguageMode(.v6),
+                .treatAllWarnings(as: .error),
+                .enableUpcomingFeature("ExistentialAny"),
+                .enableUpcomingFeature("InferIsolatedConformances"),
+                .enableUpcomingFeature("InternalImportsByDefault"),
+                .enableUpcomingFeature("MemberImportVisibility")
+            ]
         )
     ]
 )
