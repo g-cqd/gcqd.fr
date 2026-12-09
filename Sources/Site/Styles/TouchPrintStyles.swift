@@ -107,8 +107,13 @@ enum TouchPrintStyles {
                                         .color(.var(ThemeVars.fg))
                                 }
                         }
-                        .rule(.class(CVClasses.line)) { .gridTemplateColumns(.length(.fr(1))) }
+                        // Single column: the date / release tag (`.when`, order -1) sits above its text.
+                        .rule(.class(CVClasses.line), .class(CVClasses.named)) {
+                            .gridTemplateColumns(.length(.fr(1))).gap(.row, .rem(0.1))
+                        }
                         .rule(.class(CVClasses.when)) { .order(-1).fontSize(.rem(0.8125)) }
+                        .rule(.class(CVClasses.cvTitle) >> .element("span")) { .display(.block) }
+                        .rule(.class(CVClasses.cvTitle) >> .element("span").before) { .content(.none) }
                         .rule(.class(CVClasses.named)) {
                             .position(.relative)
                                 .minSize(.block, .px(44))

@@ -4,7 +4,9 @@ struct CVViewModel: Sendable {
     let locale: LocaleIdentifier
     let isFR: Bool
     let ownerName: String
-    let subtitle: String
+    let role: String
+    let place: String
+    var subtitle: String { "\(role) · \(place)" }
     let summary: String
     let email: String
     let phone: String
@@ -36,7 +38,8 @@ struct CVViewModel: Sendable {
         self.locale = locale
         isFR = locale.languageCode == "fr"
         ownerName = site.ownerName
-        subtitle = "\(cv.title.text(locale)) · \(cv.location.text(locale))"
+        role = cv.title.text(locale)
+        place = cv.location.text(locale)
         summary = cv.summary.text(locale)
         email = site.email
         phone = site.phone

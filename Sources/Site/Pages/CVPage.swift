@@ -27,7 +27,10 @@ struct CVPage: Page {
         } content: {
             HTMLFlow.header(classes: .class(CVClasses.cvHead)) {
                 HTMLFlow.h1 { model.ownerName }
-                HTMLFlow.p(classes: .class(CVClasses.cvTitle)) { model.subtitle }
+                HTMLFlow.p(classes: .class(CVClasses.cvTitle)) {
+                    model.role
+                    HTMLPhrasing.span { model.place }
+                }
                 HTMLFlow.p { model.summary }
                 HTMLFlow.ul(classes: .class(CVClasses.cvContact), .role(.list)) {
                     HTMLListItems.li { HTMLFlow.a(href: "mailto:\(model.email)") { model.email } }

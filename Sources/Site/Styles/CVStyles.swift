@@ -35,6 +35,8 @@ enum CVStyles {
                         .fontSize(.rem(1.125))
                         .marginBlock(.rem(0.25), .var(ThemeVars.space4))
                 }
+                // "Role · Place" on one line; the touch layer stacks them and drops the separator.
+                .rule(.class(CVClasses.cvTitle) >> .element("span").before) { .content(.string(" · ")) }
                 .rule(.class(CVClasses.cvHead)) {
                     .margin(.blockEnd, .var(ThemeVars.space6))
                         .descendant(.element("h1")) { SiteTheme.displayTitleBlock(lineHeight: 1.05) }
