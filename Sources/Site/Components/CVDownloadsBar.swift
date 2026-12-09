@@ -27,7 +27,8 @@ struct ATSContactHeader: View {
         HTMLFlow.p(classes: .class(ATSClasses.atsSub)) { model.subtitle }
         HTMLFlow.p(classes: .class(ATSClasses.atsContact)) {
             HTMLPhrasing.a(href: "mailto:\(model.email)") { model.email }
-            " · \(model.phone)"
+            " · "
+            HTMLPhrasing.a(href: model.phoneTelURL) { model.phone }
             for link in model.contactLinks {
                 " · "
                 HTMLPhrasing.a(href: link.href) { link.label }

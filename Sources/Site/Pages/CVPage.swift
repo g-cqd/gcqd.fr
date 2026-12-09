@@ -31,7 +31,13 @@ struct CVPage: Page {
                 HTMLFlow.p { model.summary }
                 HTMLFlow.ul(classes: .class(CVClasses.cvContact), .role(.list)) {
                     HTMLListItems.li { HTMLFlow.a(href: "mailto:\(model.email)") { model.email } }
-                    HTMLListItems.li { ObfuscatedText(model.phone, ariaLabel: model.label(.cvContactPhone)) }
+                    HTMLListItems.li {
+                        ObfuscatedText(
+                            model.phone,
+                            ariaLabel: model.label(.cvContactPhone),
+                            href: model.phoneTelURL
+                        )
+                    }
                     HTMLListItems.forEach(model.contactLinks) { link in
                         HTMLListItems.li { HTMLFlow.a(href: link.href) { link.label } }
                     }

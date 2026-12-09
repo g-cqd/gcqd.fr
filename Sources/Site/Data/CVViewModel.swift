@@ -108,6 +108,10 @@ struct CVViewModel: Sendable {
 
     func label(_ resource: LocalizedResource) -> String { L10n.string(resource, locale: locale) }
 
+    var phoneTelURL: String {
+        "tel:" + phone.filter { $0 == "+" || $0.isASCII && $0.isNumber }
+    }
+
     var contactLinks: [(label: String, href: String)] {
         [
             ("gcqd.fr", "https://gcqd.fr"),
