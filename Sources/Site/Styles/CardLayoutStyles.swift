@@ -9,6 +9,9 @@ enum CardLayoutStyles {
         .compound([.id(id), .pseudoClass("checked")])
     }
 
+    private static var listFitQuery: CSSMediaQuery { .screen && .minWidth(.rem(38.01)) }
+    private static var listHiddenQuery: CSSMediaQuery { .screen && .maxWidth(.rem(38)) }
+
     static var sheet: AemiCSS.StyleSheet {
         switcherSheet + layoutModesSheet + capsuleAndPillSheet + dynamicColorAndShareSheet
     }
@@ -42,6 +45,10 @@ enum CardLayoutStyles {
                         .background(.var(ThemeVars.surface2))
                         .border(.px(1), .solid, .var(ThemeVars.rule))
                         .media(.print) { .display(.none) }
+                        .media(listHiddenQuery) {
+                            .gridTemplateColumns(.length(.px(34)), .length(.px(34)))
+                                .descendant(.attr("for", equals: "now-list")) { .display(.none) }
+                        }
                         .before {
                             .content(.string(""))
                                 .position(.absolute)
@@ -52,9 +59,7 @@ enum CardLayoutStyles {
                                 .background(.var(ThemeVars.surface))
                                 .custom("box-shadow", "0 1px 3px rgb(0 0 0/.09)")
                                 .custom("transition", "transform 240ms cubic-bezier(.32,.72,0,1)")
-                                .media(.raw("(prefers-reduced-motion:reduce)")) {
-                                    .custom("transition", "none")
-                                }
+                                .media(.raw("(prefers-reduced-motion:reduce)")) { .custom("transition", "none") }
                         }
                         .descendant(.element("label")) {
                             .position(.relative)
@@ -72,15 +77,11 @@ enum CardLayoutStyles {
                                 }
                         }
                 }
-                // Left-associative sibling combinators + preserved:true so CSS tree-shaking keeps runtime :checked states.
-                .rule((railChecked ~ head) >> sw.before, preserved: true) {
-                    .custom("transform", "translateX(0%)")
-                }
-                .rule((gridChecked ~ head) >> sw.before, preserved: true) {
-                    .custom("transform", "translateX(100%)")
-                }
+                .rule((railChecked ~ head) >> sw.before, preserved: true) { .custom("transform", "translateX(0%)") }
+                .rule((gridChecked ~ head) >> sw.before, preserved: true) { .custom("transform", "translateX(100%)") }
                 .rule((listChecked ~ head) >> sw.before, preserved: true) {
                     .custom("transform", "translateX(200%)")
+                        .media(listHiddenQuery) { .custom("transform", "translateX(100%)") }
                 }
                 .rule(
                     .list([
@@ -89,9 +90,7 @@ enum CardLayoutStyles {
                         ((listChecked ~ head) >> sw) >> .attr("for", equals: "now-list")
                     ]),
                     preserved: true
-                ) {
-                    .color(.var(ThemeVars.fg))
-                }
+                ) { .color(.var(ThemeVars.fg)) }
             }
         }
     }
@@ -107,88 +106,87 @@ enum CardLayoutStyles {
 
         return AemiCSS.StyleSheet {
             .layer(.overrides) {
-                .rule(.list([gridMask, listMask]), preserved: true) {
-                    .margin(.inline, .zero).overflow(.visible)
-                }
-                .rule(gridMask, preserved: true) {
-                    .width(wideWidth).margin(.inline, .calc(.percent(50) - wideHalf))
-                }
-                .rule(.list([gridMask >> rail, listMask >> rail]), preserved: true) {
-                    .overflow(.visible)
-                        .paddingBlock(.zero)
-                        .custom("mask-image", "none")
-                        .custom("-webkit-mask-image", "none")
-                }
-                .rule(
-                    .list([
-                        gridMask > .attr("aria-hidden", equals: "true"),
-                        listMask > .attr("aria-hidden", equals: "true"),
-                        gridMask >> track.before,
-                        gridMask >> track.after,
-                        listMask >> track.before,
-                        listMask >> track.after
-                    ]),
-                    preserved: true
-                ) {
-                    .display(.none)
-                }
-                .rule(gridMask >> track, preserved: true) {
-                    .display(.grid)
-                        .custom("grid-template-columns", "repeat(auto-fill,minmax(min(18.5rem,100%),1fr))")
-                        .gap(.var(ThemeVars.space4))
-                }
-                .rule(listMask >> track, preserved: true) {
-                    .display(.grid).gap(.rem(0.2))
-                }
-                .rule(
-                    .list([
-                        (gridMask >> track) > .element("li"),
-                        (listMask >> track) > .element("li")
-                    ]),
-                    preserved: true
-                ) {
-                    .flexBasis(.auto).display(.flex)
-                }
-                .rule(listMask >> card, preserved: true) {
-                    ThemeStyleSheet.squircleRowHighlight
-                    CSSRuleItem.minHeight(.auto)
-                        .flexDirection(.row)
-                        .alignItems(.baseline)
-                        .flexWrap(.wrap)
-                        .gap(.rem(0.45), .rem(0.85))
-                        .padding(.rem(0.5), .rem(0.65))
-                        .margin(.inline, .rem(-0.65))
-                        .borderColor(.transparent)
-                        .background(.transparent)
-                        .media(.raw("(hover:hover) and (pointer:fine)")) { .hover { .borderColor(.transparent) } }
-                }
-                .rule(
-                    .list([
-                        (listMask >> card) >> .class(SiteClasses.cardTop),
-                        (listMask >> card) >> .class(SiteClasses.spark)
-                    ]),
-                    preserved: true
-                ) {
-                    .display(.none)
-                }
-                .rule((listMask >> card) >> .class(SiteClasses.repo), preserved: true) {
-                    .fontSize(.rem(0.95)).minWidth(.rem(6.5))
-                }
-                .rule((listMask >> card) >> .class(SiteClasses.about), preserved: true) {
-                    .flex(1, 1, .rem(14))
-                        .whiteSpace(.nowrap)
-                        .overflow(.hidden)
-                        .textOverflow(.ellipsis)
-                }
-                .rule((listMask >> card) >> .class(SiteClasses.facts), preserved: true) {
-                    .margin(.zero).padding(.zero)
-                }
-                .rule((listMask >> card) >> .class(SiteClasses.capsule), preserved: true) {
-                    .set(SiteVars.capsule, .px(5))
-                        .width(.px(42))
-                        .margin(.zero)
-                        .custom("align-self", "center")
-                }
+                .rule(.list([gridMask, listMask]), preserved: true) { .margin(.inline, .zero).overflow(.visible) }
+                    .rule(gridMask, preserved: true) {
+                        .width(wideWidth).margin(.inline, .calc(.percent(50) - wideHalf))
+                    }
+                    .rule(.list([gridMask >> rail, listMask >> rail]), preserved: true) {
+                        .overflow(.visible)
+                            .paddingBlock(.zero)
+                            .custom("mask-image", "none")
+                            .custom("-webkit-mask-image", "none")
+                    }
+                    .rule(
+                        .list([
+                            gridMask > .attr("aria-hidden", equals: "true"),
+                            listMask > .attr("aria-hidden", equals: "true"),
+                            gridMask >> track.before,
+                            gridMask >> track.after,
+                            listMask >> track.before,
+                            listMask >> track.after
+                        ]),
+                        preserved: true
+                    ) { .display(.none) }
+                    .rule(.list([gridMask >> track, listMask >> track]), preserved: true) {
+                        .display(.grid)
+                            .custom("grid-template-columns", "repeat(auto-fill,minmax(min(18.5rem,100%),1fr))")
+                            .gap(.var(ThemeVars.space4))
+                    }
+                    .rule(
+                        .list([(gridMask >> track) > .element("li"), (listMask >> track) > .element("li")]),
+                        preserved: true
+                    ) { .flexBasis(.auto).display(.flex).minWidth(.zero) }
+                    // Compact 4-column list ONLY when the measure fits (>= 38.01rem); narrower falls back to cards.
+                    .media(listFitQuery) {
+                        .rule(listMask, preserved: true) { .width(.percent(100)) }
+                            .rule(listMask >> track, preserved: true) {
+                                .custom("grid-template-columns", "minmax(0,1fr)").gap(.rem(0.15))
+                            }
+                            .rule(listMask >> card, preserved: true) {
+                                ThemeStyleSheet.squircleRowHighlight
+                                CSSRuleItem.minHeight(.auto)
+                                    .width(.percent(100))
+                                    .display(.grid)
+                                    .gridTemplateColumns(
+                                        .length(.rem(7.5)),
+                                        .minmax(.zero, .fr(1)),
+                                        .length(.auto),
+                                        .length(.px(42))
+                                    )
+                                    .alignItems(.baseline)
+                                    .gap(.column, .var(ThemeVars.space3))
+                                    .padding(.rem(0.42), .rem(0.55))
+                                    .margin(.inline, .rem(-0.55))
+                                    .borderColor(.transparent)
+                                    .background(.transparent)
+                                    .media(.raw("(hover:hover) and (pointer:fine)")) {
+                                        .hover { .borderColor(.transparent) }
+                                    }
+                            }
+                            .rule(
+                                .list([
+                                    (listMask >> card) >> .class(SiteClasses.cardTop),
+                                    (listMask >> card) >> .class(SiteClasses.spark),
+                                    (listMask >> card) >> .class(SiteClasses.factsUnit)
+                                ]),
+                                preserved: true
+                            ) { .display(.none) }
+                            .rule((listMask >> card) >> .class(SiteClasses.repo), preserved: true) {
+                                .fontSize(.rem(0.95)).overflow(.hidden).textOverflow(.ellipsis).whiteSpace(.nowrap)
+                            }
+                            .rule((listMask >> card) >> .class(SiteClasses.about), preserved: true) {
+                                .minWidth(.zero).whiteSpace(.nowrap).overflow(.hidden).textOverflow(.ellipsis)
+                            }
+                            .rule((listMask >> card) >> .class(SiteClasses.facts), preserved: true) {
+                                .margin(.zero).padding(.zero).textAlign(.end).whiteSpace(.nowrap)
+                            }
+                            .rule((listMask >> card) >> .class(SiteClasses.capsule), preserved: true) {
+                                .set(SiteVars.capsule, .px(5))
+                                    .width(.px(42))
+                                    .margin(.zero)
+                                    .custom("align-self", "center")
+                            }
+                    }
             }
         }
     }
@@ -235,11 +233,7 @@ enum CardLayoutStyles {
                         .gap(.px(5))
                 }
                 .rule(.class(SiteClasses.langDot)) {
-                    .display(.block)
-                        .width(.px(7))
-                        .height(.px(7))
-                        .borderRadius(.px(999))
-                        .flexNone()
+                    .display(.block).width(.px(7)).height(.px(7)).borderRadius(.px(999)).flexNone()
                 }
             }
         }
@@ -252,9 +246,7 @@ enum CardLayoutStyles {
                 sheet
                 + AemiCSS.StyleSheet {
                     .layer(.overrides) {
-                        .rule(.class(SiteClasses.languageColorClass(lang))) {
-                            .custom("background", hex)
-                        }
+                        .rule(.class(SiteClasses.languageColorClass(lang))) { .custom("background", hex) }
                     }
                 }
         }
@@ -263,9 +255,7 @@ enum CardLayoutStyles {
                 sheet
                 + AemiCSS.StyleSheet {
                     .layer(.overrides) {
-                        .rule(.class(SiteClasses.shareWeightClass(pct))) {
-                            .custom("flex-grow", "\(pct)")
-                        }
+                        .rule(.class(SiteClasses.shareWeightClass(pct))) { .custom("flex-grow", "\(pct)") }
                     }
                 }
         }
