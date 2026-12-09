@@ -1,0 +1,152 @@
+{
+  "sourceLanguage": "en",
+  "version": "1.1",
+  "strings": {
+    "bio.main": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "iOS engineer. I work mostly in Swift, on iOS and macOS apps and the tools around them. Two master’s degrees, in software engineering and in cybersecurity and AI, then the Apple Developer Academy. Design matters a lot to me: interfaces that feel right, type that reads well, details that hold up." } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Ingénieur iOS. Je travaille surtout en Swift, sur des apps iOS et macOS et les outils qui vont avec. Deux masters, en génie logiciel puis en cybersécurité et IA, et l’Apple Developer Academy. Le design compte beaucoup pour moi : des interfaces justes, une typo lisible, des détails qui tiennent." } }
+      }
+    },
+    "nav.cv": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "CV" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "CV" } }
+      }
+    },
+    "nav.archive": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Archive" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Archives" } }
+      }
+    },
+    "nav.home": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Home" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Accueil" } }
+      }
+    },
+    "nav.lang_other": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Français" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "English" } }
+      }
+    },
+    "sec.now": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Working on" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "En ce moment" } }
+      }
+    },
+    "sec.tools": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Swift tooling" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Outillage Swift" } }
+      }
+    },
+    "sec.packages": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Aemi packages" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Packages Aemi" } }
+      }
+    },
+    "sec.apps": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Apps & systems" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Apps & systèmes" } }
+      }
+    },
+    "sec.work": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Work" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Parcours" } }
+      }
+    },
+    "sec.writing": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Writing" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Articles" } }
+      }
+    },
+    "sec.socials": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Socials" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Réseaux" } }
+      }
+    },
+    "action.all_github": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Everything on GitHub" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Tout sur GitHub" } }
+      }
+    },
+    "action.full_cv": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Full CV" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "CV complet" } }
+      }
+    },
+    "action.older_writing": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Older writing" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Articles plus anciens" } }
+      }
+    },
+    "commits.year": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": { "stringUnit": { "state": "translated", "value": "%lld commit this year" } },
+              "other": { "stringUnit": { "state": "translated", "value": "%lld commits this year" } }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": { "stringUnit": { "state": "translated", "value": "%lld commit cette année" } },
+              "other": { "stringUnit": { "state": "translated", "value": "%lld commits cette année" } }
+            }
+          }
+        }
+      }
+    },
+    "badge.archived": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Archived" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Archivé" } }
+      }
+    },
+    "archive.intro": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Older writing, kept as it was published. Some instructions are out of date, and the earliest pieces are in French." } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Articles anciens, conservés tels que publiés. Certaines instructions ne sont plus à jour, et les plus anciens textes sont en français." } }
+      }
+    },
+    "cv.ats": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "ATS version" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Version ATS" } }
+      }
+    },
+    "cv.designed": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Full layout" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Mise en page complète" } }
+      }
+    },
+    "cv.txt": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Plain text" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Texte brut" } }
+      }
+    },
+    "cv.json": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "JSON Resume" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "JSON Resume" } }
+      }
+    }
+  }
+}

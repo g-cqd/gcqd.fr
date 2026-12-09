@@ -15,62 +15,50 @@ concurrency:
 
 jobs:
   build:
-    name: Build, thin fonts, lint
+    name: Build & verify
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    container:
+      image: swift:6.4-noble
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
-      - uses: ruby/setup-ruby@v1
-        with:
-          bundler-cache: true
+      - name: Build static site
+        run: swift run -c release GCQDSite --output dist
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: requirements.txt
-
-      - name: Install Python font deps
-        run: python3 -m pip install --upgrade -r requirements.txt
-
-      - name: Full build (Jekyll auto-thins fonts via _plugins/font_thinner.rb)
-        run: bundle exec jekyll build
-        env:
-          JEKYLL_ENV: production
-
-      - name: Postbuild structural check
-        run: bin/postbuild-check.sh
-
-      - name: HTMLProofer
+      - name: Verify build outputs & privacy invariants
         run: |
-          gem install html-proofer
-          htmlproofer ./_site \
-            --disable-external \
-            --allow-hash-href \
-            --ignore-empty-alt \
-            --ignore-missing-alt \
-            --ignore-status-codes "999" \
-            --ignore-urls "/^https?:\/\/localhost/,/^https?:\/\/127\.0\.0\.1/" \
-            --no-enforce-https
+          test -f dist/index.html
+          test -f dist/fr/index.html
+          test -f dist/cv/index.html
+          test -f dist/fr/cv/index.html
+          test -f dist/cv/ats/index.html
+          test -f dist/fr/cv/ats/index.html
+          test -f dist/cv.txt
+          test -f dist/cv.fr.txt
+          test -f dist/cv.json
+          test -f dist/cv.fr.json
+          test -f dist/archive/index.html
+          test -f dist/404.html
+          test -f dist/_headers
+          test -f dist/_redirects
+          test -f dist/robots.txt
+          test -f dist/sitemap.xml
+          test -f dist/llms.txt
+          # Public CV pages must never expose raw phone digits in HTML.
+          ! grep -q "61 37" dist/cv/index.html
+          ! grep -q "61 37" dist/fr/cv/index.html
+          # ATS & machine exports keep the plain number.
+          grep -q "61 37" dist/cv/ats/index.html
+          grep -q "61 37" dist/cv.txt
+          # Zero inline style="" attributes (strict CSP compliance).
+          ! grep -q 'style="' dist/index.html
+          ! grep -q 'style="' dist/fr/index.html
 
-      - name: Upload _site artifact
+      - name: Upload site artifact
         if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4
         with:
-          name: site-${{ github.sha }}
-          path: _site
+          name: dist-${{ github.sha }}
+          path: dist
           retention-days: 7
-
-  markdownlint:
-    name: Markdown lint
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-      - uses: DavidAnson/markdownlint-cli2-action@v16
-        with:
-          globs: |
-            _posts/**/*.md
-            *.md
-        continue-on-error: true
