@@ -140,7 +140,11 @@ enum SitePageHelpers {
         SiteLedgerSection(id: id, title: .verbatim(title)) {
             HTMLFlow.ul(.role(.list)) {
                 HTMLListItems.forEach(rows) { row in
-                    HTMLListItems.li(classes: .class(CVClasses.named)) {
+                    let classes: ClassList =
+                        row.url != nil
+                        ? ClassList([.cssClass(CVClasses.named), .cssClass(CVClasses.namedLink)])
+                        : .class(CVClasses.named)
+                    HTMLListItems.li(classes: classes) {
                         HTMLFlow.span {
                             if let url = row.url {
                                 HTMLPhrasing.a(href: url, classes: .class(CVClasses.k)) { row.label }

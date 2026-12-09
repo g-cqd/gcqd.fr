@@ -34,18 +34,28 @@ enum SiteTheme {
         return item
     }
 
+    static func stretchedLinkedRow(blockPad: CSSLength, inlinePad: CSSLength, negativeBlock: Bool = false)
+        -> CSSRuleItem
+    {
+        let blockMargin: CSSLength = negativeBlock ? .calc(.zero - blockPad) : .zero
+        return CSSRuleItem.position(.relative)
+            .zIndex(0)
+            .media(.raw("(hover:hover) and (pointer:fine)")) {
+                .padding(blockPad, inlinePad).margin(blockMargin, .calc(.zero - inlinePad))
+            }
+            .descendant(.element("a")) {
+                .textDecoration(.none).after { .content(.string("")).position(.absolute).inset(.zero) }
+            }
+    }
+
     static func squircleRadius(_ radius: CSSLength) -> CSSRuleItem {
         CSSRuleItem.supports(.supportsCornerShape(.squircle)) {
-            .cornerShape(.superellipse(1.65))
-                .borderRadius(radius)
+            .cornerShape(.superellipse(1.65)).borderRadius(radius)
         }
     }
 
     static func flexWrapCenter(gapBlock: CSSLength, gapInline: CSSLength) -> CSSRuleItem {
-        CSSRuleItem.display(.flex)
-            .flexWrap(.wrap)
-            .alignItems(.center)
-            .gap(gapBlock, gapInline)
+        CSSRuleItem.display(.flex).flexWrap(.wrap).alignItems(.center).gap(gapBlock, gapInline)
     }
 
     static func spaceBetweenRow(gap: CSSLength) -> CSSRuleItem {
@@ -58,30 +68,6 @@ enum SiteTheme {
     static var styleSheet: AemiCSS.StyleSheet {
         ThemeStyleSheet.base + homeAndLedger + CardLayoutStyles.sheet + CVStyles.sheet + ArticleStyles.sheet
             + hoverTaxonomySheet + TouchPrintStyles.sheet
-    }
-
-    private static var hoverTaxonomySheet: AemiCSS.StyleSheet {
-        let nonObfContactLink =
-            CSSSelector.class(CVClasses.cvContact)
-            >> .compound([.element("a"), .not(.class(.preserved("obf-text")))])
-        return ThemeStyleSheet.squirclePillRules(
-            for: [
-                .class(SiteClasses.sectionNote) >> .element("a"),
-                .class(SiteClasses.railHead) >> .element("a"),
-                .class(CVClasses.org),
-                .class(CVClasses.k),
-                nonObfContactLink
-            ],
-            in: .overrides
-        )
-            + ThemeStyleSheet.prosePillRules(
-                for: [
-                    .class(SiteClasses.lede) >> .element("a"),
-                    .class(SiteClasses.prose) >> .element("a"),
-                    .class(CVClasses.points) >> .element("a")
-                ],
-                in: .overrides
-            )
     }
 
     private static var homeAndLedger: AemiCSS.StyleSheet {
@@ -240,24 +226,15 @@ enum SiteTheme {
                             .margin(.inline, .calc(.var(SiteVars.hug) - .var(SiteVars.pad)))
                             .flexNone()
                     }
-                    // On fine-pointer desktop, bleed row highlight softly; keep flush on narrow/touch viewports.
                     .rule(.class(SiteClasses.row)) {
                         ThemeStyleSheet.squircleRowHighlight
-                        CSSRuleItem.position(.relative)
-                            .zIndex(0)
-                            .display(.grid)
+                        SiteTheme.stretchedLinkedRow(blockPad: .rem(0.36), inlinePad: .rem(0.55))
+                        CSSRuleItem.display(.grid)
                             .gridTemplateColumns(.length(.auto), .minmax(.zero, .fr(1)), .length(.auto))
                             .alignItems(.baseline)
                             .gap(.column, .var(ThemeVars.space2))
                             .padding(.block, .rem(0.36))
-                            .media(.raw("(hover:hover) and (pointer:fine)")) {
-                                .padding(.inline, .rem(0.55)).margin(.inline, .rem(-0.55))
-                            }
-                            .child(.element("a")) {
-                                CSSRuleItem.fontWeight(.medium)
-                                    .textDecoration(.none)
-                                    .after { .content(.string("")).position(.absolute).inset(.zero) }
-                            }
+                            .child(.element("a")) { .fontWeight(.medium) }
                     }
                     .rule(.class(SiteClasses.desc)) {
                         .color(.var(ThemeVars.muted))

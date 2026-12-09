@@ -7,6 +7,7 @@ enum CVClasses {
     static let focus = CSSClass("focus")
     static let topics = CSSClass("topics")
     static let named = CSSClass("named")
+    static let namedLink = CSSClass("named-link")
     static let k = CSSClass("k")
     static let v = CSSClass("v")
 }
@@ -93,7 +94,11 @@ enum CVStyles {
                     .fontWeight(.semibold).custom("justify-self", "start")
                 }
                 .rule(.class(CVClasses.k)) {
-                    .fontWeight(.medium).color(.var(ThemeVars.fg)).custom("justify-self", "start")
+                    .fontWeight(.medium).color(.var(ThemeVars.fg)).textDecoration(.none)
+                }
+                .rule(.class(CVClasses.namedLink)) {
+                    ThemeStyleSheet.squircleRowHighlight
+                    SiteTheme.stretchedLinkedRow(blockPad: .rem(0.32), inlinePad: .rem(0.55), negativeBlock: true)
                 }
                 .rule(.class(CVClasses.v)) { .color(.var(ThemeVars.muted)) }
                 .rule(.class(CVClasses.metaLine)) {

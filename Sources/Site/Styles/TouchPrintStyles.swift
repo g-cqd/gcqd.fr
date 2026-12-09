@@ -1,7 +1,9 @@
 internal import Esperluette
 
 enum TouchPrintStyles {
-    private static var touchQuery: CSSMediaQuery { .screen && .pointerCoarse || (.screen && .maxWidth(.rem(40))) }
+    private static var coarseQuery: CSSMediaQuery { .screen && .pointerCoarse }
+    private static var narrowQuery: CSSMediaQuery { .screen && .maxWidth(.rem(40)) }
+    private static var touchQuery: CSSMediaQuery { coarseQuery || narrowQuery }
 
     private static var touchInlineLink: CSSRuleItem {
         CSSRuleItem.display(.inlineFlex)
@@ -33,43 +35,25 @@ enum TouchPrintStyles {
     static var sheet: AemiCSS.StyleSheet {
         AemiCSS.StyleSheet {
             .layer(.touch) {
+                // Responsive stacking for narrow viewports and touch screens (without inflating fine-pointer hover pills).
                 .media(touchQuery) {
                     .rule(.class(ThemeClasses.page)) { .paddingBlock(.zero, .var(ThemeVars.space7)) }
                         .rule(.class(ProgressiveBlur.mastheadInner)) {
                             SiteTheme.flexWrapCenter(gapBlock: .rem(0.25), gapInline: .var(ThemeVars.space3))
                         }
-                        .rule(.class(ThemeClasses.brand)) {
-                            touchInlineLink
-                            CSSRuleItem.whiteSpace(.nowrap)
-                        }
-                        .rule(.element("nav")) {
-                            .gap(.zero)
-                                .flexWrap(.wrap)
-                                .margin(.inline, .rem(-0.45))
-                                .descendant(.element("a")) {
-                                    touchInlineLink
-                                    CSSRuleItem.justifyContent(.center)
-                                        .minSize(.inline, .px(44))
-                                        .padding(.inline, .rem(0.45))
-                                        .whiteSpace(.nowrap)
-                                }
-                        }
+                        .rule(.class(ThemeClasses.brand)) { .whiteSpace(.nowrap) }
+                        .rule(.element("nav")) { .flexWrap(.wrap) }
                         .rule(.class(ThemeClasses.railTrack) > .element("li")) {
                             .flexBasis(.min(.rem(21), .calc(.vw(100) - 2 * .var(ThemeVars.gutter) - .rem(2.5))))
                         }
                         .rule(.class(SiteClasses.row)) {
-                            .minSize(.block, .px(44))
-                                .alignContent(.center)
+                            .alignContent(.center)
                                 .gridTemplateColumns(.minmax(.zero, .fr(1)), .length(.auto))
                                 .gap(.row, .rem(0.1))
                                 .padding(.block, .rem(0.6))
-                                .padding(.inline, .zero)
-                                .margin(.inline, .zero)
-                                .borderRadius(.zero)
                                 .adjacentSibling(.class(SiteClasses.row)) {
                                     .border(.blockStart, .px(1), .solid, .var(ThemeVars.rule))
                                 }
-                                .child(.element("a").after) { .content(.string("")).position(.absolute).inset(.zero) }
                         }
                         .rule(.class(SiteClasses.desc)) {
                             .gridColumn(.range(1, -1))
@@ -80,6 +64,51 @@ enum TouchPrintStyles {
                                 .fontSize(.rem(0.875))
                         }
                         .rule(.class(SiteClasses.meta)) { .gridColumn(.line(2)).gridRow(.line(1)) }
+                        .rule(.class(CVClasses.cvContact)) {
+                            .display(.grid)
+                                .gridTemplateColumns(.repeatAutoFit(.rem(10.5), .fr(1)))
+                                .gap(.column, .var(ThemeVars.space3))
+                                .descendant(.element("li") + .element("li").before) { .content(.none) }
+                                .descendant(.element("li")) {
+                                    .border(.blockStart, .px(1), .solid, .var(ThemeVars.rule))
+                                        .padding(.block, .rem(0.35))
+                                }
+                                .descendant(.element("a")) { .color(.var(ThemeVars.fg)) }
+                        }
+                        .rule(.class(CVClasses.line), .class(CVClasses.named)) {
+                            .gridTemplateColumns(.length(.fr(1))).gap(.row, .rem(0.1))
+                        }
+                        .rule(.class(CVClasses.when)) { .order(-1).fontSize(.rem(0.8125)) }
+                        .rule(.class(SiteClasses.langPills)) {
+                            .justifyContent(.start).margin(.blockStart, .rem(0.3))
+                        }
+                        .rule(.class(CVClasses.cvTitle) >> .element("span")) { .display(.block) }
+                        .rule(.class(CVClasses.cvTitle) >> .element("span").before) { .content(.none) }
+                        .rule(.class(CVClasses.named)) {
+                            .position(.relative)
+                                .alignContent(.center)
+                                .padding(.block, .rem(0.6))
+                                .adjacentSibling(.class(CVClasses.named)) {
+                                    .border(.blockStart, .px(1), .solid, .var(ThemeVars.rule))
+                                        .margin(.blockStart, .zero)
+                                }
+                        }
+                }
+                // 44px fat-finger tap targets ONLY on real coarse-pointer touch screens (never on narrow desktop windows).
+                .media(coarseQuery) {
+                    .rule(.class(ThemeClasses.brand)) { touchInlineLink }
+                        .rule(.element("nav")) {
+                            .gap(.zero)
+                                .margin(.inline, .rem(-0.45))
+                                .descendant(.element("a")) {
+                                    touchInlineLink
+                                    CSSRuleItem.justifyContent(.center)
+                                        .minSize(.inline, .px(44))
+                                        .padding(.inline, .rem(0.45))
+                                        .whiteSpace(.nowrap)
+                                }
+                        }
+                        .rule(.class(SiteClasses.row), .class(CVClasses.named)) { .minSize(.block, .px(44)) }
                         .rule(
                             .class(SiteClasses.railHead) >> .element("a"),
                             .class(SiteClasses.sectionNote) >> .element("a")
@@ -92,40 +121,8 @@ enum TouchPrintStyles {
                                 .minSize(.block, .px(44))
                                 .padding(.inline, .rem(1))
                         }
-                        .rule(.class(CVClasses.cvContact)) {
-                            .display(.grid)
-                                .gridTemplateColumns(.repeatAutoFit(.rem(10.5), .fr(1)))
-                                .gap(.column, .var(ThemeVars.space3))
-                                .descendant(.element("li") + .element("li").before) { .content(.none) }
-                                .descendant(.element("li")) {
-                                    .border(.blockStart, .px(1), .solid, .var(ThemeVars.rule))
-                                }
-                                .descendant(.element("a")) {
-                                    .display(.flex)
-                                        .alignItems(.center)
-                                        .minSize(.block, .px(44))
-                                        .color(.var(ThemeVars.fg))
-                                }
-                        }
-                        // Single column: the date / release tag (`.when`, order -1) sits above its text.
-                        .rule(.class(CVClasses.line), .class(CVClasses.named)) {
-                            .gridTemplateColumns(.length(.fr(1))).gap(.row, .rem(0.1))
-                        }
-                        .rule(.class(CVClasses.when)) { .order(-1).fontSize(.rem(0.8125)) }
-                        .rule(.class(SiteClasses.langPills)) {
-                            .justifyContent(.start).margin(.blockStart, .rem(0.3))
-                        }
-                        .rule(.class(CVClasses.cvTitle) >> .element("span")) { .display(.block) }
-                        .rule(.class(CVClasses.cvTitle) >> .element("span").before) { .content(.none) }
-                        .rule(.class(CVClasses.named)) {
-                            .position(.relative)
-                                .minSize(.block, .px(44))
-                                .alignContent(.center)
-                                .padding(.block, .rem(0.6))
-                                .adjacentSibling(.class(CVClasses.named)) {
-                                    .border(.blockStart, .px(1), .solid, .var(ThemeVars.rule))
-                                        .margin(.blockStart, .zero)
-                                }
+                        .rule(.class(CVClasses.cvContact) >> .element("a")) {
+                            .display(.flex).alignItems(.center).minSize(.block, .px(44))
                         }
                 }
             }
