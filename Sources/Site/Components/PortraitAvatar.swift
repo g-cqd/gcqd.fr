@@ -26,7 +26,8 @@ enum PortraitAvatar {
             width: 24,
             height: 24,
             classes: .class(PortraitClasses.avatarHeader),
-            fetchPriority: "high"
+            fetchPriority: "high",
+            lqip: true
         )
     }
 
@@ -41,9 +42,46 @@ enum PortraitAvatar {
             width: 76,
             height: 76,
             classes: .class(PortraitClasses.avatarAbout),
-            fetchPriority: "high"
+            fetchPriority: "high",
+            lqip: true
         )
     }
+
+    private static let placeholderDataURI: String = {
+        let rawSVG = """
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">\
+            <defs>\
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2=".35">\
+            <stop offset="0" stop-color="#ae7600"/>\
+            <stop offset="1" stop-color="#e5aa00"/>\
+            </linearGradient>\
+            <filter id="b" x="-25%" y="-25%" width="150%" height="150%">\
+            <feGaussianBlur stdDeviation="9.5"/>\
+            </filter>\
+            </defs>\
+            <rect width="100" height="100" fill="url(#g)"/>\
+            <g filter="url(#b)">\
+            <ellipse cx="58" cy="105" rx="55" ry="29" fill="#f1efe9"/>\
+            <ellipse cx="48" cy="47" rx="24" ry="33" fill="#dfb397"/>\
+            <ellipse cx="47" cy="68" rx="19" ry="15" fill="#634635" opacity=".84"/>\
+            </g>\
+            </svg>
+            """
+        let optimized = SVGOptimizer.optimizeDocument(rawSVG, options: .preset(.tight)).output
+        var encoded = ""
+        encoded.reserveCapacity(optimized.utf8.count + 64)
+        for ch in optimized {
+            switch ch {
+                case "%": encoded.append("%25")
+                case "#": encoded.append("%23")
+                case "<": encoded.append("%3C")
+                case ">": encoded.append("%3E")
+                case "\"": encoded.append("'")
+                default: encoded.append(ch)
+            }
+        }
+        return "data:image/svg+xml,\(encoded)"
+    }()
 
     private static func squircleBox(size: CSSLength, fallbackRadius: CSSLength, squircleRadius: CSSLength)
         -> CSSRuleItem
@@ -67,11 +105,19 @@ enum PortraitAvatar {
                     overflow(.hidden)
                     flexNone()
                     boxShadow(ring)
+                    custom("background", "url(\"\(placeholderDataURI)\") center/cover no-repeat")
                     Descendant(.element("img")) {
                         display(.block)
                         width(100.pct)
                         height(100.pct)
                         custom("object-fit", "cover")
+                        custom("transition", "opacity 180ms cubic-bezier(.22,1,.36,1)")
+                        Media(.prefersReducedMotion) {
+                            custom("transition", "none")
+                        }
+                    }
+                    Descendant(.raw("img[data-lqip-pending]")) {
+                        opacity(0)
                     }
                 }
                 Rule(PortraitClasses.avatarHeader) {
