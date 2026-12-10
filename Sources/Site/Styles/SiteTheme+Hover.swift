@@ -28,5 +28,26 @@ extension SiteTheme {
                 ],
                 in: .overrides
             )
+            + AemiCSS.StyleSheet {
+                .layer(.overrides) {
+                    .rule(.class(CardLayoutClasses.rowFit)) {
+                        .media(.raw("(hover:hover) and (pointer:fine)")) {
+                            .custom("width", "fit-content")
+                                .maxWidth(.calc(.percent(100) + .rem(1.1)))
+                                .custom("grid-template-columns", "auto minmax(0,auto)")
+                        }
+                    }
+                    .rule(.class(CardLayoutClasses.rowTagged)) {
+                        .gridTemplateColumns(.minmax(.zero, .fr(1)), .length(.auto), .length(.auto))
+                            .child(.element("a")) {
+                                .minWidth(.zero)
+                                    .overflow(.hidden)
+                                    .textOverflow(.ellipsis)
+                                    .whiteSpace(.nowrap)
+                            }
+                            .descendant(.class(SiteClasses.desc)) { .overflow(.visible) }
+                    }
+                }
+            }
     }
 }

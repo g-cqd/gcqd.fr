@@ -76,6 +76,13 @@ enum TouchPrintStyles {
                                     .before { flatRowDivider(insetOnFineHover: true) }
                                 }
                         }
+                        .rule(.class(CardLayoutClasses.rowFit)) {
+                            .width(.auto).maxWidth(.none)
+                        }
+                        .rule(.class(CardLayoutClasses.rowTagged)) {
+                            .gridTemplateColumns(.minmax(.zero, .fr(1)), .length(.auto))
+                                .child(.element("a")) { .whiteSpace(.normal).overflow(.visible) }
+                        }
                         .rule(.class(SiteClasses.desc)) {
                             .gridColumn(.range(1, -1))
                                 .gridRow(.line(2))

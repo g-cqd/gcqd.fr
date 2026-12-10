@@ -84,7 +84,11 @@ enum SitePageHelpers {
     static func ledgerList(_ rows: [LedgerRowItem]) -> HTMLFlow {
         HTMLFlow.ul(classes: .class(SiteClasses.rows), .role(.list)) {
             HTMLListItems.forEach(rows) { row in
-                HTMLListItems.li(classes: .class(SiteClasses.row)) {
+                let classes: ClassList =
+                    row.meta == nil
+                    ? ClassList([.cssClass(SiteClasses.row), .cssClass(CardLayoutClasses.rowFit)])
+                    : .class(SiteClasses.row)
+                HTMLListItems.li(classes: classes) {
                     if row.relMe {
                         HTMLFlow.a(href: row.href, .rel(.me)) { row.label }
                     } else {

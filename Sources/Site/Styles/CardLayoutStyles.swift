@@ -1,6 +1,6 @@
 internal import Esperluette
 
-@CSSTokens("card-more-item", "card-ghost", "ghost-card-body", "ghost-list-label")
+@CSSTokens("card-more-item", "card-ghost", "ghost-card-body", "ghost-list-label", "row-fit", "row-tagged")
 enum CardLayoutClasses {}
 
 /// Styles for:

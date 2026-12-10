@@ -29,9 +29,10 @@ enum LanguagePillStyles {
                         .flexWrap(.wrap)
                         .justifyContent(.end)
                         .alignItems(.center)
+                        .custom("align-self", "center")
                 }
-                // L2-7c concentric pill: H=21px, border=1px, dot=7px, pad-L=7px, gap=5px, pad-R=9.5px
-                .rule(.class(SiteClasses.langPill)) {
+                // Concentric badge pill shared by CV language badges (L2-7c) and Archive/Writing tags
+                .rule(.class(SiteClasses.langPill), .class(SiteClasses.tag)) {
                     .display(.inlineFlex)
                         .alignItems(.center)
                         .height(.px(21))
@@ -43,37 +44,42 @@ enum LanguagePillStyles {
                         .background(.var(ThemeVars.bg))
                         .border(.px(1), .solid, .var(ThemeVars.rule))
                         .whiteSpace(.nowrap)
-                        .padding(.inlineStart, .px(7))
+                }
+                .rule(.class(SiteClasses.langPill)) {
+                    .padding(.inlineStart, .px(7))
                         .padding(.inlineEnd, .px(9.5))
                         .gap(.px(5))
+                        .descendant(.class(SiteClasses.langDot)) {
+                            .display(.block).width(.px(7)).height(.px(7)).borderRadius(.px(999)).flexNone()
+                        }
                 }
-                .rule(.class(SiteClasses.langDot)) {
-                    .display(.block).width(.px(7)).height(.px(7)).borderRadius(.px(999)).flexNone()
+                .rule(.class(SiteClasses.tag)) {
+                    .custom("align-self", "center")
+                        .letterSpacing(.var(ThemeVars.trackSmall))
+                        .padding(.inline, .px(8.5))
                 }
             }
         }
     }
 
     private static var dynamicColorAndShareSheet: AemiCSS.StyleSheet {
-        var sheet = AemiCSS.StyleSheet {}
-        for (lang, hex) in SiteContent.shared.languageColors.sorted(by: { $0.key < $1.key }) {
-            sheet =
-                sheet
-                + AemiCSS.StyleSheet {
+        let colorRules = SiteContent.shared.languageColors
+            .sorted { $0.key < $1.key }
+            .map { lang, hex in
+                AemiCSS.StyleSheet {
                     .layer(.overrides) {
                         .rule(.class(SiteClasses.languageColorClass(lang))) { .custom("background", hex) }
                     }
                 }
-        }
-        for pct in 1 ... 100 {
-            sheet =
-                sheet
-                + AemiCSS.StyleSheet {
+            }
+        let shareRules = (1 ... 100)
+            .map { pct in
+                AemiCSS.StyleSheet {
                     .layer(.overrides) {
                         .rule(.class(SiteClasses.shareWeightClass(pct))) { .custom("flex-grow", "\(pct)") }
                     }
                 }
-        }
-        return sheet
+            }
+        return (colorRules + shareRules).reduce(AemiCSS.StyleSheet {}) { $0 + $1 }
     }
 }

@@ -40,7 +40,7 @@ struct HomePage: Page {
             )
         }
         let socialRows = site.socials.map {
-            LedgerRowItem(href: $0.url, label: $0.name, detail: $0.handle, meta: "", relMe: $0.isMe)
+            LedgerRowItem(href: $0.url, label: $0.name, detail: $0.handle, meta: nil, relMe: $0.isMe)
         }
 
         SiteShell {
@@ -139,7 +139,9 @@ struct HomePage: Page {
             SiteLedgerSection(id: "writing", title: .localized(.secWriting)) {
                 HTMLFlow.ul(classes: .class(SiteClasses.rows), .role(.list)) {
                     HTMLListItems.forEach(Array(site.archivedPosts.prefix(4))) { post in
-                        HTMLListItems.li(classes: .class(SiteClasses.row)) {
+                        HTMLListItems.li(
+                            classes: ClassList([.cssClass(SiteClasses.row), .cssClass(CardLayoutClasses.rowTagged)])
+                        ) {
                             HTMLFlow.a(href: post.routePath) { post.title }
                             HTMLFlow.span(classes: .class(SiteClasses.desc)) {
                                 HTMLPhrasing.span(classes: .class(SiteClasses.tag)) { Text(.badgeArchived) }

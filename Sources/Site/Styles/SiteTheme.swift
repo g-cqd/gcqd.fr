@@ -253,13 +253,6 @@ enum SiteTheme {
                             .letterSpacing(.var(ThemeVars.trackSmall))
                             .whiteSpace(.nowrap)
                     }
-                    .rule(.class(SiteClasses.tag)) {
-                        .fontSize(.rem(0.75))
-                            .color(.var(ThemeVars.muted))
-                            .border(.px(1), .solid, .var(ThemeVars.rule))
-                            .padding(.zero, .em(0.4))
-                            .borderRadius(.px(4))
-                    }
                     .rule(.class(SiteClasses.sectionNote)) {
                         .fontSize(.rem(0.8125))
                             .color(.var(ThemeVars.muted))
