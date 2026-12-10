@@ -16,7 +16,6 @@ internal import Esperluette
     "repo",
     "about",
     "facts",
-    "facts-unit",
     "stars",
     "mono",
     "section-note",

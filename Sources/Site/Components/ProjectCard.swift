@@ -35,16 +35,10 @@ struct ProjectCard: ScopedView {
                 let full = L10n.string(.commitsYear(Int64(commits)), locale: locale)
                 let token = "\(commits)"
                 let parts = full.components(separatedBy: token)
-                HTMLInteractiveSafe.span(classes: .class(SiteClasses.facts), .title(.verbatim(full))) {
-                    if let before = parts.first, !before.isEmpty {
-                        HTMLInteractiveSafe.span(classes: .class(SiteClasses.factsUnit)) { before }
-                    }
+                HTMLInteractiveSafe.span(classes: .class(SiteClasses.facts)) {
+                    if let before = parts.first, !before.isEmpty { before }
                     HTMLInteractiveSafe.b { Text(commits, format: .number) }
-                    if parts.count > 1 {
-                        HTMLInteractiveSafe.span(classes: .class(SiteClasses.factsUnit)) {
-                            parts.dropFirst().joined(separator: token)
-                        }
-                    }
+                    if parts.count > 1 { parts.dropFirst().joined(separator: token) }
                 }
             }
             if !segments.isEmpty {

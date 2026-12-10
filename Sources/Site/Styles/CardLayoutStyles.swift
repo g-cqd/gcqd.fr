@@ -12,6 +12,10 @@ enum CardLayoutStyles {
         .compound([.id(id), .pseudoClass("checked")])
     }
 
+    private static func listCell(_ col: Int) -> CSSRuleItem {
+        CSSRuleItem.gridColumn(.line(col)).gridRow(.line(1))
+    }
+
     private static var listFitQuery: CSSMediaQuery { .screen && .minWidth(.rem(38.01)) }
     private static var listHiddenQuery: CSSMediaQuery { .screen && .maxWidth(.rem(38)) }
 
@@ -184,25 +188,39 @@ enum CardLayoutStyles {
                                 .borderNone()
                                 .background(.transparent)
                         }
+                        .rule((listMask >> card) >> .class(SiteClasses.cardTop), preserved: true) {
+                            .custom("display", "contents")
+                        }
                         .rule(
                             .list([
-                                (listMask >> card) >> .class(SiteClasses.cardTop),
+                                (listMask >> card) >> .class(SiteClasses.owner),
                                 (listMask >> card) >> .class(SiteClasses.spark),
-                                (listMask >> card) >> .class(SiteClasses.factsUnit)
+                                (listMask >> card) >> .class(SiteClasses.facts)
                             ]),
                             preserved: true
                         ) { .display(.none) }
+                        .rule(
+                            .list([
+                                (listMask >> card) >> .class(SiteClasses.repo),
+                                (listMask >> card) >> .class(SiteClasses.about)
+                            ]),
+                            preserved: true
+                        ) { .overflow(.hidden).textOverflow(.ellipsis).whiteSpace(.nowrap) }
                         .rule((listMask >> card) >> .class(SiteClasses.repo), preserved: true) {
-                            .fontSize(.rem(0.95)).overflow(.hidden).textOverflow(.ellipsis).whiteSpace(.nowrap)
+                            listCell(1)
+                            CSSRuleItem.fontSize(.rem(0.95))
                         }
                         .rule((listMask >> card) >> .class(SiteClasses.about), preserved: true) {
-                            .minWidth(.zero).whiteSpace(.nowrap).overflow(.hidden).textOverflow(.ellipsis)
+                            listCell(2)
+                            CSSRuleItem.minWidth(.zero)
                         }
-                        .rule((listMask >> card) >> .class(SiteClasses.facts), preserved: true) {
-                            .margin(.zero).padding(.zero).textAlign(.end).whiteSpace(.nowrap)
+                        .rule((listMask >> card) >> .class(SiteClasses.stars), preserved: true) {
+                            listCell(3)
+                            CSSRuleItem.custom("justify-self", "end").whiteSpace(.nowrap)
                         }
                         .rule((listMask >> card) >> .class(SiteClasses.capsule), preserved: true) {
-                            .set(SiteVars.capsule, .px(5))
+                            listCell(4)
+                            CSSRuleItem.set(SiteVars.capsule, .px(5))
                                 .width(.px(42))
                                 .margin(.zero)
                                 .custom("align-self", "center")
