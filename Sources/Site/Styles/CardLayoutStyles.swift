@@ -124,6 +124,7 @@ enum CardLayoutStyles {
                 }
                 Rule(activeLabels, preserved: true) { activeSwitchStyle }
                 Media(listHiddenQuery) {
+                    Rule(.id("now-list"), preserved: true) { display(.none) }
                     Rule(fallbackGridLabel, preserved: true) { activeSwitchStyle }
                 }
             }

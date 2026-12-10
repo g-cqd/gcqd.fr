@@ -81,15 +81,13 @@ struct HomePage: Page {
                         HTMLListItems.li { ProjectCard(repo: entry.repo) }
                     }
                     if remainingRepos > 0 {
-                        let githubAria = L10n.string(.githubMoreListAria(Int64(publicRepoCount)), locale: locale)
                         HTMLListItems.li(classes: .class(CardLayoutClasses.cardMoreItem)) {
                             HTMLFlow.a(
                                 href: "https://github.com/g-cqd",
                                 classes: ClassList([
                                     .cssClass(SiteClasses.card),
                                     .cssClass(CardLayoutClasses.cardGhost)
-                                ]),
-                                .aria(.label, .verbatim(githubAria))
+                                ])
                             ) {
                                 HTMLInteractiveSafe.span(classes: .class(CardLayoutClasses.ghostCardBody)) {
                                     HTMLInteractiveSafe.span(classes: .class(SiteClasses.repo)) {
@@ -102,7 +100,6 @@ struct HomePage: Page {
                                 }
                                 HTMLInteractiveSafe.span(
                                     classes: .class(CardLayoutClasses.ghostListLabel),
-                                    .ariaHidden(),
                                     .data("markdown", "skip")
                                 ) {
                                     Text(.githubMoreList)

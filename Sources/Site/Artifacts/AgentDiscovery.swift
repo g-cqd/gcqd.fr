@@ -87,10 +87,11 @@ enum SiteAgentDiscovery {
             AgentCatalogLink(
                 identifier: "urn:air:apple-docs.everest.mt:llms",
                 displayName: "Apple Developer Documentation llms.txt",
-                mediaType: "text/markdown",
+                mediaType: #"text/markdown; profile="urn:air:agent-skills""#,
                 url: "https://apple-docs.everest.mt/llms.txt",
                 representativeQueries: [
-                    "browse the public Apple Developer Documentation mirror at apple-docs.everest.mt"
+                    "browse the public Apple Developer Documentation mirror at apple-docs.everest.mt",
+                    "find Markdown endpoints for Apple framework docs, HIG, and WWDC sessions"
                 ]
             )
         ]

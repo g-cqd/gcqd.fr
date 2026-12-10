@@ -1031,13 +1031,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Read more about Guillaume Coquard and view full CV"
+            "value": "More about me — full bio and CV"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "En savoir plus sur Guillaume Coquard et consulter le CV complet"
+            "value": "En savoir plus — biographie et CV complet"
           }
         }
       }
@@ -1050,13 +1050,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Browse %lld archived article in the writing archive"
+                  "value": "More writing — %lld archived article"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Browse all %lld archived articles in the writing archive"
+                  "value": "More writing — all %lld archived articles"
                 }
               }
             }
@@ -1068,53 +1068,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Parcourir %lld article dans l’archive des écrits"
+                  "value": "Plus d’écrits — %lld article archivé"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Parcourir les %lld articles dans l’archive des écrits"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "github.more_list_aria": {
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Browse %lld public repository on GitHub"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Browse all %lld public repositories on GitHub"
-                }
-              }
-            }
-          }
-        },
-        "fr": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Parcourir %lld dépôt public sur GitHub"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Parcourir les %lld dépôts publics sur GitHub"
+                  "value": "Plus d’écrits — les %lld articles archivés"
                 }
               }
             }
