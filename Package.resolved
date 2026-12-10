@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/AemiCSS.git",
       "state" : {
-        "revision" : "0ae78c3f096e319e0565b4c29d74cffc812a92d7",
-        "version" : "0.1.2"
+        "revision" : "5c2c1e4a680ff1f8c13738bb23222756909f0cc2",
+        "version" : "1.0.4"
       }
     },
     {
@@ -97,7 +97,7 @@
       "location" : "https://github.com/g-cqd/Esperluette.git",
       "state" : {
         "branch" : "main",
-        "revision" : "4984def997443e86614ba5d136dcec21a0f0a181"
+        "revision" : "a8675167a2c6b4e0474e572df4cfe5215255cf2a"
       }
     },
     {
