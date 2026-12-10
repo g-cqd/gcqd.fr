@@ -130,7 +130,7 @@ enum CatalogStyles {
                     }
                 }
                 Rule(list) {
-                    listStyleNone()
+                    custom("list-style-type", "\"\"")
                     margin(.zero)
                     padding(.zero)
                     display(.grid)

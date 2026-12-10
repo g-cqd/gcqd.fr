@@ -29,7 +29,7 @@ struct CVPage: Page {
                 }
                 .class(PortraitClasses.cvHero)
                 HTMLFlow.p { model.summary }
-                HTMLFlow.ul(classes: .class(CVClasses.cvContact), .role(.list)) {
+                HTMLFlow.ul(classes: ClassList([.cssClass(CVClasses.cvContact), .cssClass(ThemeClasses.plainList)])) {
                     HTMLListItems.li { HTMLFlow.a(href: "mailto:\(model.email)") { model.email } }
                     HTMLListItems.li { HTMLFlow.a(href: model.phoneTelURL) { model.phone } }
                     HTMLListItems.forEach(model.contactLinks) { link in
@@ -55,7 +55,7 @@ struct CVPage: Page {
 
     private func timelineSection(id: String, title: String, items: [CVViewModel.CVTimelineItem]) -> SiteLedgerSection {
         SiteLedgerSection(id: id, title: .verbatim(title)) {
-            HTMLFlow.ul(.role(.list)) {
+            HTMLFlow.ul(classes: .class(ThemeClasses.plainList)) {
                 HTMLListItems.forEach(items) { item in
                     SitePageHelpers.cvEntry(
                         org: item.org,

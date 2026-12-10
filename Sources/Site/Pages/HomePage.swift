@@ -123,7 +123,7 @@ struct HomePage: Page {
             }
 
             SiteLedgerSection(id: "writing", title: .localized(.secWriting)) {
-                HTMLFlow.ul(classes: .class(SiteClasses.rows), .role(.list)) {
+                HTMLFlow.ul(classes: ClassList([.cssClass(SiteClasses.rows), .cssClass(ThemeClasses.plainList)])) {
                     HTMLListItems.forEach(Array(site.archivedPosts.prefix(4))) { post in
                         HTMLListItems.li(
                             classes: ClassList([.cssClass(SiteClasses.row), .cssClass(CardLayoutClasses.rowTagged)])

@@ -111,7 +111,7 @@ enum SiteTheme {
                             .gap(.var(ThemeVars.space4))
                             .padding(.zero)
                             .margin(.zero)
-                            .listStyleNone()
+                            .custom("list-style-type", "\"\"")
                             .child(.element("li")) {
                                 .flex(
                                     0,

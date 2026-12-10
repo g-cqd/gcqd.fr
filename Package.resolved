@@ -96,8 +96,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/Esperluette.git",
       "state" : {
-        "revision" : "c119af79e4b423039afaa56da4c494d675c32d2f",
-        "version" : "1.0.0"
+        "revision" : "944c5c0c6e974b54122f479c5b1a3c76ab99ddc2",
+        "version" : "1.0.1"
       }
     },
     {

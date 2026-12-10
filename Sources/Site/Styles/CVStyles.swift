@@ -47,7 +47,7 @@ enum CVStyles {
                 .rule(.class(CVClasses.cvContact)) {
                     mutedSmall
                     CSSRuleItem.margin(.blockStart, .var(ThemeVars.space3))
-                        .listStyleNone()
+                        .custom("list-style-type", "\"\"")
                         .padding(.zero)
                         .display(.flex)
                         .flexWrap(.wrap)

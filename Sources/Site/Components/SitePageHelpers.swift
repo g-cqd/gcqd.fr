@@ -125,7 +125,7 @@ enum SitePageHelpers {
     }
 
     static func ledgerList(_ rows: [LedgerRowItem]) -> HTMLFlow {
-        HTMLFlow.ul(classes: .class(SiteClasses.rows), .role(.list)) {
+        HTMLFlow.ul(classes: ClassList([.cssClass(SiteClasses.rows), .cssClass(ThemeClasses.plainList)])) {
             HTMLListItems.forEach(rows) { row in
                 let classes: ClassList =
                     row.meta == nil
@@ -185,7 +185,7 @@ enum SitePageHelpers {
 
     static func cvLabeledSection(id: String, title: String, rows: [CVLabeledRow]) -> SiteLedgerSection {
         SiteLedgerSection(id: id, title: .verbatim(title)) {
-            HTMLFlow.ul(.role(.list)) {
+            HTMLFlow.ul(classes: .class(ThemeClasses.plainList)) {
                 HTMLListItems.forEach(rows) { row in
                     let classes: ClassList =
                         row.url != nil

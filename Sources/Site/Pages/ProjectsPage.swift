@@ -67,7 +67,7 @@ struct ProjectsPage: Page {
                 .attr(.custom("role", "group"))
                 .ariaLabel(.localized(.projectsFilterLabel))
                 .markdownSkip()
-                ul(classes: .class(CatalogClasses.catalogList), .role(.list)) {
+                ul(classes: ClassList([.cssClass(CatalogClasses.catalogList), .cssClass(ThemeClasses.plainList)])) {
                     for entry in ranked {
                         let repo = entry.repo
                         let bucket = Self.languageBucket(for: repo)
