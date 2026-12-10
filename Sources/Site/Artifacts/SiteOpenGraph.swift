@@ -28,10 +28,8 @@ enum SiteOpenGraph {
 
     private static func formattedCommits(_ total: Int, locale: LocaleIdentifier) -> String? {
         guard total > 0 else { return nil }
-        let full = L10n.string(.commitsYear(Int64(total)), locale: locale)
-        let raw = "\(total)"
-        let formatted = total.formatted(.number.locale(Locale(identifier: locale.code)))
-        return full.replacingOccurrences(of: raw, with: formatted)
+        return L10n.string(.commitsYear(Int64(total)), locale: locale)
+            .replacingOccurrences(of: "\u{202F}", with: " ")
     }
 
     private struct PrimaryCardInput {

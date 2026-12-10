@@ -134,7 +134,8 @@ struct ProjectsPage: Page {
         for entry in ranked {
             counts[languageBucket(for: entry.repo), default: 0] += 1
         }
-        let allLabel = "\(L10n.string(.projectsFilterAll, locale: locale)) (\(ranked.count))"
+        let countStr = ranked.count.formatted(.number.locale(locale.foundationLocale))
+        let allLabel = "\(L10n.string(.projectsFilterAll, locale: locale)) (\(countStr))"
         var out = [FilterOption(slug: "all", label: allLabel, isDefault: true)]
         let specs: [(String, String)] = [
             ("swift", "Swift"),

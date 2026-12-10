@@ -76,7 +76,7 @@ struct SiteTests {
         #expect(ranked.map(\.repo.name) == ["StarredActive", "HighMomentum", "Stale"])
     }
 
-    @Test("DateDuration computes dynamic ongoing durations and open-ended ranges in EN and FR")
+    @Test("DateDuration rounds >=1yr to integer years, keeps <1yr as months, and formats locale dates")
     func ongoingDateDurations() throws {
         var comps = DateComponents()
         comps.calendar = Calendar(identifier: .gregorian)
@@ -86,10 +86,14 @@ struct SiteTests {
         comps.day = 10
         let ref = try #require(comps.date)
 
-        #expect(DateDuration.elapsed(since: "2025-01", locale: .english, now: ref) == "1 yr 11 mos")
-        #expect(DateDuration.elapsed(since: "2025-01", locale: .french, now: ref) == "1 an 11 mois")
+        #expect(DateDuration.elapsed(since: "2025-01", locale: .english, now: ref) == "2 yrs")
+        #expect(DateDuration.elapsed(since: "2025-01", locale: .french, now: ref) == "2 ans")
+        #expect(DateDuration.elapsed(since: "2026-06", locale: .english, now: ref) == "6 mos")
+        #expect(DateDuration.elapsed(since: "2026-06", locale: .french, now: ref) == "6 mois")
         #expect(DateDuration.formatSince("2019", locale: .english, ats: true, now: ref) == "Since 2019 (7 yrs)")
         #expect(DateDuration.formatSince("2019", locale: .french, ats: true, now: ref) == "Depuis 2019 (7 ans)")
+        #expect(DateDuration.formatYearMonth("2025-01", locale: .english) == "Jan 2025")
+        #expect(DateDuration.formatYearMonth("2025-01", locale: .french) == "janv. 2025")
         #expect(DateDuration.resolveOngoingRange("2022–", now: ref) == "2022–2026")
     }
 }

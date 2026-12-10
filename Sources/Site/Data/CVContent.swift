@@ -58,14 +58,16 @@ struct CVContent: Decodable, Sendable {
 
     static func formatSpan(_ start: String, _ end: String?, locale: LocaleIdentifier, ats: Bool) -> String {
         if ats {
+            let startText = DateDuration.formatYearMonth(start, locale: locale)
             guard let end else {
                 let present = L10n.string(.datePresentAts, locale: locale)
                 if let dur = DateDuration.elapsed(since: start, locale: locale) {
-                    return "\(start) - \(present) (\(dur))"
+                    return "\(startText) - \(present) (\(dur))"
                 }
-                return "\(start) - \(present)"
+                return "\(startText) - \(present)"
             }
-            return "\(start) - \(end)"
+            let endText = DateDuration.formatYearMonth(end, locale: locale)
+            return "\(startText) - \(endText)"
         }
         let s = String(start.prefix(4))
         guard let end else {

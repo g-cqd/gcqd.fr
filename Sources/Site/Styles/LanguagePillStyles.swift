@@ -59,14 +59,15 @@ enum LanguagePillStyles {
                     padding(.inlineStart, 7.px)
                     padding(.inlineEnd, 9.5.px)
                     gap(5.px)
-                    Descendant(SiteClasses.langDot) {
-                        display(.block)
-                        width(7.px)
-                        height(7.px)
-                        borderRadius(999.px)
-                        background(ThemeVars.faint)
-                        flexNone()
-                    }
+                }
+                // Keep .lang-dot at (0,1,0) specificity BEFORE language color rules so .lang-swift etc. override var(--faint)
+                Rule(SiteClasses.langDot) {
+                    display(.block)
+                    width(7.px)
+                    height(7.px)
+                    borderRadius(999.px)
+                    background(ThemeVars.faint)
+                    flexNone()
                 }
                 Rule(SiteClasses.tag) {
                     alignSelf(.center)

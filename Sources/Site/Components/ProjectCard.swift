@@ -32,7 +32,7 @@ struct ProjectCard: ScopedView {
             }
             if commits > 0 {
                 let full = L10n.string(.commitsYear(Int64(commits)), locale: locale)
-                let token = "\(commits)"
+                let token = commits.formatted(.number.locale(locale.foundationLocale))
                 let parts = full.components(separatedBy: token)
                 HTMLInteractiveSafe.span(classes: .class(SiteClasses.facts)) {
                     if let before = parts.first, !before.isEmpty { before }
