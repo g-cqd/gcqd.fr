@@ -5,23 +5,21 @@ enum PortraitClasses {}
 
 /// Face-centered Display P3 portrait rendered as a progressive `<picture>`
 /// (JXL d=0.5 → AVIF 10-bit q=68 → WebP q=90 → Progressive JPEG q=90, all SSIM >= 0.95).
+/// Both header (`24px`) and `/about` (`76px`/`42px`) share the single `192px` asset so
+/// navigating between `/` and `/about` reuses one immutable cached image with zero extra fetches.
 enum PortraitAvatar {
-    private static let basePath = "/assets/images/avatar"
-    private static let widths = [96, 192, 512]
-    private static let fallbackSrcset = widths.map { "\(basePath)-\($0).jpg \($0)w" }.joined(separator: ", ")
+    private static let basePath = "/assets/images/avatar-192"
     private static let sources: [PictureSource] = [
-        PictureSource(codec: .jxl, basePath: basePath, widths: widths),
-        PictureSource(codec: .avif, basePath: basePath, widths: widths),
-        PictureSource(codec: .webp, basePath: basePath, widths: widths)
+        PictureSource(mimeType: ImageCodec.jxl.rawValue, srcset: "\(basePath).jxl"),
+        PictureSource(mimeType: ImageCodec.avif.rawValue, srcset: "\(basePath).avif"),
+        PictureSource(mimeType: ImageCodec.webp.rawValue, srcset: "\(basePath).webp")
     ]
 
     /// H1 `24px` circular avatar with subtle `1px` hairline for the Home header brand link.
     static func header() -> HTMLInteractiveSafe {
         picture(
             sources: sources,
-            fallbackSrc: "\(basePath)-96.jpg",
-            fallbackSrcset: fallbackSrcset,
-            sizes: "24px",
+            fallbackSrc: "\(basePath).jpg",
             alt: "",
             width: 24,
             height: 24,
@@ -35,9 +33,7 @@ enum PortraitAvatar {
     static func about(ownerName: String) -> HTMLInteractiveSafe {
         picture(
             sources: sources,
-            fallbackSrc: "\(basePath)-192.jpg",
-            fallbackSrcset: fallbackSrcset,
-            sizes: "76px",
+            fallbackSrc: "\(basePath).jpg",
             alt: .verbatim(ownerName),
             width: 76,
             height: 76,
