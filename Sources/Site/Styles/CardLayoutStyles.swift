@@ -19,12 +19,27 @@ enum CardLayoutStyles {
         switcherSheet + layoutModesSheet + LanguagePillStyles.sheet
     }
 
+    private static var activeSwitchStyle: CSSRuleItem {
+        CSSRuleItem.color(.var(ThemeVars.fg))
+            .background(.colorMix(in: .oklab, .var(ThemeVars.fg), 8.5, .transparent))
+            .media(.raw("(prefers-reduced-transparency:reduce)")) {
+                .background(.var(ThemeVars.surface2))
+            }
+    }
+
     private static var switcherSheet: AemiCSS.StyleSheet {
         let railChecked = checkedID("now-rail")
         let gridChecked = checkedID("now-grid")
         let listChecked = checkedID("now-list")
         let head = CSSSelector.class(SiteClasses.railHead)
         let sw = CSSSelector.class(SiteClasses.layoutSwitch)
+        let activeLabels = CSSSelector.list([
+            ((railChecked ~ head) >> sw) >> .attr("for", equals: "now-rail"),
+            ((gridChecked ~ head) >> sw) >> .attr("for", equals: "now-grid"),
+            ((listChecked ~ head) >> sw) >> .attr("for", equals: "now-list")
+        ])
+        let fallbackGridLabel = ((listChecked ~ head) >> sw) >> .attr("for", equals: "now-grid")
+        let hoverBg: CSSColor = .colorMix(in: .oklab, .var(ThemeVars.fg), 6, .transparent)
 
         return AemiCSS.StyleSheet {
             .layer(.overrides) {
@@ -36,61 +51,45 @@ enum CardLayoutStyles {
                         .clipPath(.inset(.percent(50)))
                         .whiteSpace(.nowrap)
                 }
+                // V1: Borderless macOS toolbar icons with subtle squircle active/hover fill
                 .rule(sw) {
-                    .position(.relative)
-                        .display(.inlineGrid)
-                        .gridTemplateColumns(.length(.px(34)), .length(.px(34)), .length(.px(34)))
-                        .padding(.px(3))
-                        .borderRadius(.px(999))
-                        .background(.var(ThemeVars.surface2))
-                        .border(.px(1), .solid, .var(ThemeVars.rule))
+                    .display(.inlineFlex)
+                        .alignItems(.center)
+                        .gap(.px(2))
+                        .margin(.inlineEnd, .px(-6))
                         .media(.print) { .display(.none) }
                         .media(listHiddenQuery) {
-                            .gridTemplateColumns(.length(.px(34)), .length(.px(34)))
-                                .descendant(.attr("for", equals: "now-list")) { .display(.none) }
-                        }
-                        .before {
-                            .content(.string(""))
-                                .position(.absolute)
-                                .inset(.block, .px(3))
-                                .inset(.inlineStart, .px(3))
-                                .width(.px(34))
-                                .borderRadius(.px(999))
-                                .background(.var(ThemeVars.surface))
-                                .custom("box-shadow", "0 1px 3px rgb(0 0 0/.09)")
-                                .custom("transition", "transform 240ms cubic-bezier(.32,.72,0,1)")
-                                .media(.raw("(prefers-reduced-motion:reduce)")) { .custom("transition", "none") }
+                            .descendant(.attr("for", equals: "now-list")) { .display(.none) }
                         }
                         .descendant(.element("label")) {
-                            .position(.relative)
-                                .zIndex(1)
+                            .width(.px(28))
                                 .height(.px(26))
                                 .display(.grid)
                                 .alignItems(.center)
                                 .justifyContent(.center)
+                                .borderRadius(.px(7))
                                 .cursor(.pointer)
-                                .color(.var(ThemeVars.muted))
-                                .transition("color", .ms(180), .ease)
-                                .hover { .color(.var(ThemeVars.fg)) }
+                                .color(.var(ThemeVars.faint))
+                                .custom("transition", "color 140ms ease,background-color 140ms ease")
+                                .supports(.supportsCornerShape(.squircle)) {
+                                    .cornerShape(.superellipse(1.65)).borderRadius(.px(9))
+                                }
+                                .media(.raw("(prefers-reduced-motion:reduce)")) { .custom("transition", "none") }
+                                .media(.raw("(hover:hover) and (pointer:fine)")) {
+                                    .hover { .color(.var(ThemeVars.fg)).background(hoverBg) }
+                                        .media(.raw("(prefers-reduced-transparency:reduce)")) {
+                                            .hover { .background(.var(ThemeVars.surface2)) }
+                                        }
+                                }
                                 .descendant(.class(SiteClasses.sym)) {
                                     .margin(.inlineStart, .zero).height(.px(13))
                                 }
                         }
                 }
-                .rule((railChecked ~ head) >> sw.before, preserved: true) { .custom("transform", "translateX(0%)") }
-                .rule((gridChecked ~ head) >> sw.before, preserved: true) { .custom("transform", "translateX(100%)") }
-                .rule((listChecked ~ head) >> sw.before, preserved: true) {
-                    .custom("transform", "translateX(200%)")
-                        .media(listHiddenQuery) { .custom("transform", "translateX(100%)") }
+                .rule(activeLabels, preserved: true) { activeSwitchStyle }
+                .media(listHiddenQuery) {
+                    .rule(fallbackGridLabel, preserved: true) { activeSwitchStyle }
                 }
-                .rule(
-                    .list([
-                        ((railChecked ~ head) >> sw) >> .attr("for", equals: "now-rail"),
-                        ((gridChecked ~ head) >> sw) >> .attr("for", equals: "now-grid"),
-                        ((listChecked ~ head) >> sw) >> .attr("for", equals: "now-list")
-                    ]),
-                    preserved: true
-                ) { .color(.var(ThemeVars.fg)) }
             }
         }
     }
