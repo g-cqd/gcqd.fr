@@ -21,25 +21,17 @@ struct CVPage: Page {
             HTMLFlow.header(classes: .class(CVClasses.cvHead)) {
                 div {
                     PortraitAvatar.about(ownerName: model.ownerName)
-                    div {
-                        HTMLFlow.h1 { model.ownerName }
-                        HTMLFlow.p(classes: .class(CVClasses.cvTitle)) {
-                            model.role
-                            HTMLPhrasing.span { model.place }
-                        }
+                    HTMLFlow.h1 { model.ownerName }
+                    HTMLFlow.p(classes: .class(CVClasses.cvTitle)) {
+                        model.role
+                        HTMLPhrasing.span { model.place }
                     }
                 }
                 .class(PortraitClasses.cvHero)
                 HTMLFlow.p { model.summary }
                 HTMLFlow.ul(classes: .class(CVClasses.cvContact), .role(.list)) {
                     HTMLListItems.li { HTMLFlow.a(href: "mailto:\(model.email)") { model.email } }
-                    HTMLListItems.li {
-                        ObfuscatedText(
-                            model.phone,
-                            ariaLabel: model.label(.cvContactPhone),
-                            href: model.phoneTelURL
-                        )
-                    }
+                    HTMLListItems.li { HTMLFlow.a(href: model.phoneTelURL) { model.phone } }
                     HTMLListItems.forEach(model.contactLinks) { link in
                         HTMLListItems.li { HTMLFlow.a(href: link.href) { link.label } }
                     }

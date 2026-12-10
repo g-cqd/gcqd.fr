@@ -45,6 +45,18 @@ enum PortraitAvatar {
         )
     }
 
+    private static func squircleBox(size: CSSLength, fallbackRadius: CSSLength, squircleRadius: CSSLength)
+        -> CSSRuleItem
+    {
+        CSSRuleItem.width(size)
+            .height(size)
+            .borderRadius(fallbackRadius)
+            .supports(.supportsCornerShape(.squircle)) {
+                cornerShape(.squircle)
+                borderRadius(squircleRadius)
+            }
+    }
+
     static var styleSheet: AemiCSS.StyleSheet {
         let ring = "0 0 0 1px light-dark(rgb(0 0 0/.11),rgb(255 255 255/.16))"
         let narrow = CSSMediaQuery.screen && .maxWidth(34.rem)
@@ -69,32 +81,27 @@ enum PortraitAvatar {
                     margin(.inlineEnd, 0.5.rem)
                 }
                 Rule(PortraitClasses.cvHero) {
-                    display(.flex)
+                    display(.grid)
+                    gridTemplateColumns(.length(.auto), .minmax(.zero, 1.fr))
+                    gap(.column, 1.15.rem)
+                    gap(.row, 0.25.rem)
                     alignItems(.center)
-                    gap(1.15.rem)
                     margin(.blockEnd, ThemeVars.space4)
                     Media(narrow) {
-                        alignItems(.start)
-                        gap(0.9.rem)
+                        gap(.column, 0.75.rem)
+                        gap(.row, 0.55.rem)
                     }
-                    Descendant(CVClasses.cvTitle) { margin(.blockEnd, .zero) }
+                    Descendant(CVClasses.cvTitle) {
+                        margin(.zero)
+                        Media(narrow) { custom("grid-column", "1 / -1") }
+                    }
                 }
                 Rule(PortraitClasses.avatarAbout) {
-                    width(76.px)
-                    height(76.px)
-                    borderRadius(20.px)
-                    Supports(.supportsCornerShape(.squircle)) {
-                        cornerShape(.squircle)
-                        borderRadius(22.px)
-                    }
+                    custom("grid-row", "1 / 3")
+                    squircleBox(size: 76.px, fallbackRadius: 20.px, squircleRadius: 22.px)
                     Media(narrow) {
-                        width(64.px)
-                        height(64.px)
-                        borderRadius(17.px)
-                        Supports(.supportsCornerShape(.squircle)) {
-                            cornerShape(.squircle)
-                            borderRadius(19.px)
-                        }
+                        custom("grid-row", "1")
+                        squircleBox(size: 42.px, fallbackRadius: 13.px, squircleRadius: 15.px)
                     }
                 }
             }
