@@ -49,7 +49,7 @@ struct GCQDSite: Site {
         context.localizedEntries(basePath: "/projects", section: "pages") {
             ProjectsPage(locale: $0, repos: repos)
         }
-        context.localizedEntries(basePath: "/cv", section: "cv") { CVPage(locale: $0, repos: repos) }
+        context.localizedEntries(basePath: "/about", section: "cv") { CVPage(locale: $0, repos: repos) }
         context.localizedEntries(basePath: "/cv/ats", section: "cv") {
             CVATSPage(model: CVViewModel(locale: $0, repos: repos, ats: true), locale: $0)
         }
@@ -73,9 +73,9 @@ struct GCQDSite: Site {
         let site = SiteContent.shared
         let cacheDir = "\(context.rootDirectory)/.esperluette/pdfs"
         let pdfSpecs: [(route: String, file: String, includePhone: Bool)] = [
-            ("/cv/", "cv.pdf", false),
+            ("/about/", "cv.pdf", false),
             ("/cv/ats/", "cv-ats.pdf", true),
-            ("/fr/cv/", "cv.fr.pdf", false),
+            ("/fr/about/", "cv.fr.pdf", false),
             ("/fr/cv/ats/", "cv-ats.fr.pdf", true)
         ]
 

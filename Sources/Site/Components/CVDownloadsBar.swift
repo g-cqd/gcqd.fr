@@ -6,7 +6,7 @@ struct CVDownloadsBar: View {
 
     var body: some View {
         let isFR = locale.languageCode == "fr"
-        let togglePath = atsMode ? (isFR ? "/fr/cv" : "/cv") : (isFR ? "/fr/cv/ats" : "/cv/ats")
+        let togglePath = atsMode ? (isFR ? "/fr/about" : "/about") : (isFR ? "/fr/cv/ats" : "/cv/ats")
         let suffix = isFR ? ".fr" : ""
         HTMLFlow.p(classes: .class(CVClasses.downloads)) {
             HTMLPhrasing.a(href: togglePath) { Text(atsMode ? .cvDesigned : .cvAts) }

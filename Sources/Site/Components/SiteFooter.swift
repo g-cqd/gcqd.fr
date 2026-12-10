@@ -11,7 +11,7 @@ struct SiteFooter: ScopedView {
     func body(in scope: RenderScope) -> some View {
         let isFR = scope.effectiveLocaleIdentifier.languageCode == "fr"
         let projects = isFR ? "/fr/projects" : "/projects"
-        let about = isFR ? "/fr/cv" : "/cv"
+        let about = isFR ? "/fr/about" : "/about"
 
         return footer {
             div {

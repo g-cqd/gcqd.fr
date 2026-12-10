@@ -1,18 +1,11 @@
 internal import Esperluette
 
 struct CVPage: Page {
-    static let routePath = "/cv"
+    static let routePath = "/about"
     let locale: LocaleIdentifier
     let repos: [String: GitHubRepo]
 
-    var metadata: PageMetadata {
-        SitePageHelpers.personMetadata(
-            title: "CV · \(SiteContent.shared.ownerName)",
-            description: CVContent.shared.summary.text(locale),
-            ogSlug: "cv",
-            locale: locale
-        )
-    }
+    var metadata: PageMetadata { SitePageHelpers.aboutMetadata(locale: locale) }
 
     var body: some View {
         let model = CVViewModel(locale: locale, repos: repos, ats: false)
@@ -26,11 +19,17 @@ struct CVPage: Page {
             SiteHeader()
         } content: {
             HTMLFlow.header(classes: .class(CVClasses.cvHead)) {
-                HTMLFlow.h1 { model.ownerName }
-                HTMLFlow.p(classes: .class(CVClasses.cvTitle)) {
-                    model.role
-                    HTMLPhrasing.span { model.place }
+                div {
+                    PortraitAvatar.about(ownerName: model.ownerName)
+                    div {
+                        HTMLFlow.h1 { model.ownerName }
+                        HTMLFlow.p(classes: .class(CVClasses.cvTitle)) {
+                            model.role
+                            HTMLPhrasing.span { model.place }
+                        }
+                    }
                 }
+                .class(PortraitClasses.cvHero)
                 HTMLFlow.p { model.summary }
                 HTMLFlow.ul(classes: .class(CVClasses.cvContact), .role(.list)) {
                     HTMLListItems.li { HTMLFlow.a(href: "mailto:\(model.email)") { model.email } }
@@ -58,7 +57,7 @@ struct CVPage: Page {
             SiteLedgerSection(id: "interests", title: .localized(.cvSecInterests)) {
                 HTMLFlow.p { model.interests }
             }
-            SiteFooter(alternatePath: model.isFR ? "/cv" : "/fr/cv")
+            SiteFooter(alternatePath: model.isFR ? "/about" : "/fr/about")
         }
     }
 

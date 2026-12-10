@@ -31,7 +31,7 @@ enum SiteAgentDiscovery {
 
                         ## MCP Tools
 
-                        Call `read_page` with `{"path": "/cv"}` or `list_pages` on `https://gcqd.fr/mcp`.
+                        Call `read_page` with `{"path": "/about"}` or `list_pages` on `https://gcqd.fr/mcp`.
                         """
                             + "\n"
                 ),

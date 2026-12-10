@@ -75,6 +75,15 @@ enum SitePageHelpers {
         )
     }
 
+    static func aboutMetadata(locale: LocaleIdentifier) -> PageMetadata {
+        personMetadata(
+            title: "\(L10n.string(.navAbout, locale: locale)) · \(SiteContent.shared.ownerName)",
+            description: CVContent.shared.summary.text(locale),
+            ogSlug: "cv",
+            locale: locale
+        )
+    }
+
     static func personWithCatalogMetadata(
         title: String,
         description: String,

@@ -81,7 +81,7 @@ struct HomePage: Page {
                         HTMLListItems.li { ProjectCard(repo: entry.repo) }
                     }
                     if remainingRepos > 0 {
-                        let cardSubtitle = L10n.string(.githubOtherRepos(remainingRepos), locale: locale)
+                        let githubAria = L10n.string(.githubMoreListAria(Int64(publicRepoCount)), locale: locale)
                         HTMLListItems.li(classes: .class(CardLayoutClasses.cardMoreItem)) {
                             HTMLFlow.a(
                                 href: "https://github.com/g-cqd",
@@ -89,7 +89,7 @@ struct HomePage: Page {
                                     .cssClass(SiteClasses.card),
                                     .cssClass(CardLayoutClasses.cardGhost)
                                 ]),
-                                .aria(.label, .verbatim("GitHub — \(cardSubtitle)"))
+                                .aria(.label, .verbatim(githubAria))
                             ) {
                                 HTMLInteractiveSafe.span(classes: .class(CardLayoutClasses.ghostCardBody)) {
                                     HTMLInteractiveSafe.span(classes: .class(SiteClasses.repo)) {
@@ -105,7 +105,7 @@ struct HomePage: Page {
                                     .ariaHidden(),
                                     .data("markdown", "skip")
                                 ) {
-                                    Text(.githubMoreList(remainingRepos))
+                                    Text(.githubMoreList)
                                     HTMLInteractiveSafe.symbol("arrow.up.right")
                                 }
                             }
@@ -117,10 +117,11 @@ struct HomePage: Page {
             SiteLedgerSection(id: "work", title: .localized(.secWork)) {
                 SitePageHelpers.ledgerList(workRows)
                 HTMLFlow.p(classes: .class(SiteClasses.sectionNote)) {
-                    HTMLPhrasing.a(href: isFR ? "/fr/cv" : "/cv") {
+                    a(href: isFR ? "/fr/about" : "/about") {
                         Text(.actionFullCv)
-                        HTMLInteractiveSafe.symbol("arrow.right")
+                        symbol("arrow.right")
                     }
+                    .ariaLabel(.localized(.actionFullCvAria))
                 }
             }
 
@@ -139,10 +140,11 @@ struct HomePage: Page {
                     }
                 }
                 HTMLFlow.p(classes: .class(SiteClasses.sectionNote)) {
-                    HTMLPhrasing.a(href: "/archive") {
+                    a(href: "/archive") {
                         Text(.actionOlderWriting)
-                        HTMLInteractiveSafe.symbol("arrow.right")
+                        symbol("arrow.right")
                     }
+                    .ariaLabel(.localized(.actionOlderWritingAria(Int64(site.archivedPosts.count))))
                 }
             }
 

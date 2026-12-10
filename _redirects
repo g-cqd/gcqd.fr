@@ -1,4 +1,4 @@
-/about /cv 301
-/fr/about /fr/cv 301
+/cv /about 301
+/fr/cv /fr/about 301
 /apple-resources https://www.icloud.com/iclouddrive/01fuDVBoxDrssEGTyTL_0Ruxg 301
 /security.txt /.well-known/security.txt 200

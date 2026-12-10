@@ -391,13 +391,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Full CV"
+            "value": "More about me"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "CV complet"
+            "value": "En savoir plus"
           }
         }
       }
@@ -407,13 +407,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Older writing"
+            "value": "More writing"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Articles plus anciens"
+            "value": "Plus d’écrits"
           }
         }
       }
@@ -821,39 +821,15 @@
     "github.more_list": {
       "localizations": {
         "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld more on GitHub"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld more on GitHub"
-                }
-              }
-            }
+          "stringUnit": {
+            "state": "translated",
+            "value": "More on GitHub"
           }
         },
         "fr": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld autre sur GitHub"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld autres sur GitHub"
-                }
-              }
-            }
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus sur GitHub"
           }
         }
       }
@@ -1046,6 +1022,102 @@
           "stringUnit": {
             "state": "translated",
             "value": "À propos"
+          }
+        }
+      }
+    },
+    "action.full_cv_aria": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read more about Guillaume Coquard and view full CV"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En savoir plus sur Guillaume Coquard et consulter le CV complet"
+          }
+        }
+      }
+    },
+    "action.older_writing_aria": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Browse %lld archived article in the writing archive"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Browse all %lld archived articles in the writing archive"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Parcourir %lld article dans l’archive des écrits"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Parcourir les %lld articles dans l’archive des écrits"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "github.more_list_aria": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Browse %lld public repository on GitHub"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Browse all %lld public repositories on GitHub"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Parcourir %lld dépôt public sur GitHub"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Parcourir les %lld dépôts publics sur GitHub"
+                }
+              }
+            }
           }
         }
       }

@@ -44,7 +44,7 @@ enum CatalogStyles {
                     textDecoration(.none)
                     transition("border-color", 140.ms, .ease)
                     Supports(.supportsCornerShape(.squircle)) {
-                        cornerShape(.superellipse(1.65))
+                        cornerShape(.squircle)
                         borderRadius(14.px)
                     }
                     Media(fineHoverQuery) {

@@ -53,7 +53,7 @@ enum SiteTheme {
 
     static func squircleRadius(_ radius: CSSLength) -> CSSRuleItem {
         CSSRuleItem.supports(.supportsCornerShape(.squircle)) {
-            .cornerShape(.superellipse(1.65)).borderRadius(radius)
+            .cornerShape(.squircle).borderRadius(radius)
         }
     }
 
@@ -70,7 +70,8 @@ enum SiteTheme {
 
     static var styleSheet: AemiCSS.StyleSheet {
         ThemeStyleSheet.base + homeAndLedger + CardLayoutStyles.sheet + CatalogStyles.sheet + CVStyles.sheet
-            + ArticleStyles.sheet + SiteFooter.styleSheet + hoverTaxonomySheet + TouchPrintStyles.sheet
+            + PortraitAvatar.styleSheet + ArticleStyles.sheet + SiteFooter.styleSheet + hoverTaxonomySheet
+            + TouchPrintStyles.sheet
     }
 
     private static var homeAndLedger: AemiCSS.StyleSheet {
