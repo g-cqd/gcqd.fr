@@ -217,7 +217,7 @@ enum SiteTheme {
                     }
                     .rule(.class(SiteClasses.capsule), preserved: true) {
                         .display(.flex)
-                            .gap(.px(1.5))
+                            .gap(.px(2))
                             .width(.calc(.percent(100) + 2 * (.var(SiteVars.pad) - .var(SiteVars.hug))))
                             .maxWidth(.none)
                             .height(.var(SiteVars.capsule))
