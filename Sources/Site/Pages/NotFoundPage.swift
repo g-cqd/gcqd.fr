@@ -13,13 +13,6 @@ struct NotFoundPage: Page {
         } content: {
             h1("404")
             p("This page could not be found.").class(SiteClasses.lede)
-            p {
-                a(href: "/") {
-                    "Back to home"
-                    symbol("arrow.right")
-                }
-            }
-            .class(SiteClasses.sectionNote)
             SiteFooter(alternatePath: "/fr/")
         }
     }
