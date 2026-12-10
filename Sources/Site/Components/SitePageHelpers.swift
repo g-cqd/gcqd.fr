@@ -75,10 +75,14 @@ enum SitePageHelpers {
         )
     }
 
+    static func localizedPageTitle(_ resource: LocalizedResource, locale: LocaleIdentifier) -> String {
+        "\(L10n.string(resource, locale: locale)) · \(SiteContent.shared.ownerName)"
+    }
+
     static func aboutMetadata(locale: LocaleIdentifier) -> PageMetadata {
         personMetadata(
-            title: "\(L10n.string(.navAbout, locale: locale)) · \(SiteContent.shared.ownerName)",
-            description: CVContent.shared.summary.text(locale),
+            title: localizedPageTitle(.navAbout, locale: locale),
+            description: L10n.string(.metaAboutDescription, locale: locale),
             ogSlug: "cv",
             locale: locale
         )

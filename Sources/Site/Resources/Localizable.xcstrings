@@ -18,6 +18,22 @@
         }
       }
     },
+    "meta.about_description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple-platform software engineer and interface designer — experience, education, skills, open-source Swift work, and CV."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingénieur logiciel et designer d’interface Apple — parcours, formation, compétences, projets open source Swift et CV."
+          }
+        }
+      }
+    },
     "meta.home_description": {
       "localizations": {
         "en": {

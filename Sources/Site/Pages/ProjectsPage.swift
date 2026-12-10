@@ -8,7 +8,7 @@ struct ProjectsPage: Page {
 
     var metadata: PageMetadata {
         SitePageHelpers.personWithCatalogMetadata(
-            title: "\(L10n.string(.navProjects, locale: locale)) · \(SiteContent.shared.ownerName)",
+            title: SitePageHelpers.localizedPageTitle(.navProjects, locale: locale),
             description: L10n.string(.metaProjectsDescription, locale: locale),
             ogSlug: "projects",
             locale: locale,
