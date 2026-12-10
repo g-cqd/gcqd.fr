@@ -36,6 +36,7 @@ struct GCQDSite: Site {
                 repos: SiteContent.loadGitHubSnapshot(root: FileManager.default.currentDirectoryPath)
             )
             $0.agentDiscovery = SiteAgentDiscovery.config(ownerName: site.ownerName)
+            $0.features.optimizeSVGs = true
         }
     }
 
@@ -44,6 +45,9 @@ struct GCQDSite: Site {
         let publicRepoCount = SiteContent.loadGitHubProfile(root: context.rootDirectory)?.publicRepos ?? repos.count
         context.localizedEntries(basePath: "/", section: "pages") {
             HomePage(locale: $0, repos: repos, publicRepoCount: publicRepoCount)
+        }
+        context.localizedEntries(basePath: "/projects", section: "pages") {
+            ProjectsPage(locale: $0, repos: repos)
         }
         context.localizedEntries(basePath: "/cv", section: "cv") { CVPage(locale: $0, repos: repos) }
         context.localizedEntries(basePath: "/cv/ats", section: "cv") {

@@ -34,38 +34,68 @@ enum SiteOpenGraph {
         return full.replacingOccurrences(of: raw, with: formatted)
     }
 
+    private struct PrimaryCardInput {
+        let file: String
+        let eyebrow: String?
+        let title: String
+        let subtitle: String
+        let footer: String
+        let style: OpenGraphCardStyle
+    }
+
     private static func primaryCards(
         brand: OpenGraphBrand,
         ogDir: String,
         weekly: [Int]
     ) -> [OpenGraphCardSpec] {
         let total = weekly.reduce(0, +)
-        let homeCards = [LocaleIdentifier.english, .french]
-            .map { locale in
-                OpenGraphCardSpec(
-                    outputPath: "\(ogDir)/home-\(locale.languageCode).png",
-                    brand: brand,
-                    title: L10n.string(.ogHomeTitle, locale: locale),
-                    subtitle: L10n.string(.ogHomeSubtitle, locale: locale),
-                    footer: L10n.string(.ogHomeFooter, locale: locale),
-                    style: OpenGraphCardStyle(
-                        footerTrailing: formattedCommits(total, locale: locale),
-                        accentSegments: swiftOrange,
-                        activitySeries: weekly
+        let specs: [PrimaryCardInput] =
+            [LocaleIdentifier.english, .french]
+            .flatMap { locale in
+                let lang = locale.languageCode
+                return [
+                    PrimaryCardInput(
+                        file: "home-\(lang).png",
+                        eyebrow: nil,
+                        title: L10n.string(.ogHomeTitle, locale: locale),
+                        subtitle: L10n.string(.ogHomeSubtitle, locale: locale),
+                        footer: L10n.string(.ogHomeFooter, locale: locale),
+                        style: OpenGraphCardStyle(
+                            footerTrailing: formattedCommits(total, locale: locale),
+                            accentSegments: swiftOrange,
+                            activitySeries: weekly
+                        )
+                    ),
+                    PrimaryCardInput(
+                        file: "projects-\(lang).png",
+                        eyebrow: L10n.string(.navProjects, locale: locale),
+                        title: L10n.string(.navProjects, locale: locale),
+                        subtitle: L10n.string(.ogProjectsSubtitle, locale: locale),
+                        footer: "gcqd.fr\(lang == "fr" ? "/fr" : "")/projects",
+                        style: OpenGraphCardStyle(accentSegments: swiftOrange)
                     )
+                ]
+            } + [
+                PrimaryCardInput(
+                    file: "archive.png",
+                    eyebrow: L10n.string(.secWriting, locale: .english),
+                    title: L10n.string(.navArchive, locale: .english),
+                    subtitle: L10n.string(.ogArchiveSubtitle, locale: .english),
+                    footer: "gcqd.fr/archive",
+                    style: OpenGraphCardStyle(accentSegments: swiftOrange)
                 )
-            }
-        return homeCards + [
+            ]
+        return specs.map { spec in
             OpenGraphCardSpec(
-                outputPath: "\(ogDir)/archive.png",
+                outputPath: "\(ogDir)/\(spec.file)",
                 brand: brand,
-                eyebrow: L10n.string(.secWriting, locale: .english),
-                title: L10n.string(.navArchive, locale: .english),
-                subtitle: L10n.string(.ogArchiveSubtitle, locale: .english),
-                footer: "gcqd.fr/archive",
-                accentSegments: swiftOrange
+                eyebrow: spec.eyebrow,
+                title: spec.title,
+                subtitle: spec.subtitle,
+                footer: spec.footer,
+                style: spec.style
             )
-        ]
+        }
     }
 
     private static func cvCards(brand: OpenGraphBrand, ogDir: String) -> [OpenGraphCardSpec] {

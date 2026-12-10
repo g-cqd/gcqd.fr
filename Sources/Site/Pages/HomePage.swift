@@ -7,21 +7,12 @@ struct HomePage: Page {
     let publicRepoCount: Int
 
     var metadata: PageMetadata {
-        let base = SitePageHelpers.personMetadata(
+        SitePageHelpers.personWithCatalogMetadata(
             title: SiteContent.shared.ownerName,
             description: L10n.string(.metaHomeDescription, locale: locale),
             ogSlug: "home",
-            locale: locale
-        )
-        var ld = base.jsonLD
-        if let catalogLD = ProjectCatalogExports.catalogJSONLD(repos: repos) {
-            ld.append(catalogLD)
-        }
-        return PageMetadata(
-            title: base.title,
-            description: base.description,
-            openGraphImage: base.openGraphImage,
-            jsonLD: ld
+            locale: locale,
+            repos: repos
         )
     }
 
@@ -60,24 +51,11 @@ struct HomePage: Page {
             HTMLFlow.p(classes: .class(SiteClasses.lede)) { Text(.bioMain) }
 
             HTMLFlow.section(classes: .class(SiteClasses.railWrap), .aria(.labelledby, "now")) {
-                HTMLFlow.forEach(Self.layoutModes) { mode in
-                    if mode.isDefault {
-                        HTMLFlow.input(
-                            .type("radio"),
-                            .custom("name", "now-layout"),
-                            .id(mode.id),
-                            .custom("checked"),
-                            .data("markdown", "skip")
-                        )
-                    } else {
-                        HTMLFlow.input(
-                            .type("radio"),
-                            .custom("name", "now-layout"),
-                            .id(mode.id),
-                            .data("markdown", "skip")
-                        )
-                    }
-                }
+                SitePageHelpers.radioInputs(
+                    name: "now-layout",
+                    ids: Self.layoutModes.map(\.id),
+                    defaultID: "now-rail"
+                )
                 HTMLFlow.div(classes: .class(SiteClasses.railHead)) {
                     HTMLFlow.h2(id: "now") { Text(.secNow) }
                     HTMLFlow.div(

@@ -100,7 +100,7 @@
       "JavaScript": 11879,
       "Python": 49923,
       "Shell": 38926,
-      "Swift": 3071815
+      "Swift": 3099516
     },
     "license": "MIT",
     "name": "Aemi",
@@ -586,16 +586,16 @@
       "Erlang": 13439,
       "Go": 27052,
       "JavaScript": 9590,
-      "Python": 100428,
+      "Python": 100606,
       "Rust": 10656,
       "Shell": 149294,
-      "Swift": 7594067,
+      "Swift": 7603417,
       "TypeScript": 1771
     },
     "license": "MIT",
     "name": "AemiHTTP",
     "owner": "g-cqd",
-    "pushed": "2026-12-10T00:33:07Z",
+    "pushed": "2026-12-10T09:41:18Z",
     "release": "v0.1.0",
     "stars": 1,
     "topics": [
@@ -1656,16 +1656,16 @@
     "description": "Swift 6, SwiftUI-like static site generator built on the Aemi package family",
     "homepage": null,
     "languages": {
-      "C": 54183,
+      "C": 62193,
       "JavaScript": 30352,
       "Python": 35523,
       "Shell": 2162,
-      "Swift": 872797
+      "Swift": 925873
     },
     "license": "MIT",
     "name": "Esperluette",
     "owner": "g-cqd",
-    "pushed": "2026-12-10T08:19:46Z",
+    "pushed": "2026-12-10T09:37:23Z",
     "release": null,
     "stars": 0,
     "topics": [],

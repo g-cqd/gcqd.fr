@@ -873,6 +873,182 @@
           }
         }
       }
+    },
+    "nav.projects": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Projects"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Projets"
+          }
+        }
+      }
+    },
+    "meta.projects_description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All public open-source repositories on GitHub and live developer services by Guillaume Coquard, including apple-docs.everest.mt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tous les dépôts open source publics sur GitHub et services en ligne de Guillaume Coquard, dont apple-docs.everest.mt."
+          }
+        }
+      }
+    },
+    "projects.lede": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Public repositories on GitHub and live developer services."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dépôts publics sur GitHub et services en ligne pour développeurs."
+          }
+        }
+      }
+    },
+    "projects.live_service": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live service"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Service en ligne"
+          }
+        }
+      }
+    },
+    "projects.app_studio": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App studio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Studio d’apps"
+          }
+        }
+      }
+    },
+    "projects.apple_docs_desc": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Public searchable mirror, REST API & MCP server for Apple developer documentation, SF Symbols & WWDC."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miroir public consultable, API REST et serveur MCP pour la documentation Apple, SF Symbols et WWDC."
+          }
+        }
+      }
+    },
+    "projects.aemi_studio_desc": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Independent Apple-platform app studio crafting Cami, Nad, Stations, Pasitea & Bilbary."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Studio indépendant d’apps Apple à l’origine de Cami, Nad, Stations, Pasitea et Bilbary."
+          }
+        }
+      }
+    },
+    "projects.filter_all": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tous"
+          }
+        }
+      }
+    },
+    "projects.filter_other": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autres"
+          }
+        }
+      }
+    },
+    "projects.filter_label": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filter repositories by language"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtrer les dépôts par langage"
+          }
+        }
+      }
+    },
+    "og.projects_subtitle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open-source Swift tools, packages, and live developer services."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outils Swift open source, packages et services en ligne."
+          }
+        }
+      }
     }
   }
 }

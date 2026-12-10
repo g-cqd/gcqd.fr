@@ -19,6 +19,29 @@ enum CardLayoutStyles {
     private static var listFitQuery: CSSMediaQuery { .screen && .minWidth(38.01.rem) }
     private static var listHiddenQuery: CSSMediaQuery { .screen && .maxWidth(38.rem) }
 
+    static var hiddenRadioRule: CSSRuleItem {
+        CSSRuleItem.position(.absolute)
+            .width(1.px)
+            .height(1.px)
+            .overflow(.hidden)
+            .clipPath(.inset(50.pct))
+            .whiteSpace(.nowrap)
+    }
+
+    static var repoLedgerGridRule: CSSRuleItem {
+        CSSRuleItem.display(.grid)
+            .gridTemplateColumns(
+                .length(7.5.rem + ThemeVars.space5 - ThemeVars.space3),
+                .minmax(.zero, 1.fr),
+                .length(.auto),
+                .length(42.px)
+            )
+            .alignItems(.baseline)
+            .gap(.column, .var(ThemeVars.space3))
+            .padding(0.42.rem, 0.55.rem)
+            .margin(.inline, -0.55.rem)
+    }
+
     static var sheet: AemiCSS.StyleSheet {
         switcherSheet + layoutModesSheet + LanguagePillStyles.sheet
     }
@@ -47,14 +70,7 @@ enum CardLayoutStyles {
 
         return StyleSheet {
             Layer(.overrides) {
-                Rule(.class(SiteClasses.railWrap) > .element("input")) {
-                    position(.absolute)
-                    width(1.px)
-                    height(1.px)
-                    overflow(.hidden)
-                    clipPath(.inset(50.pct))
-                    whiteSpace(.nowrap)
-                }
+                Rule(.class(SiteClasses.railWrap) > .element("input")) { hiddenRadioRule }
                 // V1: Borderless macOS toolbar icons with subtle squircle active/hover fill
                 Rule(sw) {
                     display(.inlineFlex)
@@ -195,18 +211,8 @@ enum CardLayoutStyles {
                     }
                     Rule(listMask >> card, preserved: true) {
                         ThemeStyleSheet.squircleRowHighlight
+                        repoLedgerGridRule
                         minHeight(.auto)
-                        display(.grid)
-                        gridTemplateColumns(
-                            .length(7.5.rem + ThemeVars.space5 - ThemeVars.space3),
-                            .minmax(.zero, 1.fr),
-                            .length(.auto),
-                            .length(42.px)
-                        )
-                        alignItems(.baseline)
-                        gap(.column, ThemeVars.space3)
-                        padding(0.42.rem, 0.55.rem)
-                        margin(.inline, -0.55.rem)
                         borderNone()
                         background(.transparent)
                     }

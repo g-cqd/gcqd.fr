@@ -121,7 +121,9 @@ struct SiteContent: Decodable, Sendable {
 
     static let shared: SiteContent = loadResource("site")
     static let featuredRepoLimit = 8
-    private static let excludedRepoNames: Set<String> = ["gcqd.fr", "g-cqd"]
+    private static let excludedRepoNames: Set<String> = [
+        "gcqd.fr", "g-cqd", "aemiswift", "aemiutilities", "aemiui", "aemiglass"
+    ]
 
     static func loadResource<T: Decodable>(_ name: String) -> T {
         guard
@@ -155,7 +157,7 @@ struct SiteContent: Decodable, Sendable {
         let candidates = repos.compactMap { key, repo -> (key: String, repo: GitHubRepo, pushedDate: Date)? in
             guard
                 repo.owner == "g-cqd",
-                !excludedRepoNames.contains(repo.name),
+                !excludedRepoNames.contains(repo.name.lowercased()),
                 !repo.description.isEmpty,
                 !repo.description.hasPrefix("Read-only compatibility mirror"),
                 let date = parseISO8601(repo.pushed)

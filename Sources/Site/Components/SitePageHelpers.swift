@@ -75,6 +75,36 @@ enum SitePageHelpers {
         )
     }
 
+    static func personWithCatalogMetadata(
+        title: String,
+        description: String,
+        ogSlug: String,
+        locale: LocaleIdentifier,
+        repos: [String: GitHubRepo]
+    ) -> PageMetadata {
+        let base = personMetadata(title: title, description: description, ogSlug: ogSlug, locale: locale)
+        var ld = base.jsonLD
+        if let catalogLD = ProjectCatalogExports.catalogJSONLD(repos: repos) {
+            ld.append(catalogLD)
+        }
+        return PageMetadata(
+            title: base.title,
+            description: base.description,
+            openGraphImage: base.openGraphImage,
+            jsonLD: ld
+        )
+    }
+
+    static func radioInputs(name: String, ids: [String], defaultID: String) -> HTMLFlow {
+        HTMLFlow(
+            ids.map { id in
+                var attrs: [HTMLAttribute] = [.type("radio"), .custom("name", name), .id(id), .data("markdown", "skip")]
+                if id == defaultID { attrs.append(.custom("checked")) }
+                return .element(tag: "input", isVoid: true, isAnchor: false, attributes: attrs, children: [])
+            }
+        )
+    }
+
     static func ledgerListSection(id: String, title: HTMLTextValue, rows: [LedgerRowItem]) -> SiteLedgerSection {
         SiteLedgerSection(id: id, title: title) {
             ledgerList(rows)

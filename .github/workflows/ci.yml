@@ -90,6 +90,8 @@ jobs:
         run: |
           test -f dist/index.html
           test -f dist/fr/index.html
+          test -f dist/projects/index.html
+          test -f dist/fr/projects/index.html
           test -f dist/cv/index.html
           test -f dist/fr/cv/index.html
           test -f dist/cv/ats/index.html
@@ -178,6 +180,8 @@ jobs:
               "urlList": [
                 "https://gcqd.fr/",
                 "https://gcqd.fr/fr/",
+                "https://gcqd.fr/projects/",
+                "https://gcqd.fr/fr/projects/",
                 "https://gcqd.fr/cv/",
                 "https://gcqd.fr/fr/cv/",
                 "https://gcqd.fr/archive/",
