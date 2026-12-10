@@ -22,6 +22,9 @@ struct GitHubRepo: Decodable, Sendable, Hashable {
     let owner: String
     let name: String
     let description: String
+    let homepage: String?
+    let topics: [String]?
+    let license: String?
     let release: String?
     let pushed: String
     let stars: Int?
@@ -29,8 +32,40 @@ struct GitHubRepo: Decodable, Sendable, Hashable {
     let languages: [String: Int]
 
     enum CodingKeys: String, CodingKey {
-        case owner, name, description, release, pushed, stars, languages
+        case owner, name, description, homepage, topics, license, release, pushed, stars, languages
         case weekly = "weekly_commits"
+    }
+
+    init(
+        owner: String,
+        name: String,
+        description: String,
+        homepage: String? = nil,
+        topics: [String]? = nil,
+        license: String? = nil,
+        release: String?,
+        pushed: String,
+        stars: Int?,
+        weekly: [Int]?,
+        languages: [String: Int]
+    ) {
+        self.owner = owner
+        self.name = name
+        self.description = description
+        self.homepage = homepage
+        self.topics = topics
+        self.license = license
+        self.release = release
+        self.pushed = pushed
+        self.stars = stars
+        self.weekly = weekly
+        self.languages = languages
+    }
+
+    var githubURL: String { "https://github.com/\(owner)/\(name)" }
+
+    var primaryLanguage: String? {
+        languages.max(by: { $0.value < $1.value })?.key
     }
 }
 
@@ -114,13 +149,9 @@ struct SiteContent: Decodable, Sendable {
         return try? JSONDecoder().decode(GitHubProfile.self, from: data)
     }
 
-    /// Deterministically ranks `g-cqd` public repositories by recency × stars × recent activity
-    /// relative to the newest push in the snapshot, returning the top `limit` (default 8) for both
-    /// Home's "Working on" section (filling a 3×3 grid with the 9th GitHub CTA slot) and CV's "Open source".
-    static func curatedRepos(
-        from repos: [String: GitHubRepo],
-        limit: Int = featuredRepoLimit
-    ) -> [(key: String, repo: GitHubRepo)] {
+    /// Deterministically ranks all eligible `g-cqd` public repositories by recency × stars × recent activity
+    /// relative to the newest push in the snapshot.
+    static func rankedRepos(from repos: [String: GitHubRepo]) -> [(key: String, repo: GitHubRepo)] {
         let candidates = repos.compactMap { key, repo -> (key: String, repo: GitHubRepo, pushedDate: Date)? in
             guard
                 repo.owner == "g-cqd",
@@ -154,8 +185,15 @@ struct SiteContent: Decodable, Sendable {
                 }
                 return lhs.repo.name < rhs.repo.name
             }
-            .prefix(limit)
             .map { (key: $0.key, repo: $0.repo) }
+    }
+
+    /// Returns the top `limit` (default 8) ranked repositories for Home's "Working on" and CV's "Open source".
+    static func curatedRepos(
+        from repos: [String: GitHubRepo],
+        limit: Int = featuredRepoLimit
+    ) -> [(key: String, repo: GitHubRepo)] {
+        Array(rankedRepos(from: repos).prefix(limit))
     }
 
     private static func parseISO8601(_ value: String) -> Date? {
@@ -176,7 +214,8 @@ struct SiteContent: Decodable, Sendable {
                 "https://www.linkedin.com/in/gcqd",
                 "https://bsky.app/profile/gcqd.fr",
                 "https://mastodon.social/@gcqd",
-                "https://aemi.studio"
+                "https://aemi.studio",
+                "https://apple-docs.everest.mt"
             ]
         )
     }

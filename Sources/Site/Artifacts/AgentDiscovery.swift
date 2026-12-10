@@ -66,8 +66,33 @@ enum SiteAgentDiscovery {
             ]
             $0.llmsQueries = [
                 "get a summary of \(ownerName)'s background and links to every page",
-                "find Markdown versions of the CV and archived articles on gcqd.fr"
+                "find Markdown versions of the CV, Apple Docs mirror, and open-source projects on gcqd.fr"
             ]
+            $0.extraCatalogEntries = appleDocsCatalogEntries
         }
+    }
+
+    private static var appleDocsCatalogEntries: [AgentCatalogLink] {
+        [
+            AgentCatalogLink(
+                identifier: "urn:air:apple-docs.everest.mt:mcp",
+                displayName: "Apple Developer Documentation MCP Server",
+                mediaType: "application/vnd.mcp.server-card+json",
+                url: "https://apple-docs.everest.mt/.well-known/mcp/server-card.json",
+                representativeQueries: [
+                    "search Apple developer documentation for SwiftUI, UIKit, Metal, and Foundation",
+                    "look up SF Symbols and WWDC transcripts"
+                ]
+            ),
+            AgentCatalogLink(
+                identifier: "urn:air:apple-docs.everest.mt:llms",
+                displayName: "Apple Developer Documentation llms.txt",
+                mediaType: "text/markdown",
+                url: "https://apple-docs.everest.mt/llms.txt",
+                representativeQueries: [
+                    "browse the public Apple Developer Documentation mirror at apple-docs.everest.mt"
+                ]
+            )
+        ]
     }
 }

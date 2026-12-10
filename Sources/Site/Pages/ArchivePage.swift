@@ -15,7 +15,9 @@ struct ArchivePage: Page {
         let site = SiteContent.shared
         let byYear = Dictionary(grouping: site.archivedPosts) { String($0.date.prefix(4)) }
         let years = ["2024", "2022", "2021", "2019", "2018"]
-        let artifactRows = site.artifacts.map { LedgerRowItem(href: $0.url, label: $0.name, meta: $0.years) }
+        let artifactRows = site.artifacts.map {
+            LedgerRowItem(href: $0.url, label: $0.name, meta: DateDuration.resolveOngoingRange($0.years))
+        }
 
         SiteShell {
             SiteHeader(alternatePath: "/fr/")

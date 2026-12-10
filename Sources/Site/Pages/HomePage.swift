@@ -7,11 +7,21 @@ struct HomePage: Page {
     let publicRepoCount: Int
 
     var metadata: PageMetadata {
-        SitePageHelpers.personMetadata(
+        let base = SitePageHelpers.personMetadata(
             title: SiteContent.shared.ownerName,
             description: L10n.string(.metaHomeDescription, locale: locale),
             ogSlug: "home",
             locale: locale
+        )
+        var ld = base.jsonLD
+        if let catalogLD = ProjectCatalogExports.catalogJSONLD(repos: repos) {
+            ld.append(catalogLD)
+        }
+        return PageMetadata(
+            title: base.title,
+            description: base.description,
+            openGraphImage: base.openGraphImage,
+            jsonLD: ld
         )
     }
 

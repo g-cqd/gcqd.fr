@@ -24,9 +24,17 @@ struct CVEducation: Decodable, Sendable, Hashable {
 
 struct CVNamedItem: Decodable, Sendable, Hashable {
     let name: String
-    let when: LocalizedPair
+    let when: LocalizedPair?
+    let start: String?
     let detail: LocalizedPair
     let url: String?
+
+    func formattedWhen(locale: LocaleIdentifier, ats: Bool) -> String {
+        if let start {
+            return DateDuration.formatSince(start, locale: locale, ats: ats)
+        }
+        return when?.text(locale) ?? ""
+    }
 }
 
 struct CVKeyValue: Decodable, Sendable, Hashable {
@@ -50,10 +58,23 @@ struct CVContent: Decodable, Sendable {
 
     static func formatSpan(_ start: String, _ end: String?, locale: LocaleIdentifier, ats: Bool) -> String {
         if ats {
-            return "\(start) - \(end ?? L10n.string(.datePresentAts, locale: locale))"
+            guard let end else {
+                let present = L10n.string(.datePresentAts, locale: locale)
+                if let dur = DateDuration.elapsed(since: start, locale: locale) {
+                    return "\(start) - \(present) (\(dur))"
+                }
+                return "\(start) - \(present)"
+            }
+            return "\(start) - \(end)"
         }
         let s = String(start.prefix(4))
-        guard let end else { return "\(s) – \(L10n.string(.datePresent, locale: locale))" }
+        guard let end else {
+            let base = "\(s) – \(L10n.string(.datePresent, locale: locale))"
+            if let dur = DateDuration.elapsed(since: start, locale: locale) {
+                return "\(base)\(Typography.separator(ats: false))\(dur)"
+            }
+            return base
+        }
         let e = String(end.prefix(4))
         return s == e ? s : "\(s)–\(e)"
     }

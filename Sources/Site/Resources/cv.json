@@ -360,11 +360,8 @@
         "en": "Vice-President, President, then Honorary President; organised the Nuit de l’Info",
         "fr": "vice-président, président, puis président d’honneur ; organisation de la Nuit de l’Info"
       },
-      "when": {
-        "en": "Since 2019",
-        "fr": "Depuis 2019"
-      },
-      "url": "https://asso.info-evry.fr"
+      "url": "https://asso.info-evry.fr",
+      "start": "2019"
     },
     {
       "name": "Apple Developer Academy",

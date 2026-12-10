@@ -28,9 +28,13 @@ struct GCQDSite: Site {
             $0.hosting = .cloudflarePages
             $0.additionalKnownPaths = [
                 "/assets/images/attached/18/11/29/wordlite_opt.png",
-                "/cv.pdf", "/cv.fr.pdf", "/cv-ats.pdf", "/cv-ats.fr.pdf"
+                "/cv.pdf", "/cv.fr.pdf", "/cv-ats.pdf", "/cv-ats.fr.pdf",
+                "/api/projects.json", "/\(ProjectCatalogExports.indexNowKey).txt"
             ]
             $0.additionalSitemapEntries = cvArtifacts
+            $0.additionalLLMsSections = ProjectCatalogExports.llmsSections(
+                repos: SiteContent.loadGitHubSnapshot(root: FileManager.default.currentDirectoryPath)
+            )
             $0.agentDiscovery = SiteAgentDiscovery.config(ownerName: site.ownerName)
         }
     }
@@ -78,6 +82,7 @@ struct GCQDSite: Site {
         SiteArtifact.mergeDirectory(source: ".well-known", destination: ".well-known")
         SiteArtifact.custom { ctx in
             try CVExports.write(to: ctx.outputDirectory, repos: repos)
+            try ProjectCatalogExports.writeArtifacts(repos: repos, outputDirectory: ctx.outputDirectory)
         }
         SiteArtifact.openGraph(SiteOpenGraph.cards(in: context, repos: repos))
         SiteArtifact.cachedPDFs(cacheDirectory: ".esperluette/pdfs") { base in

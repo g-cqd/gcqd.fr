@@ -103,13 +103,20 @@ struct CVViewModel: Sendable {
                     languagePills: ats ? [] : langs
                 )
             }
-        awards = cv.awards.map {
-            CVLabeledRow(label: $0.name, url: $0.url, detail: $0.detail.text(locale), trailing: $0.when.text(locale))
-        }
-        involvement = cv.involvement.map {
-            CVLabeledRow(label: $0.name, url: $0.url, detail: $0.detail.text(locale), trailing: $0.when.text(locale))
-        }
+        awards = Self.namedRows(cv.awards, locale: locale, ats: ats)
+        involvement = Self.namedRows(cv.involvement, locale: locale, ats: ats)
         languages = cv.languages.map { CVLabeledRow(label: $0.key.text(locale), detail: $0.value.text(locale)) }
+    }
+
+    private static func namedRows(_ items: [CVNamedItem], locale: LocaleIdentifier, ats: Bool) -> [CVLabeledRow] {
+        items.map {
+            CVLabeledRow(
+                label: $0.name,
+                url: $0.url,
+                detail: $0.detail.text(locale),
+                trailing: $0.formattedWhen(locale: locale, ats: ats)
+            )
+        }
     }
 
     func label(_ resource: LocalizedResource) -> String { L10n.string(resource, locale: locale) }

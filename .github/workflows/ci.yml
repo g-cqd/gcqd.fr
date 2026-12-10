@@ -5,6 +5,9 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -22,14 +25,44 @@ jobs:
       contents: read
       actions: write
 
+  refresh:
+    name: Refresh GitHub snapshot
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Fetch GitHub repositories and profile
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 Scripts/refresh-github.py
+
+      - name: Commit updated snapshot if changed
+        run: |
+          if ! git diff --quiet _data/github.json _data/github-profile.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add _data/github.json _data/github-profile.json
+            git commit -m "chore(data): refresh GitHub repository snapshot"
+            git push
+          fi
+
   build:
     name: Build & verify
+    needs: [refresh]
+    if: always() && (needs.refresh.result == 'success' || needs.refresh.result == 'skipped')
     runs-on: ubuntu-latest
     container:
       image: swift:6.4.1-noble
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || 'main' }}
 
       - name: Install OpenGraph rasterizer & Inter/Inter Display fonts
         run: |
@@ -69,6 +102,8 @@ jobs:
           test -f dist/cv.fr.txt
           test -f dist/cv.json
           test -f dist/cv.fr.json
+          test -f dist/api/projects.json
+          test -f dist/e7a9c4b2f8d14a609c3b7e2f5a1d8c04.txt
           test -f dist/archive/index.html
           test -f dist/19/basics/index.html
           test -f dist/19/learn-to-code/index.html
@@ -106,7 +141,7 @@ jobs:
   deploy:
     name: Deploy to Cloudflare Pages
     needs: [quality, build]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.CF_PAGES_ENABLED == 'true'
+    if: (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && vars.CF_PAGES_ENABLED == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Download built site
@@ -130,3 +165,23 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist --project-name=gcqd-fr --branch=main
+
+      - name: Notify IndexNow
+        continue-on-error: true
+        run: |
+          curl -fsS -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d '{
+              "host": "gcqd.fr",
+              "key": "e7a9c4b2f8d14a609c3b7e2f5a1d8c04",
+              "keyLocation": "https://gcqd.fr/e7a9c4b2f8d14a609c3b7e2f5a1d8c04.txt",
+              "urlList": [
+                "https://gcqd.fr/",
+                "https://gcqd.fr/fr/",
+                "https://gcqd.fr/cv/",
+                "https://gcqd.fr/fr/cv/",
+                "https://gcqd.fr/archive/",
+                "https://gcqd.fr/llms.txt",
+                "https://gcqd.fr/api/projects.json"
+              ]
+            }'

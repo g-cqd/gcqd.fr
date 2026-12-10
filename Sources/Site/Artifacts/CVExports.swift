@@ -72,19 +72,17 @@ enum CVExports {
             }
         appendSection(heading(.cvSecOss), items: ossLines, to: &lines)
 
-        appendSection(
-            heading(.cvSecAwards),
-            items: formatBullets(cv.awards) { "\($0.name) (\($0.when.text(locale))): \($0.detail.text(locale))" },
-            to: &lines
-        )
-        appendSection(
-            heading(.cvSecInvolvement),
-            items: formatBullets(cv.involvement) { "\($0.name) (\($0.when.text(locale))): \($0.detail.text(locale))" },
-            to: &lines
-        )
+        appendSection(heading(.cvSecAwards), items: formatNamedBullets(cv.awards, locale: locale), to: &lines)
+        appendSection(heading(.cvSecInvolvement), items: formatNamedBullets(cv.involvement, locale: locale), to: &lines)
         appendSection(heading(.cvSecLanguages), items: formatKV(cv.languages, locale: locale), to: &lines)
         appendSection(heading(.cvSecInterests), items: [cv.interests.text(locale)], to: &lines)
         return lines.joined(separator: "\n") + "\n"
+    }
+
+    private static func formatNamedBullets(_ items: [CVNamedItem], locale: LocaleIdentifier) -> [String] {
+        formatBullets(items) {
+            "\($0.name) (\($0.formattedWhen(locale: locale, ats: true))): \($0.detail.text(locale))"
+        }
     }
 
     private static func splitCSV(_ text: String) -> [String] {
@@ -143,14 +141,18 @@ enum CVExports {
                     )
                 },
             awards: cv.awards.map {
-                .init(title: $0.name, date: $0.when.text(locale), summary: $0.detail.text(locale))
+                .init(
+                    title: $0.name,
+                    date: $0.formattedWhen(locale: locale, ats: true),
+                    summary: $0.detail.text(locale)
+                )
             },
             volunteer: cv.involvement.map {
                 .init(
                     organization: $0.name,
                     position: $0.detail.text(locale),
                     url: $0.url,
-                    summary: $0.when.text(locale)
+                    summary: $0.formattedWhen(locale: locale, ats: true)
                 )
             },
             languages: cv.languages.map { .init(language: $0.key.text(locale), fluency: $0.value.text(locale)) },

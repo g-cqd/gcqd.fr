@@ -1,6 +1,7 @@
 import AemiCSS
 import AemiCSSLinter
 import Esperluette
+import Foundation
 import Testing
 
 @testable import Site
@@ -73,5 +74,22 @@ struct SiteTests {
         ]
         let ranked = SiteContent.curatedRepos(from: sample, limit: 8)
         #expect(ranked.map(\.repo.name) == ["StarredActive", "HighMomentum", "Stale"])
+    }
+
+    @Test("DateDuration computes dynamic ongoing durations and open-ended ranges in EN and FR")
+    func ongoingDateDurations() throws {
+        var comps = DateComponents()
+        comps.calendar = Calendar(identifier: .gregorian)
+        comps.timeZone = TimeZone(secondsFromGMT: 0)
+        comps.year = 2026
+        comps.month = 12
+        comps.day = 10
+        let ref = try #require(comps.date)
+
+        #expect(DateDuration.elapsed(since: "2025-01", locale: .english, now: ref) == "1 yr 11 mos")
+        #expect(DateDuration.elapsed(since: "2025-01", locale: .french, now: ref) == "1 an 11 mois")
+        #expect(DateDuration.formatSince("2019", locale: .english, ats: true, now: ref) == "Since 2019 (7 yrs)")
+        #expect(DateDuration.formatSince("2019", locale: .french, ats: true, now: ref) == "Depuis 2019 (7 ans)")
+        #expect(DateDuration.resolveOngoingRange("2022–", now: ref) == "2022–2026")
     }
 }
