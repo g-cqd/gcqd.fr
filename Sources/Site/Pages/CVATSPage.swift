@@ -1,20 +1,26 @@
 internal import Esperluette
 
+@Page("ats", parent: CVPage.self, section: .custom("cv"))
 struct CVATSPage: Page {
-    static let routePath = "/cv/ats"
-    let model: CVViewModel
-    let locale: LocaleIdentifier
+    @Environment(\.localeIdentifier) private var locale
+    let repos: [String: GitHubRepo]
+
+    private var model: CVViewModel {
+        CVViewModel(locale: locale, repos: repos, ats: true)
+    }
 
     var metadata: PageMetadata {
-        PageMetadata(
-            title: "CV (ATS) · \(model.ownerName)",
-            description: model.summary,
-            openGraphImage: "https://gcqd.fr/assets/og/cv-ats-\(model.isFR ? "fr" : "en").png",
+        let current = model
+        return PageMetadata(
+            title: "CV (ATS) · \(current.ownerName)",
+            description: current.summary,
+            openGraphImage: "https://gcqd.fr/assets/og/cv-ats-\(current.isFR ? "fr" : "en").png",
             jsonLD: [JSONLDEncoder.encode(SiteContent.shared.personEntity(locale: locale))]
         )
     }
 
     var body: some View {
+        let model = self.model
         SiteShell {
             SiteHeader()
         } content: {

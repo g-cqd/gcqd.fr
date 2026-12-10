@@ -90,7 +90,7 @@ struct ArtifactItem: Decodable, Sendable, Hashable {
     let url: String
 }
 
-struct ArchivedPostMeta: Decodable, Sendable, Hashable {
+struct ArchivedPostMeta: Decodable, SiteRoute {
     let file: String
     let date: String
     let displayDate: String?
@@ -100,6 +100,7 @@ struct ArchivedPostMeta: Decodable, Sendable, Hashable {
     let thumbnailSVG: String?
     let locale: String
 
+    var isLocalized: Bool { false }
     var localeIdentifier: LocaleIdentifier { LocaleIdentifier(locale) }
 
     var ogSlug: String {

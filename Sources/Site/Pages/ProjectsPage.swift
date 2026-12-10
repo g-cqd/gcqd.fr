@@ -1,9 +1,9 @@
 internal import Esperluette
 internal import Foundation
 
+@Page("/projects")
 struct ProjectsPage: Page {
-    static let routePath = "/projects"
-    let locale: LocaleIdentifier
+    @Environment(\.localeIdentifier) private var locale
     let repos: [String: GitHubRepo]
 
     var metadata: PageMetadata {
@@ -23,7 +23,6 @@ struct ProjectsPage: Page {
     }
 
     var body: some View {
-        let isFR = locale.languageCode == "fr"
         let ranked = SiteContent.rankedRepos(from: repos)
         let filters = Self.filterOptions(for: ranked, locale: locale)
 
@@ -92,7 +91,7 @@ struct ProjectsPage: Page {
             }
             .class(CatalogClasses.catalogWrap)
             .ariaLabelledBy("catalog-all")
-            SiteFooter(alternatePath: isFR ? "/projects" : "/fr/projects")
+            SiteFooter()
         }
     }
 

@@ -1,6 +1,6 @@
 internal import Esperluette
 
-@Page("/archive", localized: false, section: "archive")
+@Page("/archive", localized: false, section: .archive)
 struct ArchivePage: Page {
     var metadata: PageMetadata {
         PageMetadata(
@@ -37,7 +37,7 @@ struct ArchivePage: Page {
                 }
             }
             SitePageHelpers.ledgerListSection(id: "artifacts", title: "Artifacts", rows: artifactRows)
-            SiteFooter(alternatePath: "/fr/")
+            SiteFooter()
         }
     }
 }

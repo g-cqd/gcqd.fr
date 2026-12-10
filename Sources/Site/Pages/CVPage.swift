@@ -1,8 +1,8 @@
 internal import Esperluette
 
+@Page("/about", section: .custom("cv"), aliases: ["/cv"])
 struct CVPage: Page {
-    static let routePath = "/about"
-    let locale: LocaleIdentifier
+    @Environment(\.localeIdentifier) private var locale
     let repos: [String: GitHubRepo]
 
     var metadata: PageMetadata { SitePageHelpers.aboutMetadata(locale: locale) }
@@ -52,7 +52,7 @@ struct CVPage: Page {
             SiteLedgerSection(id: "interests", title: .localized(.cvSecInterests)) {
                 p { model.interests }
             }
-            SiteFooter(alternatePath: model.isFR ? "/about" : "/fr/about")
+            SiteFooter()
         }
     }
 

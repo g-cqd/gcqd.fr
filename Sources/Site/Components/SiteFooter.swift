@@ -6,21 +6,18 @@ enum SiteFooterClasses {}
 /// Two-row Swiss footer mirroring `aemi.studio`: navigation links on the left
 /// (`Projects · About · Archive · GitHub`) and L7 flag-and-name locale switcher on the right.
 struct SiteFooter: View {
-    let alternatePath: String
-    @Environment(\.route) private var route
-
     var body: some View {
         footer {
             div {
-                a(href: route.href("/projects")) { Text(.navProjects) }
-                a(href: route.href("/about")) { Text(.navAbout) }
-                a(href: "/archive") { Text(.navArchive) }
+                SiteLink(to: ProjectsPage.self) { Text(.navProjects) }
+                SiteLink(to: CVPage.self) { Text(.navAbout) }
+                SiteLink(to: ArchivePage.self) { Text(.navArchive) }
                 a("GitHub", href: "https://github.com/g-cqd")
             }
             .class(SiteFooterClasses.siteFooterLinks)
             div {
                 SiteLocaleSwitcher.englishFrench(
-                    alternatePath: alternatePath,
+                    fallback: HomePage.self,
                     frenchFlag: .franceNavy
                 )
             }

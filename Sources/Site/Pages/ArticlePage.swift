@@ -1,11 +1,15 @@
 internal import Esperluette
 internal import Foundation
 
-struct ArticlePage: Page {
-    static let routePath = "/article"
+@Page(parent: ArchivePage.self, section: .archive)
+struct ArticlePage: DynamicPage {
     let post: ArchivedPostMeta
     let markdownBody: String
     let assetsRoot: String
+
+    var route: ArchivedPostMeta { post }
+    var pageLocale: LocaleIdentifier? { post.localeIdentifier }
+    var lastModified: String? { post.date }
 
     var metadata: PageMetadata {
         let site = SiteContent.shared
@@ -28,7 +32,6 @@ struct ArticlePage: Page {
 
     var body: some View {
         let rendered = MarkdownHTMLRenderer.render(markdownBody, siteHost: "gcqd.fr", assetsRoot: assetsRoot)
-        let isFR = post.locale == "fr"
         let readLabel = L10n.string(.articleReadMinutes(Int64(rendered.readingMinutes)), locale: post.localeIdentifier)
         let parsedDate = SiteContent.shared.parseISODate(post.date)
 
@@ -64,7 +67,7 @@ struct ArticlePage: Page {
                 }
                 .class(SiteClasses.prose)
             }
-            SiteFooter(alternatePath: isFR ? "/" : "/fr/")
+            SiteFooter()
         }
     }
 }

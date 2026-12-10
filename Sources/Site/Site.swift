@@ -39,27 +39,17 @@ struct GCQDSite: Site {
     func routes(in context: SiteBuildContext) throws -> [SitePageEntry] {
         let repos = SiteContent.loadGitHubSnapshot(root: context.rootDirectory)
         let publicRepoCount = SiteContent.loadGitHubProfile(root: context.rootDirectory)?.publicRepos ?? repos.count
-        context.localizedEntries(basePath: "/", section: "pages") {
-            HomePage(locale: $0, repos: repos, publicRepoCount: publicRepoCount)
+        HomePage(repos: repos, publicRepoCount: publicRepoCount)
+        ProjectsPage(repos: repos)
+        RouteNode(CVPage(repos: repos)) {
+            CVATSPage(repos: repos)
         }
-        context.localizedEntries(basePath: "/projects", section: "pages") {
-            ProjectsPage(locale: $0, repos: repos)
-        }
-        context.localizedEntries(basePath: "/about", section: "cv") { CVPage(locale: $0, repos: repos) }
-        context.localizedEntries(basePath: "/cv/ats", section: "cv") {
-            CVATSPage(model: CVViewModel(locale: $0, repos: repos, ats: true), locale: $0)
-        }
-        ArchivePage()
-
-        for post in SiteContent.shared.archivedPosts {
-            let mdURL = URL(fileURLWithPath: context.rootDirectory).appendingPathComponent("_posts/\(post.file)")
-            let body = try String(contentsOf: mdURL, encoding: .utf8)
-            SitePageEntry(
-                ArticlePage(post: post, markdownBody: body, assetsRoot: context.rootDirectory),
-                route: context.route(post.routePath, locale: post.localeIdentifier),
-                section: "archive",
-                lastModified: post.date
-            )
+        try RouteNode(ArchivePage()) {
+            for post in SiteContent.shared.archivedPosts {
+                let mdURL = URL(fileURLWithPath: context.rootDirectory).appendingPathComponent("_posts/\(post.file)")
+                let body = try String(contentsOf: mdURL, encoding: .utf8)
+                ArticlePage(post: post, markdownBody: body, assetsRoot: context.rootDirectory)
+            }
         }
         NotFoundPage()
     }
@@ -69,10 +59,10 @@ struct GCQDSite: Site {
         let site = SiteContent.shared
         let cacheDir = "\(context.rootDirectory)/.esperluette/pdfs"
         let pdfSpecs: [(route: String, file: String, includePhone: Bool)] = [
-            ("/about/", "cv.pdf", false),
-            ("/cv/ats/", "cv-ats.pdf", true),
-            ("/fr/about/", "cv.fr.pdf", false),
-            ("/fr/cv/ats/", "cv-ats.fr.pdf", true)
+            ("\(CVPage.routePath)/", "cv.pdf", false),
+            ("\(CVATSPage.routePath)/", "cv-ats.pdf", true),
+            ("/fr\(CVPage.routePath)/", "cv.fr.pdf", false),
+            ("/fr\(CVATSPage.routePath)/", "cv-ats.fr.pdf", true)
         ]
 
         SiteArtifact.mergeDirectory(source: ".well-known", destination: ".well-known")

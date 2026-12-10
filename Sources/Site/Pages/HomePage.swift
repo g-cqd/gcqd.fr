@@ -1,8 +1,8 @@
 internal import Esperluette
 
+@Page("/")
 struct HomePage: Page {
-    static let routePath = "/"
-    let locale: LocaleIdentifier
+    @Environment(\.localeIdentifier) private var locale
     let repos: [String: GitHubRepo]
     let publicRepoCount: Int
 
@@ -30,7 +30,6 @@ struct HomePage: Page {
     ]
 
     var body: some View {
-        let isFR = locale.languageCode == "fr"
         let site = SiteContent.shared
         let workRows = site.work.map { item in
             LedgerRowItem(
@@ -108,11 +107,10 @@ struct HomePage: Page {
             SiteLedgerSection(id: "work", title: .localized(.secWork)) {
                 SitePageHelpers.ledgerList(workRows)
                 p {
-                    a(href: isFR ? "/fr/about" : "/about") {
+                    SiteLink(to: CVPage.self, ariaLabel: .localized(.actionFullCvAria)) {
                         Text(.actionFullCv)
                         symbol("arrow.right")
                     }
-                    .ariaLabel(.localized(.actionFullCvAria))
                 }
                 .class(SiteClasses.sectionNote)
             }
@@ -121,7 +119,7 @@ struct HomePage: Page {
                 ul {
                     for post in Array(site.archivedPosts.prefix(4)) {
                         li {
-                            a(post.title, href: post.routePath)
+                            SiteLink(to: post) { post.title }
                             span {
                                 span { Text(.badgeArchived) }.class(SiteClasses.tag)
                             }
@@ -133,17 +131,19 @@ struct HomePage: Page {
                 }
                 .class(SiteClasses.rows, ThemeClasses.plainList)
                 p {
-                    a(href: "/archive") {
+                    SiteLink(
+                        to: ArchivePage.self,
+                        ariaLabel: .localized(.actionOlderWritingAria(Int64(site.archivedPosts.count)))
+                    ) {
                         Text(.actionOlderWriting)
                         symbol("arrow.right")
                     }
-                    .ariaLabel(.localized(.actionOlderWritingAria(Int64(site.archivedPosts.count))))
                 }
                 .class(SiteClasses.sectionNote)
             }
 
             SitePageHelpers.ledgerListSection(id: "socials", title: .localized(.secSocials), rows: socialRows)
-            SiteFooter(alternatePath: isFR ? "/" : "/fr/")
+            SiteFooter()
         }
     }
 
