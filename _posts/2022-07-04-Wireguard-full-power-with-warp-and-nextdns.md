@@ -26,7 +26,7 @@ _You can skip all the prior explainations and go to the tutorial by [clicking he
 
 Whoever you are reading this, you probably already felt concerned about whether your Internet browsing was safe from unwelcome eyes... or ears.
 
-The topic of today's post is the [Wireguard®](https://wireguard.com/) [VPN](https://www.cloudflare.com/learning/access-management/what-is-a-vpn/) protocol and how to completely browse the Web without worrying about your privacy, for free thanks to [Cloudflare WARP](https://1.1.1.1/) VPN, [NextDNS](https://nextdns.io/) DNS service, and [WGCF tool](https://github.com/ViRb3/wgcf).
+The topic of today's post is the [Wireguard®](https://www.wireguard.com/) [VPN](https://www.cloudflare.com/learning/access-management/what-is-a-vpn/) protocol and how to completely browse the Web without worrying about your privacy, for free thanks to [Cloudflare WARP](https://1.1.1.1/) VPN, [NextDNS](https://nextdns.io/) DNS service, and [WGCF tool](https://github.com/ViRb3/wgcf).
 
 
 ### WireGuard®
@@ -267,7 +267,7 @@ Your traffic is now _mostly_ private and nobody can see what you're doing on the
 [^6]: _DNS over HTTPS_, Wikipedia<br>[https://en.wikipedia.org/wiki/DNS_over_HTTPS](https://en.wikipedia.org/wiki/DNS_over_HTTPS)
 [^7]: _DNS over TLS vs. DNS over HTTPS_, Cloudflare<br>[https://www.cloudflare.com/fr-fr/learning/dns/dns-over-tls/](https://www.cloudflare.com/fr-fr/learning/dns/dns-over-tls/)
 [^8]: _Web3_, Wikipedia<br>[https://en.wikipedia.org/wiki/Web3](https://en.wikipedia.org/wiki/Web3)
-[^9]: _"NextDNS now supports \[web3\]"_, [@NextDNS](https://twitter.com/NextDNS)<br>[https://twitter.com/NextDNS/status/1491034351391305731](https://fr.wikipedia.org/wiki/Web3)
+[^9]: _"NextDNS now supports \[web3\]"_, [@NextDNS on Twitter](https://twitter.com/NextDNS)<br>[https://twitter.com/NextDNS/status/1491034351391305731](https://fr.wikipedia.org/wiki/Web3)
 [^10]: _Web3_, Cloudflare<br>[https://www.cloudflare.com/web3/](https://www.cloudflare.com/web3/)
 
 

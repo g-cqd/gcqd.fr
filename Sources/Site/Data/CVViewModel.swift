@@ -138,7 +138,7 @@ struct CVViewModel: Sendable {
             ("gcqd.fr", "https://gcqd.fr"),
             ("github.com/g-cqd", "https://github.com/g-cqd"),
             ("linkedin.com/in/gcqd", "https://www.linkedin.com/in/gcqd"),
-            ("aemi.studio", "https://aemi.studio")
+            ("aemi.studio", locale.languageCode == "fr" ? "https://aemi.studio/fr/" : "https://aemi.studio")
         ]
     }
 
