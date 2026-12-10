@@ -75,7 +75,11 @@ struct SiteFooter: ScopedView {
                     Media(narrow) {
                         padding(.blockStart, ThemeVars.space3)
                         border(.blockStart, 1.px, .solid, ThemeVars.rule)
-                        justifyContent(.spaceBetween)
+                        justifyContent(.start)
+                        Descendant(LocaleNavigationClasses.esLocaleSwitch) {
+                            margin(.inlineStart, -7.px)
+                            margin(.inlineEnd, .zero)
+                        }
                     }
                 }
             }
