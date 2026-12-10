@@ -8,7 +8,6 @@ enum SiteFooterClasses {}
 struct SiteFooter: View {
     let alternatePath: String
     @Environment(\.route) private var route
-    @Environment(\.localeIdentifier) private var locale
 
     var body: some View {
         footer {
@@ -21,8 +20,6 @@ struct SiteFooter: View {
             .class(SiteFooterClasses.siteFooterLinks)
             div {
                 SiteLocaleSwitcher.englishFrench(
-                    currentLocale: locale,
-                    currentPath: route.path,
                     alternatePath: alternatePath,
                     frenchFlag: .franceNavy
                 )
