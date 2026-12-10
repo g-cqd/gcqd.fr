@@ -53,6 +53,7 @@ struct SiteFooter: ScopedView {
                     Media(narrow) {
                         display(.grid)
                         gridTemplateColumns(.minmax(.zero, 1.fr))
+                        padding(.blockStart, ThemeVars.space3)
                         gap(ThemeVars.space3)
                     }
                     Descendant(.element("a")) {
