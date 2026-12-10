@@ -135,6 +135,7 @@ enum CatalogStyles {
                     display(.grid)
                     gridTemplateColumns(.minmax(.zero, 1.fr))
                     gap(0.12.rem)
+                    Media(narrowQuery) { gap(.zero) }
                 }
                 Rule(CatalogClasses.catalogRow) {
                     ThemeStyleSheet.squircleRowHighlight
@@ -147,6 +148,10 @@ enum CatalogStyles {
                         padding(.block, 0.6.rem)
                         padding(.inline, .zero)
                         margin(.inline, .zero)
+                        Media(fineHoverQuery) {
+                            padding(.inline, 0.55.rem)
+                            margin(.inline, -0.55.rem)
+                        }
                     }
                     Descendant(SiteClasses.repo) {
                         fontSize(0.95.rem)
@@ -184,8 +189,8 @@ enum CatalogStyles {
                         Media(narrowQuery) { display(.none) }
                     }
                 }
-                Rule(.class(CatalogClasses.catalogList) > (.element("li") + .element("li"))) {
-                    Media(narrowQuery) {
+                Media(narrowQuery) {
+                    Rule(.class(CatalogClasses.catalogList) > (.element("li") + .element("li"))) {
                         position(.relative)
                         Before {
                             content(.string(""))
@@ -196,7 +201,17 @@ enum CatalogStyles {
                             borderRadius(.zero)
                             background(ThemeVars.rule)
                             pointerEvents(.none)
+                            transition("opacity", 140.ms, .ease)
+                            Media(.raw("(prefers-reduced-motion:reduce)")) { transitionNone() }
                         }
+                    }
+                    Media(fineHoverQuery) {
+                        Rule(
+                            .list([
+                                .class(CatalogClasses.catalogList) > .element("li").hover.before,
+                                .class(CatalogClasses.catalogList) > (.element("li").hover + .element("li").before)
+                            ])
+                        ) { opacity(0) }
                     }
                 }
             }
