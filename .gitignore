@@ -11,4 +11,5 @@ __pycache__/
 dist/
 .build/
 .swiftpm/
+.esperluette/cache/
 .esperluette/og-cache/

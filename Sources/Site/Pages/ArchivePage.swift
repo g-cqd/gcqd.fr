@@ -1,8 +1,7 @@
 internal import Esperluette
 
+@Page("/archive", localized: false, section: "archive")
 struct ArchivePage: Page {
-    static let routePath = "/archive"
-
     var metadata: PageMetadata {
         PageMetadata(
             title: "Archive · \(SiteContent.shared.ownerName)",

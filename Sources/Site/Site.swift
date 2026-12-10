@@ -49,7 +49,7 @@ struct GCQDSite: Site {
         context.localizedEntries(basePath: "/cv/ats", section: "cv") {
             CVATSPage(model: CVViewModel(locale: $0, repos: repos, ats: true), locale: $0)
         }
-        SitePageEntry(ArchivePage(), route: context.route("/archive", locale: .english), section: "archive")
+        ArchivePage()
 
         for post in SiteContent.shared.archivedPosts {
             let mdURL = URL(fileURLWithPath: context.rootDirectory).appendingPathComponent("_posts/\(post.file)")
@@ -61,7 +61,7 @@ struct GCQDSite: Site {
                 lastModified: post.date
             )
         }
-        SitePageEntry(NotFoundPage(), route: context.route("/404.html"), section: "error")
+        NotFoundPage()
     }
 
     func artifacts(in context: SiteBuildContext) throws -> [SiteArtifact] {

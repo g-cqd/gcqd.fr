@@ -1,11 +1,11 @@
 internal import Esperluette
 
+@Page("/404.html", localized: false, section: "error")
 struct NotFoundPage: Page {
-    static let routePath = "/404.html"
-
-    var metadata: PageMetadata {
-        PageMetadata(title: "404 · \(SiteContent.shared.ownerName)", description: "Page not found.")
-    }
+    let metadata = PageMetadata(
+        title: "404 · \(SiteContent.shared.ownerName)",
+        description: "Page not found."
+    )
 
     var body: some View {
         SiteShell {
