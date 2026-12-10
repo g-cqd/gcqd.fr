@@ -9,10 +9,10 @@ enum ArticleStyles {
     private static var notes: CSSSelector { .class(.preserved("article-notes")) }
     private static var fig: CSSSelector { .class(.preserved("article-fig")) }
 
-    static var sheet: AemiCSS.StyleSheet { headSheet + proseSheet + codeSheet + mediaAndNotesSheet }
+    static var sheet: StyleSheet { headSheet + proseSheet + codeSheet + mediaAndNotesSheet }
 
-    private static var headSheet: AemiCSS.StyleSheet {
-        AemiCSS.StyleSheet {
+    private static var headSheet: StyleSheet {
+        StyleSheet {
             .layer(.overrides) {
                 .rule(.class(ArticleClasses.articleHead)) {
                     .margin(.blockEnd, .var(ThemeVars.space6))
@@ -43,8 +43,8 @@ enum ArticleStyles {
         }
     }
 
-    private static var proseSheet: AemiCSS.StyleSheet {
-        AemiCSS.StyleSheet {
+    private static var proseSheet: StyleSheet {
+        StyleSheet {
             .layer(.overrides) {
                 .rule(prose, preserved: true) {
                     .maxWidth(.rem(38))
@@ -107,8 +107,8 @@ enum ArticleStyles {
         }
     }
 
-    private static var codeSheet: AemiCSS.StyleSheet {
-        AemiCSS.StyleSheet {
+    private static var codeSheet: StyleSheet {
+        StyleSheet {
             .layer(.overrides) {
                 .rule(.class(.preserved("code-block")), preserved: true) {
                     .position(.relative)
@@ -145,8 +145,8 @@ enum ArticleStyles {
         }
     }
 
-    private static var mediaAndNotesSheet: AemiCSS.StyleSheet {
-        AemiCSS.StyleSheet {
+    private static var mediaAndNotesSheet: StyleSheet {
+        StyleSheet {
             .layer(.overrides) {
                 .rule(fig, preserved: true) {
                     .margin(.block, .var(ThemeVars.space6))

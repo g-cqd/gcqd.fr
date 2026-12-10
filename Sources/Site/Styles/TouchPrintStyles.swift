@@ -53,8 +53,8 @@ enum TouchPrintStyles {
         printPalette.reduce(CSSRuleItem.colorScheme(.light)) { acc, pair in acc.set(pair.0, pair.1) }
     }
 
-    static var sheet: AemiCSS.StyleSheet {
-        AemiCSS.StyleSheet {
+    static var sheet: StyleSheet {
+        StyleSheet {
             .layer(.touch) {
                 // Responsive stacking for narrow viewports and touch screens (without inflating fine-pointer hover pills).
                 .media(touchQuery) {

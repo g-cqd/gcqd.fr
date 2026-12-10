@@ -125,127 +125,130 @@ enum SitePageHelpers {
     }
 
     static func ledgerList(_ rows: [LedgerRowItem]) -> HTMLFlow {
-        HTMLFlow.ul(classes: ClassList([.cssClass(SiteClasses.rows), .cssClass(ThemeClasses.plainList)])) {
-            HTMLListItems.forEach(rows) { row in
-                let classes: ClassList =
-                    row.meta == nil
-                    ? ClassList([.cssClass(SiteClasses.row), .cssClass(CardLayoutClasses.rowFit)])
-                    : .class(SiteClasses.row)
-                HTMLListItems.li(classes: classes) {
+        ul {
+            for row in rows {
+                li {
                     if row.relMe {
-                        HTMLFlow.a(href: row.href, .rel(.me)) { row.label }
+                        a(row.label, href: row.href, .rel(.me))
                     } else {
-                        HTMLFlow.a(href: row.href) { row.label }
+                        a(row.label, href: row.href)
                     }
-                    HTMLFlow.span(classes: .class(SiteClasses.desc)) { row.detail }
+                    span(row.detail).class(SiteClasses.desc)
                     if let meta = row.meta {
-                        HTMLFlow.span(classes: row.metaClasses) { meta }
+                        span(meta, classes: row.metaClasses)
                     }
                 }
+                .class(SiteClasses.row)
+                .class(when: row.meta == nil, CardLayoutClasses.rowFit)
             }
         }
+        .class(SiteClasses.rows, ThemeClasses.plainList)
     }
 
     static func cvEntry(
         org: String,
         url: String?,
-        span: String,
+        span spanText: String,
         roleOrDegree: String,
         meta: String?,
         focus: String? = nil,
         topics: String? = nil,
         bullets: [String] = []
     ) -> HTMLListItems {
-        HTMLListItems.li(classes: .class(CVClasses.entry)) {
-            HTMLFlow.p(classes: .class(CVClasses.line)) {
+        li {
+            p {
                 if let url {
-                    HTMLPhrasing.a(href: url, classes: .class(CVClasses.org)) { org }
+                    a(org, href: url).class(CVClasses.org)
                 } else {
-                    HTMLPhrasing.span(classes: .class(CVClasses.org)) { org }
+                    Esperluette.span(org).class(CVClasses.org)
                 }
-                HTMLPhrasing.span(classes: .class(CVClasses.when)) { span }
+                Esperluette.span(spanText).class(CVClasses.when)
             }
-            HTMLFlow.p { roleOrDegree }
+            .class(CVClasses.line)
+            p { roleOrDegree }
             if let meta, !meta.isEmpty {
-                HTMLFlow.p(classes: .class(CVClasses.metaLine)) { meta }
+                p { meta }.class(CVClasses.metaLine)
             }
             if let focus {
-                HTMLFlow.p(classes: .class(CVClasses.focus)) { focus }
+                p { focus }.class(CVClasses.focus)
             }
             if let topics {
-                HTMLFlow.p(classes: .class(CVClasses.topics)) { topics }
+                p { topics }.class(CVClasses.topics)
             }
             if !bullets.isEmpty {
-                HTMLFlow.ul(classes: .class(CVClasses.points)) {
-                    HTMLListItems.forEach(bullets) { pt in HTMLListItems.li { pt } }
+                ul {
+                    for pt in bullets { li { pt } }
                 }
+                .class(CVClasses.points)
             }
         }
+        .class(CVClasses.entry)
     }
 
     static func cvLabeledSection(id: String, title: String, rows: [CVLabeledRow]) -> SiteLedgerSection {
         SiteLedgerSection(id: id, title: .verbatim(title)) {
-            HTMLFlow.ul(classes: .class(ThemeClasses.plainList)) {
-                HTMLListItems.forEach(rows) { row in
-                    let classes: ClassList =
-                        row.url != nil
-                        ? ClassList([.cssClass(CVClasses.named), .cssClass(CVClasses.namedLink)])
-                        : .class(CVClasses.named)
-                    HTMLListItems.li(classes: classes) {
-                        HTMLFlow.span {
+            ul {
+                for row in rows {
+                    li {
+                        span {
                             if let url = row.url {
-                                HTMLPhrasing.a(href: url, classes: .class(CVClasses.k)) { row.label }
+                                a(row.label, href: url).class(CVClasses.k)
                             } else {
-                                HTMLPhrasing.span(classes: .class(CVClasses.k)) { row.label }
+                                span(row.label).class(CVClasses.k)
                             }
                             " "
-                            HTMLPhrasing.span(classes: .class(CVClasses.v)) { row.detail }
+                            span(row.detail).class(CVClasses.v)
                         }
                         if !row.languagePills.isEmpty {
-                            HTMLFlow.span(classes: .class(SiteClasses.langPills)) {
+                            span {
                                 for lang in row.languagePills {
-                                    HTMLPhrasing.span(classes: .class(SiteClasses.langPill)) {
-                                        HTMLPhrasing.span(
-                                            classes: ClassList([
-                                                .cssClass(SiteClasses.langDot),
-                                                .cssClass(SiteClasses.languageColorClass(lang))
-                                            ]),
+                                    span {
+                                        span {}
+                                            .class(SiteClasses.langDot, SiteClasses.languageColorClass(lang))
                                             .ariaHidden()
-                                        ) {}
                                         lang
                                     }
+                                    .class(SiteClasses.langPill)
                                 }
                             }
+                            .class(SiteClasses.langPills)
                         } else if let trailing = row.trailing {
-                            HTMLFlow.span(classes: row.trailingClasses) { trailing }
+                            span(trailing, classes: row.trailingClasses)
                         }
                     }
+                    .class(CVClasses.named)
+                    .class(when: row.url != nil, CVClasses.namedLink)
                 }
             }
+            .class(ThemeClasses.plainList)
         }
     }
 
     static func atsEntryList(_ items: [ATSEntryItem]) -> HTMLFlow {
-        HTMLFlow.forEach(items) { item in
-            HTMLFlow.div(classes: .class(ATSClasses.atsJob)) {
-                HTMLFlow.p(classes: .class(ATSClasses.atsJobHead)) {
-                    HTMLPhrasing.strong { item.heading }
-                    HTMLPhrasing.span { item.span }
-                }
-                if let meta = item.meta, !meta.isEmpty {
-                    HTMLFlow.p(classes: .class(ATSClasses.atsJobMeta)) { meta }
-                }
-                if let summary = item.summary {
-                    HTMLFlow.p { summary }
-                }
-                if let topics = item.topics {
-                    HTMLFlow.p(classes: .class(ATSClasses.atsJobMeta)) { topics }
-                }
-                if !item.bullets.isEmpty {
-                    HTMLFlow.ul {
-                        HTMLListItems.forEach(item.bullets) { pt in HTMLListItems.li { pt } }
+        HTMLFlow {
+            for item in items {
+                div {
+                    p {
+                        strong { item.heading }
+                        span(item.span)
+                    }
+                    .class(ATSClasses.atsJobHead)
+                    if let meta = item.meta, !meta.isEmpty {
+                        p { meta }.class(ATSClasses.atsJobMeta)
+                    }
+                    if let summary = item.summary {
+                        p { summary }
+                    }
+                    if let topics = item.topics {
+                        p { topics }.class(ATSClasses.atsJobMeta)
+                    }
+                    if !item.bullets.isEmpty {
+                        ul {
+                            for pt in item.bullets { li { pt } }
+                        }
                     }
                 }
+                .class(ATSClasses.atsJob)
             }
         }
     }

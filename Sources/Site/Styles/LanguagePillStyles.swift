@@ -5,7 +5,7 @@ internal import Esperluette
 /// - CV Open Source `L2-7c` concentric colored language-dot pills (`H=21px, d=7px, pad-L=7px, gap=5px, pad-R=9.5px`)
 /// - Unified `21px` pill badges for Archive `FR` and Writing `Archived`
 enum LanguagePillStyles {
-    static var sheet: AemiCSS.StyleSheet {
+    static var sheet: StyleSheet {
         StyleSheet {
             Layer(.overrides) {
                 Rule(SiteClasses.capsuleSeg) {

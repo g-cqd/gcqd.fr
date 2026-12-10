@@ -11,14 +11,15 @@ struct NotFoundPage: Page {
         SiteShell {
             SiteHeader()
         } content: {
-            HTMLFlow.h1 { "404" }
-            HTMLFlow.p(classes: .class(SiteClasses.lede)) { "This page could not be found." }
-            HTMLFlow.p(classes: .class(SiteClasses.sectionNote)) {
-                HTMLPhrasing.a(href: "/") {
+            h1("404")
+            p("This page could not be found.").class(SiteClasses.lede)
+            p {
+                a(href: "/") {
                     "Back to home"
-                    HTMLInteractiveSafe.symbol("arrow.right")
+                    symbol("arrow.right")
                 }
             }
+            .class(SiteClasses.sectionNote)
             SiteFooter(alternatePath: "/fr/")
         }
     }

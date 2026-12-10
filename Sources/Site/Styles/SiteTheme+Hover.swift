@@ -6,7 +6,7 @@ extension SiteTheme {
     ///   `.rail-head a`, and `.cv-contact a`.
     /// - W1 `box-decoration-break: clone` per-line prose pills on `.lede a`, `.prose a`, `.points a`.
     /// - Full-width squircle row highlight on `.row` and `.named-link` (only rows with links + trailing text).
-    static var hoverTaxonomySheet: AemiCSS.StyleSheet {
+    static var hoverTaxonomySheet: StyleSheet {
         let contactLink = CSSSelector.class(CVClasses.cvContact) >> .element("a")
         let linkedOrg = CSSSelector.compound([.element("a"), .class(CVClasses.org)])
         return ThemeStyleSheet.squirclePillRules(
@@ -26,7 +26,7 @@ extension SiteTheme {
                 ],
                 in: .overrides
             )
-            + AemiCSS.StyleSheet {
+            + StyleSheet {
                 .layer(.overrides) {
                     .rule(.class(CardLayoutClasses.rowFit)) {
                         .media(.raw("(hover:hover) and (pointer:fine)")) {

@@ -20,9 +20,9 @@ enum CatalogStyles {
     private static var fineHoverQuery: CSSMediaQuery { .raw("(hover:hover) and (pointer:fine)") }
     private static var narrowQuery: CSSMediaQuery { .screen && .maxWidth(40.rem) }
 
-    static var sheet: AemiCSS.StyleSheet { servicesSheet + filterAndListSheet }
+    static var sheet: StyleSheet { servicesSheet + filterAndListSheet }
 
-    private static var servicesSheet: AemiCSS.StyleSheet {
+    private static var servicesSheet: StyleSheet {
         StyleSheet {
             Layer(.overrides) {
                 Rule(CatalogClasses.catalogServices) {
@@ -77,7 +77,7 @@ enum CatalogStyles {
         }
     }
 
-    private static var filterAndListSheet: AemiCSS.StyleSheet {
+    private static var filterAndListSheet: StyleSheet {
         let wrap = CSSSelector.class(CatalogClasses.catalogWrap)
         let filters = CSSSelector.class(CatalogClasses.catalogFilters)
         let list = CSSSelector.class(CatalogClasses.catalogList)

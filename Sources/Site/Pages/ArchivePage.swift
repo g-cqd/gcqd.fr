@@ -22,9 +22,9 @@ struct ArchivePage: Page {
         SiteShell {
             SiteHeader()
         } content: {
-            HTMLFlow.h1(classes: .class(SiteClasses.visuallyHidden)) { "Archive" }
-            HTMLFlow.p(classes: .class(SiteClasses.lede)) { Text(.archiveIntro) }
-            HTMLFlow.forEach(years) { year in
+            h1("Archive").class(SiteClasses.visuallyHidden)
+            p { Text(.archiveIntro) }.class(SiteClasses.lede)
+            for year in years {
                 if let list = byYear[year], !list.isEmpty {
                     let rows = list.map { post in
                         LedgerRowItem(

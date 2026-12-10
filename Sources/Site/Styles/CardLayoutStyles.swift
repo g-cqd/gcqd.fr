@@ -50,7 +50,7 @@ enum CardLayoutStyles {
             .margin(.inline, -0.55.rem)
     }
 
-    static var sheet: AemiCSS.StyleSheet {
+    static var sheet: StyleSheet {
         switcherSheet + layoutModesSheet + LanguagePillStyles.sheet
     }
 
@@ -62,7 +62,7 @@ enum CardLayoutStyles {
             }
     }
 
-    private static var switcherSheet: AemiCSS.StyleSheet {
+    private static var switcherSheet: StyleSheet {
         let railChecked = checkedID("now-rail")
         let gridChecked = checkedID("now-grid")
         let listChecked = checkedID("now-list")
@@ -131,7 +131,7 @@ enum CardLayoutStyles {
         }
     }
 
-    private static var layoutModesSheet: AemiCSS.StyleSheet {
+    private static var layoutModesSheet: StyleSheet {
         let gridMask = checkedID("now-grid") ~ .class(ThemeClasses.railMask)
         let listMask = checkedID("now-list") ~ .class(ThemeClasses.railMask)
         let rail = CSSSelector.class(ThemeClasses.rail)

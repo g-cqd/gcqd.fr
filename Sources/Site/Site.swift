@@ -14,17 +14,13 @@ struct GCQDSite: Site {
             ]
         }
         return SiteConfiguration(
-            identity: SiteIdentity(
-                title: site.ownerName,
-                summary:
-                    "Software engineer and interface designer working in Swift across iOS, macOS, and developer tools.",
-                host: "gcqd.fr",
-                baseURL: "https://gcqd.fr"
-            ),
+            title: site.ownerName,
+            summary:
+                "Software engineer and interface designer working in Swift across iOS, macOS, and developer tools.",
+            host: "gcqd.fr",
+            locales: [.english, .french],
             styleSheet: SiteTheme.styleSheet
         ) {
-            $0.defaultLocale = .english
-            $0.supportedLocales = [.english, .french]
             $0.hosting = .cloudflarePages
             $0.additionalKnownPaths = [
                 "/assets/images/attached/18/11/29/wordlite_opt.png",
@@ -79,10 +75,6 @@ struct GCQDSite: Site {
             ("/fr/cv/ats/", "cv-ats.fr.pdf", true)
         ]
 
-        SiteArtifact.mergeDirectory(source: "assets", destination: "assets")
-        SiteArtifact.copyItem(source: "favicon.ico", destination: "favicon.ico")
-        SiteArtifact.copyItem(source: "favicon.svg", destination: "favicon.svg")
-        SiteArtifact.copyItem(source: "apple-touch-icon.png", destination: "apple-touch-icon.png")
         SiteArtifact.mergeDirectory(source: ".well-known", destination: ".well-known")
         SiteArtifact.custom { ctx in
             try CVExports.write(to: ctx.outputDirectory, repos: repos)

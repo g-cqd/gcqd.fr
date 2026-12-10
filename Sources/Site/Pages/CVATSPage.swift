@@ -18,47 +18,52 @@ struct CVATSPage: Page {
         SiteShell {
             SiteHeader()
         } content: {
-            HTMLFlow.div(classes: .class(ATSClasses.ats)) {
-                ATSContactHeader(model: model, locale: locale)
+            div {
+                ATSContactHeader(model: model)
 
-                HTMLFlow.h2 { Text(.cvSecSummary) }
-                HTMLFlow.p { model.summary }
+                h2 { Text(.cvSecSummary) }
+                p { model.summary }
 
-                HTMLFlow.h2 { Text(.cvSecExperience) }
+                h2 { Text(.cvSecExperience) }
                 SitePageHelpers.atsEntryList(model.experience)
 
-                HTMLFlow.h2 { Text(.cvSecEducation) }
+                h2 { Text(.cvSecEducation) }
                 SitePageHelpers.atsEntryList(model.education)
 
-                HTMLFlow.h2 { Text(.cvSecSkills) }
+                h2 { Text(.cvSecSkills) }
                 atsRowBlock(model.skills)
 
-                HTMLFlow.h2 { Text(.cvSecOss) }
-                HTMLFlow.forEach(model.openSource) { row in
-                    HTMLFlow.p(classes: .class(ATSClasses.atsKv)) {
-                        HTMLPhrasing.strong { row.label }
+                h2 { Text(.cvSecOss) }
+                for row in model.openSource {
+                    p {
+                        strong { row.label }
                         if let rel = row.trailing { " (\(rel))" }
                         if let url = row.url { " — \(row.detail) — \(url)" }
                     }
+                    .class(ATSClasses.atsKv)
                 }
 
-                HTMLFlow.forEach(model.trailingSections) { group in
-                    HTMLFlow.h2 { group.title }
+                for group in model.trailingSections {
+                    h2 { group.title }
                     atsRowBlock(group.rows)
                 }
 
-                HTMLFlow.h2 { Text(.cvSecInterests) }
-                HTMLFlow.p { model.interests }
+                h2 { Text(.cvSecInterests) }
+                p { model.interests }
             }
+            .class(ATSClasses.ats)
         }
     }
 
     private func atsRowBlock(_ rows: [CVLabeledRow]) -> HTMLFlow {
-        HTMLFlow.forEach(rows) { row in
-            let prefix = row.trailing.map { "\(row.label) (\($0)): " } ?? "\(row.label): "
-            HTMLFlow.p(classes: .class(ATSClasses.atsKv)) {
-                HTMLPhrasing.strong { prefix }
-                row.detail
+        HTMLFlow {
+            for row in rows {
+                let prefix = row.trailing.map { "\(row.label) (\($0)): " } ?? "\(row.label): "
+                p {
+                    strong { prefix }
+                    row.detail
+                }
+                .class(ATSClasses.atsKv)
             }
         }
     }

@@ -91,7 +91,7 @@ enum PortraitAvatar {
             }
     }
 
-    static var styleSheet: AemiCSS.StyleSheet {
+    static var styleSheet: StyleSheet {
         let ring = "0 0 0 1px light-dark(rgb(0 0 0/.11),rgb(255 255 255/.16))"
         let narrow = CSSMediaQuery.screen && .maxWidth(34.rem)
         return StyleSheet {

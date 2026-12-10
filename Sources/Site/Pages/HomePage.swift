@@ -47,102 +47,99 @@ struct HomePage: Page {
         SiteShell {
             SiteHeader()
         } content: {
-            HTMLFlow.h1(classes: .class(SiteClasses.visuallyHidden)) { site.ownerName }
-            HTMLFlow.p(classes: .class(SiteClasses.lede)) { Text(.bioMain) }
+            h1 { site.ownerName }.class(SiteClasses.visuallyHidden)
+            p { Text(.bioMain) }.class(SiteClasses.lede)
 
-            HTMLFlow.section(classes: .class(SiteClasses.railWrap), .aria(.labelledby, "now")) {
+            section {
                 SitePageHelpers.radioInputs(
                     name: "now-layout",
                     ids: Self.layoutModes.map(\.id),
                     defaultID: "now-rail"
                 )
-                HTMLFlow.div(classes: .class(SiteClasses.railHead)) {
-                    HTMLFlow.h2(id: "now") { Text(.secNow) }
-                    HTMLFlow.div(
-                        classes: .class(SiteClasses.layoutSwitch),
-                        .custom("role", "group"),
-                        .aria(.label, .localized(.layoutSwitcher)),
-                        .data("markdown", "skip")
-                    ) {
-                        HTMLFlow.forEach(Self.layoutModes) { mode in
-                            HTMLFlow.label(.for(mode.id), .title(.localized(mode.label))) {
-                                HTMLInteractiveSafe.symbol(mode.symbol)
-                                HTMLInteractiveSafe.span(classes: .class(SiteClasses.visuallyHidden)) {
-                                    Text(mode.label)
-                                }
+                div {
+                    h2(id: "now") { Text(.secNow) }
+                    div(.custom("role", "group")) {
+                        for mode in Self.layoutModes {
+                            label(for: mode.id, .title(.localized(mode.label))) {
+                                symbol(mode.symbol)
+                                span { Text(mode.label) }.class(SiteClasses.visuallyHidden)
                             }
                         }
                     }
+                    .class(SiteClasses.layoutSwitch)
+                    .ariaLabel(.localized(.layoutSwitcher))
+                    .markdownSkip()
                 }
+                .class(SiteClasses.railHead)
                 let featured = SiteContent.curatedRepos(from: repos)
                 let remainingRepos = Int64(max(0, publicRepoCount - featured.count))
                 SiteScrollRail(label: .localized(.secNow)) {
-                    HTMLListItems.forEach(featured) { entry in
-                        HTMLListItems.li { ProjectCard(repo: entry.repo) }
+                    for entry in featured {
+                        li { ProjectCard(repo: entry.repo) }
                     }
                     if remainingRepos > 0 {
-                        HTMLListItems.li(classes: .class(CardLayoutClasses.cardMoreItem)) {
-                            HTMLFlow.a(
-                                href: "https://github.com/g-cqd",
-                                classes: ClassList([
-                                    .cssClass(SiteClasses.card),
-                                    .cssClass(CardLayoutClasses.cardGhost)
-                                ])
-                            ) {
-                                HTMLInteractiveSafe.span(classes: .class(CardLayoutClasses.ghostCardBody)) {
-                                    HTMLInteractiveSafe.span(classes: .class(SiteClasses.repo)) {
+                        li {
+                            a(href: "https://github.com/g-cqd") {
+                                span {
+                                    span {
                                         "GitHub"
-                                        HTMLInteractiveSafe.symbol("arrow.up.right")
+                                        symbol("arrow.up.right")
                                     }
-                                    HTMLInteractiveSafe.span(classes: .class(SiteClasses.about)) {
-                                        Text(.githubOtherRepos(remainingRepos))
-                                    }
+                                    .class(SiteClasses.repo)
+                                    span { Text(.githubOtherRepos(remainingRepos)) }.class(SiteClasses.about)
                                 }
-                                HTMLInteractiveSafe.span(
-                                    classes: .class(CardLayoutClasses.ghostListLabel),
-                                    .data("markdown", "skip")
-                                ) {
+                                .class(CardLayoutClasses.ghostCardBody)
+                                span {
                                     Text(.githubMoreList)
-                                    HTMLInteractiveSafe.symbol("arrow.up.right")
+                                    symbol("arrow.up.right")
                                 }
+                                .class(CardLayoutClasses.ghostListLabel)
+                                .markdownSkip()
                             }
+                            .class(SiteClasses.card, CardLayoutClasses.cardGhost)
                         }
+                        .class(CardLayoutClasses.cardMoreItem)
                     }
                 }
             }
+            .class(SiteClasses.railWrap)
+            .ariaLabelledBy("now")
 
             SiteLedgerSection(id: "work", title: .localized(.secWork)) {
                 SitePageHelpers.ledgerList(workRows)
-                HTMLFlow.p(classes: .class(SiteClasses.sectionNote)) {
+                p {
                     a(href: isFR ? "/fr/about" : "/about") {
                         Text(.actionFullCv)
                         symbol("arrow.right")
                     }
                     .ariaLabel(.localized(.actionFullCvAria))
                 }
+                .class(SiteClasses.sectionNote)
             }
 
             SiteLedgerSection(id: "writing", title: .localized(.secWriting)) {
-                HTMLFlow.ul(classes: ClassList([.cssClass(SiteClasses.rows), .cssClass(ThemeClasses.plainList)])) {
-                    HTMLListItems.forEach(Array(site.archivedPosts.prefix(4))) { post in
-                        HTMLListItems.li(
-                            classes: ClassList([.cssClass(SiteClasses.row), .cssClass(CardLayoutClasses.rowTagged)])
-                        ) {
-                            HTMLFlow.a(href: post.routePath) { post.title }
-                            HTMLFlow.span(classes: .class(SiteClasses.desc)) {
-                                HTMLPhrasing.span(classes: .class(SiteClasses.tag)) { Text(.badgeArchived) }
+                ul {
+                    for post in Array(site.archivedPosts.prefix(4)) {
+                        li {
+                            a(post.title, href: post.routePath)
+                            span {
+                                span { Text(.badgeArchived) }.class(SiteClasses.tag)
                             }
-                            HTMLFlow.span(classes: .class(SiteClasses.meta)) { String(post.date.prefix(4)) }
+                            .class(SiteClasses.desc)
+                            span(String(post.date.prefix(4))).class(SiteClasses.meta)
                         }
+                        .class(SiteClasses.row, CardLayoutClasses.rowTagged)
                     }
                 }
-                HTMLFlow.p(classes: .class(SiteClasses.sectionNote)) {
+                .class(SiteClasses.rows, ThemeClasses.plainList)
+                p {
                     a(href: "/archive") {
                         Text(.actionOlderWriting)
                         symbol("arrow.right")
                     }
                     .ariaLabel(.localized(.actionOlderWritingAria(Int64(site.archivedPosts.count))))
                 }
+                .class(SiteClasses.sectionNote)
             }
 
             SitePageHelpers.ledgerListSection(id: "socials", title: .localized(.secSocials), rows: socialRows)

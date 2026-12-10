@@ -35,10 +35,10 @@ struct ArticlePage: Page {
         SiteShell {
             SiteHeader()
         } content: {
-            HTMLFlow.article {
-                HTMLFlow.header(classes: .class(ArticleClasses.articleHead)) {
-                    HTMLFlow.p(classes: .class(ArticleClasses.articleMeta)) {
-                        HTMLPhrasing.time(dateTime: post.date) {
+            article {
+                header {
+                    p {
+                        time(datetime: post.date) {
                             if let custom = post.displayDate {
                                 custom
                             } else if let parsedDate {
@@ -48,24 +48,21 @@ struct ArticlePage: Page {
                             }
                         }
                         "\(Typography.separator)\(readLabel)\(Typography.separator)"
-                        HTMLPhrasing.span(classes: .class(SiteClasses.tag)) { Text(.badgeArchived) }
+                        span { Text(.badgeArchived) }.class(SiteClasses.tag)
                     }
-                    HTMLFlow.h1 { post.title }
-                    HTMLFlow.p(classes: .class(ArticleClasses.articleLede)) { post.description }
+                    .class(ArticleClasses.articleMeta)
+                    h1 { post.title }
+                    p { post.description }.class(ArticleClasses.articleLede)
                     if let thumb = post.thumbnailSVG {
-                        HTMLFlow.img(
-                            src: thumb,
-                            alt: .verbatim(post.title),
-                            width: 1440,
-                            height: 900,
-                            classes: .class(ArticleClasses.articleThumb),
-                            .fetchPriority(.high)
-                        )
+                        img(src: thumb, alt: .verbatim(post.title), width: 1440, height: 900, .fetchPriority(.high))
+                            .class(ArticleClasses.articleThumb)
                     }
                 }
-                HTMLFlow.div(classes: .class(SiteClasses.prose)) {
-                    HTMLFlow.rawHTML(rendered.html, markdownFallback: markdownBody)
+                .class(ArticleClasses.articleHead)
+                div {
+                    rawHTML(rendered.html, markdownFallback: markdownBody)
                 }
+                .class(SiteClasses.prose)
             }
             SiteFooter(alternatePath: isFR ? "/" : "/fr/")
         }

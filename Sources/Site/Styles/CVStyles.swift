@@ -26,10 +26,10 @@ enum CVStyles {
             .letterSpacing(tracking)
     }
 
-    static var sheet: AemiCSS.StyleSheet { designedHeader + designedEntries + atsSheet }
+    static var sheet: StyleSheet { designedHeader + designedEntries + atsSheet }
 
-    private static var designedHeader: AemiCSS.StyleSheet {
-        AemiCSS.StyleSheet {
+    private static var designedHeader: StyleSheet {
+        StyleSheet {
             .layer(.overrides) {
                 .rule(.class(CVClasses.cvTitle)) {
                     .color(.var(ThemeVars.muted))
@@ -78,8 +78,8 @@ enum CVStyles {
         }
     }
 
-    private static var designedEntries: AemiCSS.StyleSheet {
-        AemiCSS.StyleSheet {
+    private static var designedEntries: StyleSheet {
+        StyleSheet {
             .layer(.overrides) {
                 .rule(.class(CVClasses.entry) + .class(CVClasses.entry)) {
                     .margin(.blockStart, .var(ThemeVars.space5))
@@ -140,8 +140,8 @@ enum CVStyles {
         }
     }
 
-    private static var atsSheet: AemiCSS.StyleSheet {
-        AemiCSS.StyleSheet {
+    private static var atsSheet: StyleSheet {
+        StyleSheet {
             .layer(.overrides) {
                 .rule(.class(ATSClasses.ats)) {
                     .fontFamily(.named("Helvetica Neue"), .named("Helvetica"), .named("Arial"), .sansSerif)

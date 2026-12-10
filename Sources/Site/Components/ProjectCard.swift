@@ -3,56 +3,57 @@ internal import Foundation
 
 /// Typed GitHub preview card with Fritsch–Carlson monotone spline (`SVGNode`), star count,
 /// Foundation locale-formatted bold commit count, and pure HTML/CSS 1:1 min-width segmented language capsule.
-struct ProjectCard: ScopedView {
+struct ProjectCard: View {
     let repo: GitHubRepo
+    @Environment(\.localeIdentifier) private var locale
 
-    func body(in scope: RenderScope) -> some View {
-        let locale = scope.effectiveLocaleIdentifier
+    var body: some View {
         let weekly = repo.weekly ?? []
         let commits = weekly.reduce(0, +)
         let stars = repo.stars ?? 0
 
-        return HTMLFlow.a(
-            href: "https://github.com/\(repo.owner)/\(repo.name)",
-            classes: .class(SiteClasses.card)
-        ) {
-            HTMLInteractiveSafe.span(classes: .class(SiteClasses.cardTop)) {
-                HTMLInteractiveSafe.span(classes: .class(SiteClasses.owner)) { repo.owner }
+        a(href: "https://github.com/\(repo.owner)/\(repo.name)") {
+            span {
+                span(repo.owner).class(SiteClasses.owner)
                 if stars > 0 {
-                    HTMLInteractiveSafe.span(classes: .class(SiteClasses.stars)) {
-                        HTMLInteractiveSafe.symbol("star.fill")
+                    span {
+                        symbol("star.fill")
                         Text(stars, format: .number)
                     }
+                    .class(SiteClasses.stars)
                 }
             }
-            HTMLInteractiveSafe.span(classes: .class(SiteClasses.repo)) { repo.name }
-            HTMLInteractiveSafe.span(classes: .class(SiteClasses.about)) { repo.description }
+            .class(SiteClasses.cardTop)
+            span(repo.name).class(SiteClasses.repo)
+            span(repo.description).class(SiteClasses.about)
             if let spark = sparklineSVG(weekly: weekly) {
-                HTMLInteractiveSafe.svg(spark)
+                spark
             }
             if commits > 0 {
                 let full = L10n.string(.commitsYear(Int64(commits)), locale: locale)
                 let token = commits.formatted(.number.locale(locale.foundationLocale))
                 let parts = full.components(separatedBy: token)
-                HTMLInteractiveSafe.span(classes: .class(SiteClasses.facts)) {
+                span {
                     if let before = parts.first, !before.isEmpty { before }
-                    HTMLInteractiveSafe.b { Text(commits, format: .number) }
+                    b { Text(commits, format: .number) }
                     if parts.count > 1 { parts.dropFirst().joined(separator: token) }
                 }
+                .class(SiteClasses.facts)
             }
             Self.languageCapsule(for: repo.languages)
         }
+        .class(SiteClasses.card)
     }
 
     static func languageCapsule(for languages: [String: Int]) -> HTMLInteractiveSafe {
         let segs = languageSegments(from: languages)
-        return span(.ariaHidden()) {
+        return span {
             if segs.isEmpty {
                 span {}.class(CardLayoutClasses.capsuleVeil)
             } else {
                 for seg in segs {
                     span {}
-                        .classes(
+                        .class(
                             SiteClasses.capsuleSeg,
                             SiteClasses.languageColorClass(seg.name),
                             SiteClasses.shareWeightClass(seg.weight)
@@ -61,6 +62,7 @@ struct ProjectCard: ScopedView {
             }
         }
         .class(SiteClasses.capsule)
+        .ariaHidden()
     }
 
     private func sparklineSVG(weekly: [Int]) -> SVGNode? {

@@ -5,26 +5,24 @@ enum SiteFooterClasses {}
 
 /// Two-row Swiss footer mirroring `aemi.studio`: navigation links on the left
 /// (`Projects · About · Archive · GitHub`) and L7 flag-and-name locale switcher on the right.
-struct SiteFooter: ScopedView {
+struct SiteFooter: View {
     let alternatePath: String
+    @Environment(\.route) private var route
+    @Environment(\.localeIdentifier) private var locale
 
-    func body(in scope: RenderScope) -> some View {
-        let isFR = scope.effectiveLocaleIdentifier.languageCode == "fr"
-        let projects = isFR ? "/fr/projects" : "/projects"
-        let about = isFR ? "/fr/about" : "/about"
-
-        return footer {
+    var body: some View {
+        footer {
             div {
-                a(href: projects) { Text(.navProjects) }
-                a(href: about) { Text(.navAbout) }
+                a(href: route.href("/projects")) { Text(.navProjects) }
+                a(href: route.href("/about")) { Text(.navAbout) }
                 a(href: "/archive") { Text(.navArchive) }
-                a(href: "https://github.com/g-cqd") { "GitHub" }
+                a("GitHub", href: "https://github.com/g-cqd")
             }
             .class(SiteFooterClasses.siteFooterLinks)
             div {
                 SiteLocaleSwitcher.englishFrench(
-                    currentLocale: scope.effectiveLocaleIdentifier,
-                    currentPath: scope.route.path,
+                    currentLocale: locale,
+                    currentPath: route.path,
                     alternatePath: alternatePath,
                     frenchFlag: .franceNavy
                 )
@@ -34,7 +32,7 @@ struct SiteFooter: ScopedView {
         .class(SiteFooterClasses.siteFooter)
     }
 
-    static var styleSheet: AemiCSS.StyleSheet {
+    static var styleSheet: StyleSheet {
         let narrow = CSSMediaQuery.screen && .maxWidth(40.rem)
         return StyleSheet {
             Layer(.overrides) {

@@ -51,30 +51,29 @@ struct ProjectsPage: Page {
             }
             .class(CatalogClasses.catalogServices)
 
-            section(.aria(.labelledby, "catalog-all")) {
+            section {
                 h2(id: "catalog-all") { Text(.navProjects) }.class(SiteClasses.visuallyHidden)
                 SitePageHelpers.radioInputs(
                     name: "proj-lang",
                     ids: filters.map { "pl-\($0.slug)" },
                     defaultID: "pl-all"
                 )
-                div {
+                div(.custom("role", "group")) {
                     for option in filters {
                         label(for: "pl-\(option.slug)") { option.label }
                     }
                 }
                 .class(CatalogClasses.catalogFilters)
-                .attr(.custom("role", "group"))
                 .ariaLabel(.localized(.projectsFilterLabel))
                 .markdownSkip()
-                ul(classes: ClassList([.cssClass(CatalogClasses.catalogList), .cssClass(ThemeClasses.plainList)])) {
+                ul {
                     for entry in ranked {
                         let repo = entry.repo
                         let bucket = Self.languageBucket(for: repo)
                         li(.data("lang", bucket)) {
-                            a(href: repo.githubURL, classes: .class(CatalogClasses.catalogRow)) {
-                                span { repo.name }.class(SiteClasses.repo)
-                                span { repo.description }.class(SiteClasses.about)
+                            a(href: repo.githubURL) {
+                                span(repo.name).class(SiteClasses.repo)
+                                span(repo.description).class(SiteClasses.about)
                                 span {
                                     if let stars = repo.stars, stars > 0 {
                                         symbol("star.fill")
@@ -85,11 +84,14 @@ struct ProjectsPage: Page {
                                 .class(SiteClasses.stars)
                                 ProjectCard.languageCapsule(for: repo.languages)
                             }
+                            .class(CatalogClasses.catalogRow)
                         }
                     }
                 }
+                .class(CatalogClasses.catalogList, ThemeClasses.plainList)
             }
             .class(CatalogClasses.catalogWrap)
+            .ariaLabelledBy("catalog-all")
             SiteFooter(alternatePath: isFR ? "/projects" : "/fr/projects")
         }
     }
@@ -101,10 +103,10 @@ struct ProjectsPage: Page {
         href: String,
         desc: LocalizedResource
     ) -> HTMLPhrasing {
-        a(href: href, classes: .class(CatalogClasses.catalogService)) {
+        a(href: href) {
             span {
                 span { Text(eyebrow) }
-                span { badge }.class(SiteClasses.tag)
+                span(badge).class(SiteClasses.tag)
             }
             .class(CatalogClasses.catalogServiceTop)
             span {
@@ -114,6 +116,7 @@ struct ProjectsPage: Page {
             .class(CatalogClasses.catalogServiceTitle)
             span { Text(desc) }.class(CatalogClasses.catalogServiceDesc)
         }
+        .class(CatalogClasses.catalogService)
     }
 
     private static func languageBucket(for repo: GitHubRepo) -> String {

@@ -1,39 +1,41 @@
 internal import Esperluette
 
 struct CVDownloadsBar: View {
-    let locale: LocaleIdentifier
     let atsMode: Bool
+    @Environment(\.localeIdentifier) private var locale
+    @Environment(\.route) private var route
 
     var body: some View {
         let isFR = locale.languageCode == "fr"
-        let togglePath = atsMode ? (isFR ? "/fr/about" : "/about") : (isFR ? "/fr/cv/ats" : "/cv/ats")
+        let togglePath = route.href(atsMode ? "/about" : "/cv/ats")
         let suffix = isFR ? ".fr" : ""
-        HTMLFlow.p(classes: .class(CVClasses.downloads)) {
-            HTMLPhrasing.a(href: togglePath) { Text(atsMode ? .cvDesigned : .cvAts) }
-            HTMLPhrasing.a(href: "/cv\(suffix).pdf", .download()) { Text(.cvPdf) }
-            HTMLPhrasing.a(href: "/cv-ats\(suffix).pdf", .download()) { Text(.cvAtsPdf) }
-            HTMLPhrasing.a(href: "/cv\(suffix).txt") { Text(.cvTxt) }
-            HTMLPhrasing.a(href: "/cv\(suffix).json") { Text(.cvJson) }
+        p {
+            a(href: togglePath) { Text(atsMode ? .cvDesigned : .cvAts) }
+            a(href: "/cv\(suffix).pdf", .download()) { Text(.cvPdf) }
+            a(href: "/cv-ats\(suffix).pdf", .download()) { Text(.cvAtsPdf) }
+            a(href: "/cv\(suffix).txt") { Text(.cvTxt) }
+            a(href: "/cv\(suffix).json") { Text(.cvJson) }
         }
+        .class(CVClasses.downloads)
     }
 }
 
 struct ATSContactHeader: View {
     let model: CVViewModel
-    let locale: LocaleIdentifier
 
     var body: some View {
-        HTMLFlow.h1 { model.ownerName }
-        HTMLFlow.p(classes: .class(ATSClasses.atsSub)) { model.subtitle }
-        HTMLFlow.p(classes: .class(ATSClasses.atsContact)) {
-            HTMLPhrasing.a(href: "mailto:\(model.email)") { model.email }
+        h1 { model.ownerName }
+        p { model.subtitle }.class(ATSClasses.atsSub)
+        p {
+            a(model.email, href: "mailto:\(model.email)")
             " · "
-            HTMLPhrasing.a(href: model.phoneTelURL) { model.phone }
+            a(model.phone, href: model.phoneTelURL)
             for link in model.contactLinks {
                 " · "
-                HTMLPhrasing.a(href: link.href) { link.label }
+                a(link.label, href: link.href)
             }
         }
-        CVDownloadsBar(locale: locale, atsMode: true)
+        .class(ATSClasses.atsContact)
+        CVDownloadsBar(atsMode: true)
     }
 }

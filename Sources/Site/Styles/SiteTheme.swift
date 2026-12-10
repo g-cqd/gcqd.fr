@@ -68,14 +68,14 @@ enum SiteTheme {
             .gap(gap)
     }
 
-    static var styleSheet: AemiCSS.StyleSheet {
+    static var styleSheet: StyleSheet {
         ThemeStyleSheet.base + homeAndLedger + CardLayoutStyles.sheet + CatalogStyles.sheet + CVStyles.sheet
             + PortraitAvatar.styleSheet + ArticleStyles.sheet + SiteFooter.styleSheet + hoverTaxonomySheet
             + TouchPrintStyles.sheet
     }
 
-    private static var homeAndLedger: AemiCSS.StyleSheet {
-        AemiCSS.StyleSheet {
+    private static var homeAndLedger: StyleSheet {
+        StyleSheet {
             .fontFace(family: "Inter Display Web", url: "/assets/fonts/InterDisplay-Medium.woff2", weight: .medium)
                 .fontFace(
                     family: "Inter Display Web",
