@@ -71,7 +71,6 @@ struct ProjectsPage: Page {
                     for entry in ranked {
                         let repo = entry.repo
                         let bucket = Self.languageBucket(for: repo)
-                        let segs = Self.languageSegments(for: repo.languages)
                         li(.data("lang", bucket)) {
                             a(href: repo.githubURL, classes: .class(CatalogClasses.catalogRow)) {
                                 span { repo.name }.class(SiteClasses.repo)
@@ -84,19 +83,7 @@ struct ProjectsPage: Page {
                                     }
                                 }
                                 .class(SiteClasses.stars)
-                                if !segs.isEmpty {
-                                    span(.ariaHidden()) {
-                                        for seg in segs {
-                                            span {}
-                                                .classes(
-                                                    SiteClasses.capsuleSeg,
-                                                    SiteClasses.languageColorClass(seg.lang),
-                                                    SiteClasses.shareWeightClass(seg.percent)
-                                                )
-                                        }
-                                    }
-                                    .class(SiteClasses.capsule)
-                                }
+                                ProjectCard.languageCapsule(for: repo.languages)
                             }
                         }
                     }
@@ -159,15 +146,5 @@ struct ProjectsPage: Page {
             out.append(FilterOption(slug: slug, label: name, isDefault: false))
         }
         return out
-    }
-
-    private static func languageSegments(for languages: [String: Int]) -> [(lang: String, percent: Int)] {
-        let total = languages.values.reduce(0, +)
-        guard total > 0 else { return [] }
-        return languages.sorted { $0.value > $1.value }.prefix(4)
-            .map { lang, bytes in
-                let pct = max(1, min(100, Int((Double(bytes) * 100.0 / Double(total)).rounded())))
-                return (lang, pct)
-            }
     }
 }

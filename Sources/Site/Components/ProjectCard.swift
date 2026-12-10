@@ -11,7 +11,6 @@ struct ProjectCard: ScopedView {
         let weekly = repo.weekly ?? []
         let commits = weekly.reduce(0, +)
         let stars = repo.stars ?? 0
-        let segments = languageSegments(from: repo.languages)
 
         return HTMLFlow.a(
             href: "https://github.com/\(repo.owner)/\(repo.name)",
@@ -41,20 +40,27 @@ struct ProjectCard: ScopedView {
                     if parts.count > 1 { parts.dropFirst().joined(separator: token) }
                 }
             }
-            if !segments.isEmpty {
-                HTMLInteractiveSafe.span(classes: .class(SiteClasses.capsule), .ariaHidden()) {
-                    for seg in segments {
-                        HTMLInteractiveSafe.span(
-                            classes: ClassList([
-                                .cssClass(SiteClasses.capsuleSeg),
-                                .cssClass(SiteClasses.languageColorClass(seg.name)),
-                                .cssClass(SiteClasses.shareWeightClass(seg.weight))
-                            ])
-                        ) {}
-                    }
+            Self.languageCapsule(for: repo.languages)
+        }
+    }
+
+    static func languageCapsule(for languages: [String: Int]) -> HTMLInteractiveSafe {
+        let segs = languageSegments(from: languages)
+        return span(.ariaHidden()) {
+            if segs.isEmpty {
+                span {}.class(CardLayoutClasses.capsuleVeil)
+            } else {
+                for seg in segs {
+                    span {}
+                        .classes(
+                            SiteClasses.capsuleSeg,
+                            SiteClasses.languageColorClass(seg.name),
+                            SiteClasses.shareWeightClass(seg.weight)
+                        )
                 }
             }
         }
+        .class(SiteClasses.capsule)
     }
 
     private func sparklineSVG(weekly: [Int]) -> SVGNode? {
@@ -74,7 +80,9 @@ struct ProjectCard: ScopedView {
         let weight: Int
     }
 
-    private func languageSegments(from languages: [String: Int]) -> [LanguageSegment] {
+    private static let minLanguageShare = 0.03
+
+    private static func languageSegments(from languages: [String: Int]) -> [LanguageSegment] {
         let total = Double(max(1, languages.values.reduce(0, +)))
         let ordered =
             languages
@@ -82,7 +90,7 @@ struct ProjectCard: ScopedView {
             .prefix(4)
             .compactMap { name, bytes -> (String, Double)? in
                 let share = Double(bytes) / total
-                return share >= 0.01 ? (name, share) : nil
+                return share >= minLanguageShare ? (name, share) : nil
             }
         guard !ordered.isEmpty else { return [] }
         let keptTotal = ordered.reduce(0.0) { $0 + $1.1 }

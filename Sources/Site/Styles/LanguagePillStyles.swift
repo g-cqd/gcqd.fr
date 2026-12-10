@@ -13,6 +13,7 @@ enum LanguagePillStyles {
                     minWidth(SiteVars.capsule)
                     height(100.pct)
                     borderRadius(1.px)
+                    background(ThemeVars.faint)
                     FirstChild {
                         borderTopLeftRadius(999.px)
                         borderBottomLeftRadius(999.px)
@@ -20,6 +21,17 @@ enum LanguagePillStyles {
                     LastChild {
                         borderTopRightRadius(999.px)
                         borderBottomRightRadius(999.px)
+                    }
+                }
+                // Thin veil shown when a repository has no detected GitHub languages
+                Rule(CardLayoutClasses.capsuleVeil) {
+                    display(.block)
+                    width(100.pct)
+                    height(100.pct)
+                    borderRadius(999.px)
+                    background(.colorMix(in: .oklab, .var(ThemeVars.fg), 11, .transparent))
+                    Media(.raw("(prefers-reduced-transparency:reduce)")) {
+                        background(ThemeVars.rule)
                     }
                 }
                 Rule(SiteClasses.langPills) {
@@ -52,6 +64,7 @@ enum LanguagePillStyles {
                         width(7.px)
                         height(7.px)
                         borderRadius(999.px)
+                        background(ThemeVars.faint)
                         flexNone()
                     }
                 }
