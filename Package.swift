@@ -6,7 +6,7 @@ let useLocalDeps = Context.environment["ESPERLUETTE_LOCAL_DEPS"] != nil
 let esperluetteDep: Package.Dependency =
     useLocalDeps
     ? .package(name: "Esperluette", path: "../../family/Esperluette")
-    : .package(url: "https://github.com/g-cqd/Esperluette.git", branch: "main")
+    : .package(url: "https://github.com/g-cqd/Esperluette.git", from: "1.0.0")
 
 let package = Package(
     name: "Site",

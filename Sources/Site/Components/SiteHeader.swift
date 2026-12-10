@@ -13,7 +13,7 @@ struct SiteHeader: ScopedView {
         let isAbout = path == "/about" || path == "/fr/about" || path == "/cv/ats" || path == "/fr/cv/ats"
 
         return HTMLFlow {
-            SiteBrandLink(homePath: home, mode: .chevronBack) {
+            SiteBrandLink(homePath: home, mode: .chevronBack, backLabel: .localized(.navBack)) {
                 PortraitAvatar.header()
                 SiteContent.shared.ownerName
             }
