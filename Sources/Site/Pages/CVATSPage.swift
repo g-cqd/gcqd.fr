@@ -16,7 +16,7 @@ struct CVATSPage: Page {
 
     var body: some View {
         SiteShell {
-            SiteHeader(alternatePath: model.isFR ? "/cv/ats" : "/fr/cv/ats")
+            SiteHeader()
         } content: {
             HTMLFlow.div(classes: .class(ATSClasses.ats)) {
                 ATSContactHeader(model: model, locale: locale)

@@ -33,7 +33,7 @@ struct ArticlePage: Page {
         let parsedDate = SiteContent.shared.parseISODate(post.date)
 
         SiteShell {
-            SiteHeader(alternatePath: isFR ? "/" : "/fr/")
+            SiteHeader()
         } content: {
             HTMLFlow.article {
                 HTMLFlow.header(classes: .class(ArticleClasses.articleHead)) {
@@ -67,6 +67,7 @@ struct ArticlePage: Page {
                     HTMLFlow.rawHTML(rendered.html, markdownFallback: markdownBody)
                 }
             }
+            SiteFooter(alternatePath: isFR ? "/" : "/fr/")
         }
     }
 }

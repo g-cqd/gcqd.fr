@@ -23,7 +23,7 @@ struct CVPage: Page {
             ] + model.trailingSections
 
         SiteShell {
-            SiteHeader(alternatePath: model.isFR ? "/cv" : "/fr/cv")
+            SiteHeader()
         } content: {
             HTMLFlow.header(classes: .class(CVClasses.cvHead)) {
                 HTMLFlow.h1 { model.ownerName }
@@ -58,6 +58,7 @@ struct CVPage: Page {
             SiteLedgerSection(id: "interests", title: .localized(.cvSecInterests)) {
                 HTMLFlow.p { model.interests }
             }
+            SiteFooter(alternatePath: model.isFR ? "/cv" : "/fr/cv")
         }
     }
 

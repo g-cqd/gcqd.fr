@@ -45,7 +45,7 @@ struct HomePage: Page {
         }
 
         SiteShell {
-            SiteHeader(alternatePath: isFR ? "/" : "/fr/")
+            SiteHeader()
         } content: {
             HTMLFlow.h1(classes: .class(SiteClasses.visuallyHidden)) { site.ownerName }
             HTMLFlow.p(classes: .class(SiteClasses.lede)) { Text(.bioMain) }
@@ -147,6 +147,7 @@ struct HomePage: Page {
             }
 
             SitePageHelpers.ledgerListSection(id: "socials", title: .localized(.secSocials), rows: socialRows)
+            SiteFooter(alternatePath: isFR ? "/" : "/fr/")
         }
     }
 

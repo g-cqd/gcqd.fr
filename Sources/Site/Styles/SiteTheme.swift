@@ -70,7 +70,7 @@ enum SiteTheme {
 
     static var styleSheet: AemiCSS.StyleSheet {
         ThemeStyleSheet.base + homeAndLedger + CardLayoutStyles.sheet + CatalogStyles.sheet + CVStyles.sheet
-            + ArticleStyles.sheet + hoverTaxonomySheet + TouchPrintStyles.sheet
+            + ArticleStyles.sheet + SiteFooter.styleSheet + hoverTaxonomySheet + TouchPrintStyles.sheet
     }
 
     private static var homeAndLedger: AemiCSS.StyleSheet {

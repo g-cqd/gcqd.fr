@@ -20,7 +20,7 @@ struct ArchivePage: Page {
         }
 
         SiteShell {
-            SiteHeader(alternatePath: "/fr/")
+            SiteHeader()
         } content: {
             HTMLFlow.h1(classes: .class(SiteClasses.visuallyHidden)) { "Archive" }
             HTMLFlow.p(classes: .class(SiteClasses.lede)) { Text(.archiveIntro) }
@@ -38,6 +38,7 @@ struct ArchivePage: Page {
                 }
             }
             SitePageHelpers.ledgerListSection(id: "artifacts", title: "Artifacts", rows: artifactRows)
+            SiteFooter(alternatePath: "/fr/")
         }
     }
 }

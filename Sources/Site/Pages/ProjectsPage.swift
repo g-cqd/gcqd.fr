@@ -28,7 +28,7 @@ struct ProjectsPage: Page {
         let filters = Self.filterOptions(for: ranked, locale: locale)
 
         SiteShell {
-            SiteHeader(alternatePath: isFR ? "/projects" : "/fr/projects")
+            SiteHeader()
         } content: {
             h1 { Text(.navProjects) }
             p { Text(.projectsLede) }.class(SiteClasses.lede)
@@ -90,6 +90,7 @@ struct ProjectsPage: Page {
                 }
             }
             .class(CatalogClasses.catalogWrap)
+            SiteFooter(alternatePath: isFR ? "/projects" : "/fr/projects")
         }
     }
 

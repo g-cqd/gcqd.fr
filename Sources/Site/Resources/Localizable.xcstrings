@@ -82,22 +82,6 @@
         }
       }
     },
-    "nav.lang_other": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Français"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "English"
-          }
-        }
-      }
-    },
     "sec.now": {
       "localizations": {
         "en": {
@@ -1046,6 +1030,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Outils Swift open source, packages et services en ligne."
+          }
+        }
+      }
+    },
+    "nav.about": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À propos"
           }
         }
       }
