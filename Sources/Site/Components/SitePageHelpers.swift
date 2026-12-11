@@ -66,11 +66,10 @@ enum SitePageHelpers {
         ogSlug: String,
         locale: LocaleIdentifier
     ) -> PageMetadata {
-        let lang = locale.languageCode == "fr" ? "fr" : "en"
-        return PageMetadata(
+        PageMetadata(
             title: title,
             description: description,
-            openGraphImage: "https://gcqd.fr/assets/og/\(ogSlug)-\(lang).png",
+            openGraphImage: SiteURLs.openGraphImage(ogSlug, locale: locale),
             jsonLD: [JSONLDEncoder.encode(SiteContent.shared.personEntity(locale: locale))]
         )
     }

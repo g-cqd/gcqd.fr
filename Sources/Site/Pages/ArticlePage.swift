@@ -4,6 +4,7 @@ internal import Foundation
 @Page(parent: ArchivePage.self, section: .archive)
 struct ArticlePage: DynamicPage {
     @Environment(\.rootDirectory) private var assetsRoot
+    @Environment(\.route) private var routeContext
     let document: ArchivedPostDocument
 
     private var post: ArchivedPostMeta { document.meta }
@@ -20,20 +21,24 @@ struct ArticlePage: DynamicPage {
             description: post.description,
             datePublished: post.date,
             inLanguage: post.locale,
-            url: "https://gcqd.fr\(post.routePath)",
-            author: .person(name: site.ownerName, url: "https://gcqd.fr")
+            url: routeContext.canonicalURL,
+            author: .person(name: site.ownerName, url: routeContext.siteBaseURL)
         )
         return PageMetadata(
             title: "\(post.title) · \(site.ownerName)",
             description: post.description,
             openGraphType: "article",
-            openGraphImage: "https://gcqd.fr/assets/og/\(post.ogSlug).png",
+            openGraphImage: SiteURLs.openGraphImage(post.ogSlug),
             jsonLD: [JSONLDEncoder.encode(posting)]
         )
     }
 
     var body: some View {
-        let rendered = MarkdownHTMLRenderer.render(markdownBody, siteHost: "gcqd.fr", assetsRoot: assetsRoot)
+        let rendered = MarkdownHTMLRenderer.render(
+            markdownBody,
+            siteHost: routeContext.siteHost,
+            assetsRoot: assetsRoot
+        )
         let readLabel = L10n.string(.articleReadMinutes(Int64(rendered.readingMinutes)), locale: post.localeIdentifier)
         let parsedDate = SiteContent.shared.parseISODate(post.date)
 

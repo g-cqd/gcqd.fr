@@ -7,26 +7,23 @@ struct GCQDSite: Site {
         let site = SiteContent.shared
         let cvFiles = [("cv", "pdf"), ("cv-ats", "pdf"), ("cv", "txt"), ("cv", "json")]
         let cvArtifacts = cvFiles.flatMap { stem, ext -> [SitemapEntry] in
-            let alts: [LocaleIdentifier: String] = [.english: "/\(stem).\(ext)", .french: "/\(stem).fr.\(ext)"]
+            let enPath = SiteURLs.cvArtifactPath(stem: stem, ext: ext, locale: .english)
+            let frPath = SiteURLs.cvArtifactPath(stem: stem, ext: ext, locale: .french)
+            let alts: [LocaleIdentifier: String] = [.english: enPath, .french: frPath]
             return [
-                SitemapEntry(section: "cv", path: "/\(stem).\(ext)", alternates: alts),
-                SitemapEntry(section: "cv", path: "/\(stem).fr.\(ext)", alternates: alts)
+                SitemapEntry(section: "cv", path: enPath, alternates: alts),
+                SitemapEntry(section: "cv", path: frPath, alternates: alts)
             ]
         }
         return SiteConfiguration(
             title: site.ownerName,
             summary:
                 "Software engineer and interface designer working in Swift across iOS, macOS, and developer tools.",
-            host: "gcqd.fr",
+            host: SiteURLs.host,
             locales: [.english, .french],
             styleSheet: SiteTheme.styleSheet
         ) {
             $0.hosting = .cloudflarePages
-            $0.additionalKnownPaths = [
-                "/assets/images/attached/18/11/29/wordlite_opt.png",
-                "/cv.pdf", "/cv.fr.pdf", "/cv-ats.pdf", "/cv-ats.fr.pdf",
-                "/api/projects.json", "/\(ProjectCatalogExports.indexNowKey).txt"
-            ]
             $0.additionalSitemapEntries = cvArtifacts
             $0.agentDiscovery = SiteAgentDiscovery.config(ownerName: site.ownerName)
             $0.features.optimizeSVGs = true
@@ -66,15 +63,20 @@ struct GCQDSite: Site {
         let repos = context.store(GitHubReposStore.self)
         let site = SiteContent.shared
         let cacheDir = "\(context.rootDirectory)/.esperluette/pdfs"
+        let frCVPath = RouteContext.localizedPath(CVPage.routePath, locale: .french, defaultLocale: .english)
+        let frATSPath = RouteContext.localizedPath(CVATSPage.routePath, locale: .french, defaultLocale: .english)
         let pdfSpecs: [(route: String, file: String, includePhone: Bool)] = [
             ("\(CVPage.routePath)/", "cv.pdf", false),
             ("\(CVATSPage.routePath)/", "cv-ats.pdf", true),
-            ("/fr\(CVPage.routePath)/", "cv.fr.pdf", false),
-            ("/fr\(CVATSPage.routePath)/", "cv-ats.fr.pdf", true)
+            ("\(frCVPath)/", "cv.fr.pdf", false),
+            ("\(frATSPath)/", "cv-ats.fr.pdf", true)
         ]
 
         SiteArtifact.mergeDirectory(source: ".well-known", destination: ".well-known")
-        SiteArtifact.custom { ctx in
+        SiteArtifact.customOutput(
+            paths: SiteURLs.cvTextAndJSONPaths + [SiteURLs.apiProjectsPath, SiteURLs.indexNowPath]
+        ) {
+            ctx in
             try CVExports.write(to: ctx.outputDirectory, repos: repos)
             try ProjectCatalogExports.writeArtifacts(repos: repos, outputDirectory: ctx.outputDirectory)
         }

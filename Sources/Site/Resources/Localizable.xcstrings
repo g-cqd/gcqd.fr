@@ -2,6 +2,174 @@
   "sourceLanguage": "en",
   "version": "1.1",
   "strings": {
+    "a11y.site_navigation": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Site"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Site"
+          }
+        }
+      }
+    },
+    "action.full_cv": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More about me"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En savoir plus"
+          }
+        }
+      }
+    },
+    "action.full_cv_aria": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More about me — full bio and CV"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En savoir plus — biographie et CV complet"
+          }
+        }
+      }
+    },
+    "action.older_writing": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More writing"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus d’écrits"
+          }
+        }
+      }
+    },
+    "action.older_writing_aria": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "More writing — %lld archived article"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "More writing — all %lld archived articles"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Plus d’écrits — %lld article archivé"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Plus d’écrits — les %lld articles archivés"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "archive.artifacts": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artifacts"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artefacts"
+          }
+        }
+      }
+    },
+    "archive.intro": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Older writing, kept as it was published. Some instructions are out of date, and the earliest pieces are in French."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Articles anciens, conservés tels que publiés. Certaines instructions ne sont plus à jour, et les plus anciens textes sont en français."
+          }
+        }
+      }
+    },
+    "article.read_minutes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min read"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min de lecture"
+          }
+        }
+      }
+    },
+    "badge.archived": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archived"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivé"
+          }
+        }
+      }
+    },
     "bio.main": {
       "localizations": {
         "en": {
@@ -18,178 +186,170 @@
         }
       }
     },
-    "meta.about_description": {
+    "commits.year": {
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple-platform software engineer and interface designer — experience, education, skills, open-source Swift work, and CV."
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld commit this year"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld commits this year"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ingénieur logiciel et designer d’interface Apple — parcours, formation, compétences, projets open source Swift et CV."
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld commit cette année"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld commits cette année"
+                }
+              }
+            }
           }
         }
       }
     },
-    "meta.home_description": {
+    "cv.ats": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Software engineer and interface designer. Swift, iOS, macOS, and developer tools."
+            "value": "ATS version"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ingénieur logiciel et designer d’interface. Swift, iOS, macOS et outils de développement."
+            "value": "Version ATS"
           }
         }
       }
     },
-    "nav.cv": {
+    "cv.ats_pdf": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "CV"
+            "value": "ATS PDF"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "CV"
+            "value": "PDF ATS"
           }
         }
       }
     },
-    "nav.archive": {
+    "cv.contact.phone": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Archive"
+            "value": "Phone"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Archives"
+            "value": "Téléphone"
           }
         }
       }
     },
-    "nav.home": {
+    "cv.designed": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Home"
+            "value": "Full layout"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Accueil"
+            "value": "Mise en page complète"
           }
         }
       }
     },
-    "sec.now": {
+    "cv.json": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Working on"
+            "value": "JSON Resume"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "En ce moment"
+            "value": "JSON Resume"
           }
         }
       }
     },
-    "sec.work": {
+    "cv.location.city": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Work"
+            "value": "Aachen"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Parcours"
+            "value": "Aix-la-Chapelle"
           }
         }
       }
     },
-    "sec.writing": {
+    "cv.pdf": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Writing"
+            "value": "PDF"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Articles"
+            "value": "PDF"
           }
         }
       }
     },
-    "sec.socials": {
+    "cv.sec.awards": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Socials"
+            "value": "Awards & certifications"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Réseaux"
-          }
-        }
-      }
-    },
-    "cv.sec.summary": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Summary"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Résumé"
-          }
-        }
-      }
-    },
-    "cv.sec.experience": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Experience"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Expérience"
+            "value": "Prix & certifications"
           }
         }
       }
@@ -210,50 +370,34 @@
         }
       }
     },
-    "cv.sec.skills": {
+    "cv.sec.experience": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skills"
+            "value": "Experience"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Compétences"
+            "value": "Expérience"
           }
         }
       }
     },
-    "cv.sec.oss": {
+    "cv.sec.interests": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open source"
+            "value": "Interests"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open source"
-          }
-        }
-      }
-    },
-    "cv.sec.awards": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Awards & certifications"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prix & certifications"
+            "value": "Centres d’intérêt"
           }
         }
       }
@@ -290,50 +434,66 @@
         }
       }
     },
-    "cv.sec.interests": {
+    "cv.sec.oss": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Interests"
+            "value": "Open source"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Centres d’intérêt"
+            "value": "Open source"
           }
         }
       }
     },
-    "cv.contact.phone": {
+    "cv.sec.skills": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Phone"
+            "value": "Skills"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Téléphone"
+            "value": "Compétences"
           }
         }
       }
     },
-    "cv.location.city": {
+    "cv.sec.summary": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aachen"
+            "value": "Summary"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aix-la-Chapelle"
+            "value": "Résumé"
+          }
+        }
+      }
+    },
+    "cv.txt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plain text"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texte brut"
           }
         }
       }
@@ -386,55 +546,23 @@
         }
       }
     },
-    "article.read_minutes": {
+    "github.more_list": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld min read"
+            "value": "More on GitHub"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld min de lecture"
+            "value": "Plus sur GitHub"
           }
         }
       }
     },
-    "action.full_cv": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "More about me"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En savoir plus"
-          }
-        }
-      }
-    },
-    "action.older_writing": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "More writing"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plus d’écrits"
-          }
-        }
-      }
-    },
-    "commits.year": {
+    "github.other_repos": {
       "localizations": {
         "en": {
           "variations": {
@@ -442,13 +570,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld commit this year"
+                  "value": "%lld other public repository."
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld commits this year"
+                  "value": "%lld other public repositories."
                 }
               }
             }
@@ -460,288 +588,16 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld commit cette année"
+                  "value": "%lld autre dépôt public."
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld commits cette année"
+                  "value": "%lld autres dépôts publics."
                 }
               }
             }
-          }
-        }
-      }
-    },
-    "badge.archived": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Archived"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Archivé"
-          }
-        }
-      }
-    },
-    "archive.intro": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Older writing, kept as it was published. Some instructions are out of date, and the earliest pieces are in French."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Articles anciens, conservés tels que publiés. Certaines instructions ne sont plus à jour, et les plus anciens textes sont en français."
-          }
-        }
-      }
-    },
-    "cv.ats": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ATS version"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Version ATS"
-          }
-        }
-      }
-    },
-    "cv.pdf": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PDF"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PDF"
-          }
-        }
-      }
-    },
-    "cv.ats_pdf": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ATS PDF"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PDF ATS"
-          }
-        }
-      }
-    },
-    "cv.designed": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Full layout"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mise en page complète"
-          }
-        }
-      }
-    },
-    "cv.txt": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plain text"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Texte brut"
-          }
-        }
-      }
-    },
-    "cv.json": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "JSON Resume"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "JSON Resume"
-          }
-        }
-      }
-    },
-    "og.home_title": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Software Engineer & Interface Designer"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ingénieur logiciel & designer d’interface"
-          }
-        }
-      }
-    },
-    "og.home_subtitle": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Swift, iOS & macOS, developer tools, and interface design."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Swift, iOS & macOS, outils de développement et design d’interface."
-          }
-        }
-      }
-    },
-    "og.home_footer": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Maintastic · Aemi Studio"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Maintastic · Aemi Studio"
-          }
-        }
-      }
-    },
-    "og.cv_eyebrow": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Curriculum Vitae"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Curriculum Vitae"
-          }
-        }
-      }
-    },
-    "og.cv_footer": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "gcqd.fr/cv"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "gcqd.fr/fr/cv"
-          }
-        }
-      }
-    },
-    "og.cv_ats_eyebrow": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ATS Resume"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CV (format ATS)"
-          }
-        }
-      }
-    },
-    "og.cv_ats_footer": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "gcqd.fr/cv/ats"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "gcqd.fr/fr/cv/ats"
-          }
-        }
-      }
-    },
-    "og.archive_subtitle": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Older writing, kept as it was published."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Articles anciens, conservés tels que publiés."
-          }
-        }
-      }
-    },
-    "layout.switcher": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Card layout"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Disposition des cartes"
           }
         }
       }
@@ -794,74 +650,130 @@
         }
       }
     },
-    "github.other_repos": {
+    "layout.switcher": {
       "localizations": {
         "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld other public repository."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld other public repositories."
-                }
-              }
-            }
+          "stringUnit": {
+            "state": "translated",
+            "value": "Card layout"
           }
         },
         "fr": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld autre dépôt public."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld autres dépôts publics."
-                }
-              }
-            }
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disposition des cartes"
           }
         }
       }
     },
-    "github.more_list": {
+    "meta.about_description": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "More on GitHub"
+            "value": "Apple-platform software engineer and interface designer — experience, education, skills, open-source Swift work, and CV."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plus sur GitHub"
+            "value": "Ingénieur logiciel et designer d’interface Apple — parcours, formation, compétences, projets open source Swift et CV."
           }
         }
       }
     },
-    "nav.projects": {
+    "meta.archive_description": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Projects"
+            "value": "Archived articles and earlier projects."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Projets"
+            "value": "Articles archivés et anciens projets."
+          }
+        }
+      }
+    },
+    "meta.archive_title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archive · %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archives · %@"
+          }
+        }
+      }
+    },
+    "meta.cv_ats_title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CV (ATS) · %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CV (ATS) · %@"
+          }
+        }
+      }
+    },
+    "meta.home_description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Software engineer and interface designer. Swift, iOS, macOS, and developer tools."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingénieur logiciel et designer d’interface. Swift, iOS, macOS et outils de développement."
+          }
+        }
+      }
+    },
+    "meta.not_found_description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page not found."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page introuvable."
+          }
+        }
+      }
+    },
+    "meta.not_found_title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "404 · %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "404 · %@"
           }
         }
       }
@@ -882,34 +794,274 @@
         }
       }
     },
-    "projects.lede": {
+    "nav.about": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Public repositories on GitHub and live developer services."
+            "value": "About"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dépôts publics sur GitHub et services en ligne pour développeurs."
+            "value": "À propos"
           }
         }
       }
     },
-    "projects.live_service": {
+    "nav.archive": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Live service"
+            "value": "Archive"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Service en ligne"
+            "value": "Archives"
+          }
+        }
+      }
+    },
+    "nav.back": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retour"
+          }
+        }
+      }
+    },
+    "nav.cv": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CV"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CV"
+          }
+        }
+      }
+    },
+    "nav.home": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accueil"
+          }
+        }
+      }
+    },
+    "nav.projects": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Projects"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Projets"
+          }
+        }
+      }
+    },
+    "not_found.lede": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This page could not be found."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette page est introuvable."
+          }
+        }
+      }
+    },
+    "og.archive_subtitle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Older writing, kept as it was published."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Articles anciens, conservés tels que publiés."
+          }
+        }
+      }
+    },
+    "og.cv_ats_eyebrow": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ATS Resume"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CV (format ATS)"
+          }
+        }
+      }
+    },
+    "og.cv_ats_footer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "gcqd.fr/cv/ats"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "gcqd.fr/fr/cv/ats"
+          }
+        }
+      }
+    },
+    "og.cv_eyebrow": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Curriculum Vitae"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Curriculum Vitae"
+          }
+        }
+      }
+    },
+    "og.cv_footer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "gcqd.fr/cv"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "gcqd.fr/fr/cv"
+          }
+        }
+      }
+    },
+    "og.home_footer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maintastic · Aemi Studio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maintastic · Aemi Studio"
+          }
+        }
+      }
+    },
+    "og.home_subtitle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swift, iOS & macOS, developer tools, and interface design."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swift, iOS & macOS, outils de développement et design d’interface."
+          }
+        }
+      }
+    },
+    "og.home_title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Software Engineer & Interface Designer"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingénieur logiciel & designer d’interface"
+          }
+        }
+      }
+    },
+    "og.projects_subtitle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open-source Swift tools, packages, and live developer services."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outils Swift open source, packages et services en ligne."
+          }
+        }
+      }
+    },
+    "projects.aemi_studio_desc": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Independent Apple-platform app studio crafting Cami, Nad, Stations, Pasitea & Bilbary."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Studio indépendant d’apps Apple à l’origine de Cami, Nad, Stations, Pasitea et Bilbary."
           }
         }
       }
@@ -946,22 +1098,6 @@
         }
       }
     },
-    "projects.aemi_studio_desc": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Independent Apple-platform app studio crafting Cami, Nad, Stations, Pasitea & Bilbary."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Studio indépendant d’apps Apple à l’origine de Cami, Nad, Stations, Pasitea et Bilbary."
-          }
-        }
-      }
-    },
     "projects.filter_all": {
       "localizations": {
         "en": {
@@ -974,22 +1110,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tous"
-          }
-        }
-      }
-    },
-    "projects.filter_other": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Other"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Autres"
           }
         }
       }
@@ -1010,106 +1130,114 @@
         }
       }
     },
-    "og.projects_subtitle": {
+    "projects.filter_other": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open-source Swift tools, packages, and live developer services."
+            "value": "Other"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Outils Swift open source, packages et services en ligne."
+            "value": "Autres"
           }
         }
       }
     },
-    "nav.about": {
+    "projects.lede": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "About"
+            "value": "Public repositories on GitHub and live developer services."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "À propos"
+            "value": "Dépôts publics sur GitHub et services en ligne pour développeurs."
           }
         }
       }
     },
-    "action.full_cv_aria": {
+    "projects.live_service": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "More about me — full bio and CV"
+            "value": "Live service"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "En savoir plus — biographie et CV complet"
+            "value": "Service en ligne"
           }
         }
       }
     },
-    "action.older_writing_aria": {
+    "sec.now": {
       "localizations": {
         "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "More writing — %lld archived article"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "More writing — all %lld archived articles"
-                }
-              }
-            }
+          "stringUnit": {
+            "state": "translated",
+            "value": "Working on"
           }
         },
         "fr": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Plus d’écrits — %lld article archivé"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Plus d’écrits — les %lld articles archivés"
-                }
-              }
-            }
+          "stringUnit": {
+            "state": "translated",
+            "value": "En ce moment"
           }
         }
       }
     },
-    "nav.back": {
+    "sec.socials": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Back"
+            "value": "Socials"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Retour"
+            "value": "Réseaux"
+          }
+        }
+      }
+    },
+    "sec.work": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Work"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parcours"
+          }
+        }
+      }
+    },
+    "sec.writing": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Writing"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Articles"
           }
         }
       }

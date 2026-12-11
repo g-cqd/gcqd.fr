@@ -12,9 +12,9 @@ struct CVATSPage: Page {
     var metadata: PageMetadata {
         let current = model
         return PageMetadata(
-            title: "CV (ATS) · \(current.ownerName)",
+            title: .localized(.metaCvAtsTitle(current.ownerName)),
             description: current.summary,
-            openGraphImage: "https://gcqd.fr/assets/og/cv-ats-\(current.isFR ? "fr" : "en").png",
+            openGraphImage: SiteURLs.openGraphImage("cv-ats", locale: locale),
             jsonLD: [JSONLDEncoder.encode(SiteContent.shared.personEntity(locale: locale))]
         )
     }

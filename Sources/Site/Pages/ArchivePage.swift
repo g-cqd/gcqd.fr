@@ -4,9 +4,9 @@ internal import Esperluette
 struct ArchivePage: Page {
     var metadata: PageMetadata {
         PageMetadata(
-            title: "Archive · \(SiteContent.shared.ownerName)",
-            description: "Archived articles and earlier projects.",
-            openGraphImage: "https://gcqd.fr/assets/og/archive.png"
+            title: .metaArchiveTitle(SiteContent.shared.ownerName),
+            description: .metaArchiveDescription,
+            openGraphImage: SiteURLs.openGraphImage("archive")
         )
     }
 
@@ -21,7 +21,7 @@ struct ArchivePage: Page {
         SiteShell {
             SiteHeader()
         } content: {
-            h1("Archive").class(SiteClasses.visuallyHidden)
+            h1 { Text(.navArchive) }.class(SiteClasses.visuallyHidden)
             p { Text(.archiveIntro) }.class(SiteClasses.lede)
             for year in years {
                 if let list = byYear[year], !list.isEmpty {
@@ -36,7 +36,7 @@ struct ArchivePage: Page {
                     SitePageHelpers.ledgerListSection(id: "y\(year)", title: .verbatim(year), rows: rows)
                 }
             }
-            SitePageHelpers.ledgerListSection(id: "artifacts", title: "Artifacts", rows: artifactRows)
+            SitePageHelpers.ledgerListSection(id: "artifacts", title: .localized(.archiveArtifacts), rows: artifactRows)
             SiteFooter()
         }
     }

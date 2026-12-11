@@ -5,18 +5,18 @@ struct CVDownloadsBar: View {
     @Environment(\.localeIdentifier) private var locale
 
     var body: some View {
-        let isFR = locale.languageCode == "fr"
-        let suffix = isFR ? ".fr" : ""
         p {
             if atsMode {
                 SiteLink(to: CVPage.self) { Text(.cvDesigned) }
             } else {
                 SiteLink(to: CVATSPage.self) { Text(.cvAts) }
             }
-            a(href: "/cv\(suffix).pdf", .download()) { Text(.cvPdf) }
-            a(href: "/cv-ats\(suffix).pdf", .download()) { Text(.cvAtsPdf) }
-            a(href: "/cv\(suffix).txt") { Text(.cvTxt) }
-            a(href: "/cv\(suffix).json") { Text(.cvJson) }
+            a(href: SiteURLs.cvArtifactPath(stem: "cv", ext: "pdf", locale: locale), .download()) { Text(.cvPdf) }
+            a(href: SiteURLs.cvArtifactPath(stem: "cv-ats", ext: "pdf", locale: locale), .download()) {
+                Text(.cvAtsPdf)
+            }
+            a(href: SiteURLs.cvArtifactPath(stem: "cv", ext: "txt", locale: locale)) { Text(.cvTxt) }
+            a(href: SiteURLs.cvArtifactPath(stem: "cv", ext: "json", locale: locale)) { Text(.cvJson) }
         }
         .class(CVClasses.downloads)
     }

@@ -13,7 +13,7 @@ struct SiteHeader: View {
                 SiteNavLink(to: ProjectsPage.self) { Text(.navProjects) }
                 SiteNavLink(to: CVPage.self) { Text(.navAbout) }
             }
-            .ariaLabel("Site")
+            .ariaLabel(.localized(.a11ySiteNavigation))
         }
     }
 }
