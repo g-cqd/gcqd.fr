@@ -3,8 +3,10 @@ internal import Esperluette
 @Page("/")
 struct HomePage: Page {
     @Environment(\.localeIdentifier) private var locale
-    let repos: [String: GitHubRepo]
-    let publicRepoCount: Int
+    @Store(GitHubReposStore.self) private var repos
+    @Store(GitHubProfileStore.self) private var profile
+
+    private var publicRepoCount: Int { profile?.publicRepos ?? repos.count }
 
     var metadata: PageMetadata {
         SitePageHelpers.personWithCatalogMetadata(

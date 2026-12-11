@@ -146,12 +146,6 @@ struct SiteContent: Decodable, Sendable {
         return decoded
     }
 
-    static func loadGitHubProfile(root: String) -> GitHubProfile? {
-        let url = URL(fileURLWithPath: root).appendingPathComponent("_data/github-profile.json")
-        guard let data = try? Data(contentsOf: url) else { return nil }
-        return try? JSONDecoder().decode(GitHubProfile.self, from: data)
-    }
-
     /// Deterministically ranks all eligible `g-cqd` public repositories by recency × stars × recent activity
     /// relative to the newest push in the snapshot.
     static func rankedRepos(from repos: [String: GitHubRepo]) -> [(key: String, repo: GitHubRepo)] {

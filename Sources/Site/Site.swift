@@ -36,26 +36,31 @@ struct GCQDSite: Site {
         }
     }
 
-    func routes(in context: SiteBuildContext) throws -> [SitePageEntry] {
-        let repos = SiteContent.loadGitHubSnapshot(root: context.rootDirectory)
-        let publicRepoCount = SiteContent.loadGitHubProfile(root: context.rootDirectory)?.publicRepos ?? repos.count
-        HomePage(repos: repos, publicRepoCount: publicRepoCount)
-        ProjectsPage(repos: repos)
-        RouteNode(CVPage(repos: repos)) {
-            CVATSPage(repos: repos)
-        }
-        try RouteNode(ArchivePage()) {
-            for post in SiteContent.shared.archivedPosts {
-                let mdURL = URL(fileURLWithPath: context.rootDirectory).appendingPathComponent("_posts/\(post.file)")
-                let body = try String(contentsOf: mdURL, encoding: .utf8)
-                ArticlePage(post: post, markdownBody: body, assetsRoot: context.rootDirectory)
+    @SiteStoreBuilder
+    var stores: [SiteStoreRegistration] {
+        GitHubReposStore.self
+        GitHubProfileStore.self
+        ArchivedPostsStore.self
+    }
+
+    func routes(in _: SiteBuildContext) throws -> [SitePageEntry] {
+        HomePage()
+        ProjectsPage()
+        CVPage()
+            .children {
+                CVATSPage()
             }
-        }
+        ArchivePage()
+            .children {
+                Pages(from: ArchivedPostsStore.self) { document in
+                    ArticlePage(document: document)
+                }
+            }
         NotFoundPage()
     }
 
     func artifacts(in context: SiteBuildContext) throws -> [SiteArtifact] {
-        let repos = SiteContent.loadGitHubSnapshot(root: context.rootDirectory)
+        let repos = context.store(GitHubReposStore.self)
         let site = SiteContent.shared
         let cacheDir = "\(context.rootDirectory)/.esperluette/pdfs"
         let pdfSpecs: [(route: String, file: String, includePhone: Bool)] = [

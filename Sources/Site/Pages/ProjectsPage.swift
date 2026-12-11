@@ -4,7 +4,7 @@ internal import Foundation
 @Page("/projects")
 struct ProjectsPage: Page {
     @Environment(\.localeIdentifier) private var locale
-    let repos: [String: GitHubRepo]
+    @Store(GitHubReposStore.self) private var repos
 
     var metadata: PageMetadata {
         SitePageHelpers.personWithCatalogMetadata(

@@ -3,7 +3,7 @@ internal import Esperluette
 @Page("ats", parent: CVPage.self, section: .custom("cv"))
 struct CVATSPage: Page {
     @Environment(\.localeIdentifier) private var locale
-    let repos: [String: GitHubRepo]
+    @Store(GitHubReposStore.self) private var repos
 
     private var model: CVViewModel {
         CVViewModel(locale: locale, repos: repos, ats: true)

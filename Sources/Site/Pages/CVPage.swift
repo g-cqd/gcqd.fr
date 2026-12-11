@@ -3,7 +3,7 @@ internal import Esperluette
 @Page("/about", section: .custom("cv"), aliases: ["/cv"])
 struct CVPage: Page {
     @Environment(\.localeIdentifier) private var locale
-    let repos: [String: GitHubRepo]
+    @Store(GitHubReposStore.self) private var repos
 
     var metadata: PageMetadata { SitePageHelpers.aboutMetadata(locale: locale) }
 

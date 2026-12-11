@@ -3,9 +3,11 @@ internal import Foundation
 
 @Page(parent: ArchivePage.self, section: .archive)
 struct ArticlePage: DynamicPage {
-    let post: ArchivedPostMeta
-    let markdownBody: String
-    let assetsRoot: String
+    @Environment(\.rootDirectory) private var assetsRoot
+    let document: ArchivedPostDocument
+
+    private var post: ArchivedPostMeta { document.meta }
+    private var markdownBody: String { document.markdownBody }
 
     var route: ArchivedPostMeta { post }
     var pageLocale: LocaleIdentifier? { post.localeIdentifier }
