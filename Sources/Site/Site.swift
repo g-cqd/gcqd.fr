@@ -30,7 +30,7 @@ struct GCQDSite: Site {
         }
     }
 
-    @SiteStoreBuilder
+    @Stores
     var stores: [SiteStoreRegistration] {
         GitHubReposStore.self
         GitHubProfileStore.self
