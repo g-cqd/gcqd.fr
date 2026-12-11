@@ -130,19 +130,10 @@ struct SiteContent: Decodable, Sendable {
         guard
             let url = Bundle.module.url(forResource: name, withExtension: "json"),
             let data = try? Data(contentsOf: url),
-            let decoded = try? JSONDecoder().decode(T.self, from: data)
+            let decoded = try? AemiJSON.JSONDecoder().decode(T.self, from: data)
         else {
             preconditionFailure("Missing or malformed bundled resource \(name).json")
         }
-        return decoded
-    }
-
-    static func loadGitHubSnapshot(root: String) -> [String: GitHubRepo] {
-        let url = URL(fileURLWithPath: root).appendingPathComponent("_data/github.json")
-        guard
-            let data = try? Data(contentsOf: url),
-            let decoded = try? JSONDecoder().decode([String: GitHubRepo].self, from: data)
-        else { return [:] }
         return decoded
     }
 

@@ -3,8 +3,9 @@ internal import Foundation
 
 enum CVExports {
     static func write(to output: String, repos: [String: GitHubRepo]) throws {
-        let encoder = JSONEncoder()
-        encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
+        var encoder = AemiJSON.JSONEncoder()
+        encoder.options.prettyPrinted = true
+        encoder.options.keyOrder = .sorted
 
         for locale in [LocaleIdentifier.english, LocaleIdentifier.french] {
             let suffix = locale.languageCode == "fr" ? ".fr" : ""
@@ -12,9 +13,9 @@ enum CVExports {
             try renderPlainText(locale: locale, repos: repos).write(to: txtURL, atomically: true, encoding: .utf8)
 
             let resume = buildJSONResume(locale: locale, repos: repos)
-            let data = try encoder.encode(resume)
+            let bytes = try encoder.encodeToBytes(resume)
             let jsonURL = URL(fileURLWithPath: output).appendingPathComponent("cv\(suffix).json")
-            try data.write(to: jsonURL, options: .atomic)
+            try Data(bytes).write(to: jsonURL, options: .atomic)
         }
     }
 

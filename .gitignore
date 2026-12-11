@@ -13,3 +13,4 @@ dist/
 .swiftpm/
 .esperluette/cache/
 .esperluette/og-cache/
+.esperluette/watch-paths.json

@@ -28,9 +28,6 @@ struct GCQDSite: Site {
                 "/api/projects.json", "/\(ProjectCatalogExports.indexNowKey).txt"
             ]
             $0.additionalSitemapEntries = cvArtifacts
-            $0.additionalLLMsSections = ProjectCatalogExports.llmsSections(
-                repos: SiteContent.loadGitHubSnapshot(root: FileManager.default.currentDirectoryPath)
-            )
             $0.agentDiscovery = SiteAgentDiscovery.config(ownerName: site.ownerName)
             $0.features.optimizeSVGs = true
         }
@@ -41,6 +38,12 @@ struct GCQDSite: Site {
         GitHubReposStore.self
         GitHubProfileStore.self
         ArchivedPostsStore.self
+    }
+
+    func configureBuild(_ configuration: inout SiteConfiguration, in context: SiteBuildContext) throws {
+        configuration.additionalLLMsSections = ProjectCatalogExports.llmsSections(
+            repos: context.store(GitHubReposStore.self)
+        )
     }
 
     func routes(in _: SiteBuildContext) throws -> [SitePageEntry] {

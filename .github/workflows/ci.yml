@@ -94,8 +94,8 @@ jobs:
           test -f dist/fr/projects/index.html
           test -f dist/about/index.html
           test -f dist/fr/about/index.html
-          test -f dist/cv/ats/index.html
-          test -f dist/fr/cv/ats/index.html
+          test -f dist/about/ats/index.html
+          test -f dist/fr/about/ats/index.html
           test -f dist/assets/images/avatar-192.jxl
           test -f dist/assets/images/avatar-192.avif
           test -f dist/assets/images/avatar-192.webp
@@ -130,8 +130,10 @@ jobs:
           test -f dist/assets/og/post-19-typography.png
           ! test -f dist/index.html.gz
           grep -q "61 37" dist/about/index.html
-          grep -q "61 37" dist/cv/ats/index.html
+          grep -q "61 37" dist/about/ats/index.html
           grep -q "61 37" dist/cv.txt
+          grep -q "/cv/ats /about/ats 301" dist/_redirects
+          grep -q "/en / 301" dist/_redirects
           ! grep -q 'style="' dist/index.html
           ! grep -q 'style="' dist/fr/index.html
 

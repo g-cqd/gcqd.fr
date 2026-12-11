@@ -114,11 +114,12 @@ enum ProjectCatalogExports {
                 }
         )
 
-        let encoder = JSONEncoder()
-        encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
+        var encoder = AemiJSON.JSONEncoder()
+        encoder.options.prettyPrinted = true
+        encoder.options.keyOrder = .sorted
         let apiDir = URL(fileURLWithPath: outputDirectory).appendingPathComponent("api")
         try FileManager.default.createDirectory(at: apiDir, withIntermediateDirectories: true)
-        try encoder.encode(doc).write(to: apiDir.appendingPathComponent("projects.json"), options: .atomic)
+        try Data(encoder.encodeToBytes(doc)).write(to: apiDir.appendingPathComponent("projects.json"), options: .atomic)
 
         let keyURL = URL(fileURLWithPath: outputDirectory).appendingPathComponent("\(indexNowKey).txt")
         try Data("\(indexNowKey)\n".utf8).write(to: keyURL, options: .atomic)
@@ -161,59 +162,123 @@ enum ProjectCatalogExports {
         ]
     }
 
+    private struct SchemaAuthor: Encodable {
+        let type = "Person"
+        let name: String
+        let url = "https://gcqd.fr"
+        enum CodingKeys: String, CodingKey {
+            case type = "@type"
+            case name, url
+        }
+    }
+
+    private struct SchemaWebApp: Encodable {
+        let type = "WebApplication"
+        let name = "Apple Developer Documentation Mirror"
+        let url = "https://apple-docs.everest.mt"
+        let applicationCategory = "DeveloperApplication"
+        let operatingSystem = "Web"
+        let description =
+            "Public searchable mirror, REST API, and MCP server for Apple developer documentation, SF Symbols, and WWDC transcripts."
+        let codeRepository = "https://github.com/g-cqd/apple-docs"
+        let creator: SchemaAuthor
+        enum CodingKeys: String, CodingKey {
+            case type = "@type"
+            case name, url, applicationCategory, operatingSystem, description, codeRepository, creator
+        }
+    }
+
+    private struct SchemaCode: Encodable {
+        let type = "SoftwareSourceCode"
+        let name: String
+        let description: String
+        let codeRepository: String
+        let url: String?
+        let programmingLanguage: String?
+        let dateModified: String
+        let author: SchemaAuthor
+        enum CodingKeys: String, CodingKey {
+            case type = "@type"
+            case name, description, codeRepository, url, programmingLanguage, dateModified, author
+        }
+    }
+
+    private struct SchemaListItem: Encodable {
+        let type = "ListItem"
+        let position: Int
+        let item: SchemaCode
+        enum CodingKeys: String, CodingKey {
+            case type = "@type"
+            case position, item
+        }
+    }
+
+    private struct SchemaItemList: Encodable {
+        let type = "ItemList"
+        let name: String
+        let numberOfItems: Int
+        let itemListElement: [SchemaListItem]
+        enum CodingKeys: String, CodingKey {
+            case type = "@type"
+            case name, numberOfItems, itemListElement
+        }
+    }
+
+    private enum SchemaGraphNode: Encodable {
+        case app(SchemaWebApp)
+        case list(SchemaItemList)
+
+        func encode(to encoder: any Encoder) throws {
+            switch self {
+                case .app(let value): try value.encode(to: encoder)
+                case .list(let value): try value.encode(to: encoder)
+            }
+        }
+    }
+
+    private struct SchemaGraph: Encodable {
+        let context = "https://schema.org"
+        let graph: [SchemaGraphNode]
+        enum CodingKeys: String, CodingKey {
+            case context = "@context"
+            case graph = "@graph"
+        }
+    }
+
     static func catalogJSONLD(repos: [String: GitHubRepo]) -> String? {
         let ranked = SiteContent.rankedRepos(from: repos)
-        let author: [String: Any] = [
-            "@type": "Person",
-            "name": SiteContent.shared.ownerName,
-            "url": "https://gcqd.fr"
-        ]
-        let appleDocsApp: [String: Any] = [
-            "@type": "WebApplication",
-            "name": "Apple Developer Documentation Mirror",
-            "url": "https://apple-docs.everest.mt",
-            "applicationCategory": "DeveloperApplication",
-            "operatingSystem": "Web",
-            "description":
-                "Public searchable mirror, REST API, and MCP server for Apple developer documentation, SF Symbols, and WWDC transcripts.",
-            "codeRepository": "https://github.com/g-cqd/apple-docs",
-            "creator": author
-        ]
-        let items: [[String: Any]] = ranked.enumerated()
+        let author = SchemaAuthor(name: SiteContent.shared.ownerName)
+        let items = ranked.enumerated()
             .map { idx, entry in
-                var code: [String: Any] = [
-                    "@type": "SoftwareSourceCode",
-                    "name": entry.repo.name,
-                    "description": entry.repo.description,
-                    "codeRepository": entry.repo.githubURL,
-                    "dateModified": entry.repo.pushed,
-                    "author": author
-                ]
-                if let home = entry.repo.homepage { code["url"] = home }
-                if let lang = entry.repo.primaryLanguage { code["programmingLanguage"] = lang }
-                return [
-                    "@type": "ListItem",
-                    "position": idx + 1,
-                    "item": code
-                ]
+                SchemaListItem(
+                    position: idx + 1,
+                    item: SchemaCode(
+                        name: entry.repo.name,
+                        description: entry.repo.description,
+                        codeRepository: entry.repo.githubURL,
+                        url: entry.repo.homepage,
+                        programmingLanguage: entry.repo.primaryLanguage,
+                        dateModified: entry.repo.pushed,
+                        author: author
+                    )
+                )
             }
-        let itemList: [String: Any] = [
-            "@type": "ItemList",
-            "name": "Open-Source Projects by \(SiteContent.shared.ownerName)",
-            "numberOfItems": items.count,
-            "itemListElement": items
-        ]
-        let graph: [String: Any] = [
-            "@context": "https://schema.org",
-            "@graph": [appleDocsApp, itemList]
-        ]
-        guard
-            let data = try? JSONSerialization.data(
-                withJSONObject: graph,
-                options: [.sortedKeys, .withoutEscapingSlashes]
-            ),
-            let json = String(data: data, encoding: .utf8)
-        else { return nil }
-        return json.replacingOccurrences(of: "</", with: "<\\/")
+        let doc = SchemaGraph(
+            graph: [
+                .app(SchemaWebApp(creator: author)),
+                .list(
+                    SchemaItemList(
+                        name: "Open-Source Projects by \(SiteContent.shared.ownerName)",
+                        numberOfItems: items.count,
+                        itemListElement: items
+                    )
+                )
+            ]
+        )
+        var encoder = AemiJSON.JSONEncoder()
+        encoder.options.keyOrder = .sorted
+        encoder.options.escapeHTMLUnsafe = true
+        guard let bytes = try? encoder.encodeToBytes(doc) else { return nil }
+        return String(decoding: bytes, as: UTF8.self)
     }
 }
