@@ -24,6 +24,7 @@ struct GCQDSite: Site {
             styleSheet: SiteTheme.styleSheet
         ) {
             $0.hosting = .cloudflarePages
+            $0.urlStyle = .trailingSlash
             $0.additionalSitemapEntries = cvArtifacts
             $0.agentDiscovery = SiteAgentDiscovery.config(ownerName: site.ownerName)
             $0.features.optimizeSVGs = true

@@ -16,7 +16,7 @@ struct NotFoundPage: Page {
         PageMetadata(
             title: .metaNotFoundTitle(SiteContent.shared.ownerName),
             description: .metaNotFoundDescription,
-            scripts: [NotFoundPlayground.script(host: route.siteHost, routes: Self.routes)]
+            scripts: [NotFoundPlayground.script(host: route.siteHost, routes: Self.routes, urlStyle: route.urlStyle)]
         )
     }
 
