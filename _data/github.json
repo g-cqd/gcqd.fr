@@ -10,7 +10,7 @@
     "license": "MIT",
     "name": "Abysm",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T12:56:46Z",
+    "pushed": "2026-12-20T15:45:05Z",
     "release": "v0.1.0",
     "stars": 0,
     "topics": [
@@ -80,19 +80,19 @@
     "description": "Modular Swift 6 foundation: SIMD kernels, systems I/O, runtime concurrency, crypto, text/diff/unicode, and test kits.",
     "homepage": null,
     "languages": {
-      "C": 872117,
+      "C": 899021,
       "Go": 8051,
       "JavaScript": 11879,
       "Lean": 11232,
       "Python": 50041,
       "SMT": 13435,
       "Shell": 32956,
-      "Swift": 3218211
+      "Swift": 3241616
     },
     "license": "MIT",
     "name": "Aemi",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T13:33:56Z",
+    "pushed": "2026-12-20T22:19:30Z",
     "release": "v0.1.7",
     "stars": 1,
     "topics": [
@@ -105,7 +105,6 @@
       "swiftui"
     ],
     "weekly_commits": [
-      0,
       0,
       0,
       0,
@@ -156,22 +155,23 @@
       2,
       36,
       61,
-      33
+      33,
+      14
     ]
   },
   "g-cqd/AemiCSS": {
     "description": "Typed Swift 6.4 CSS DSL, CSS Syntax L3 parser, validation macros, linter, and DOM-aware cascade-safe optimizer",
     "homepage": null,
     "languages": {
-      "Python": 43277,
+      "Python": 43765,
       "Shell": 2162,
-      "Swift": 323466
+      "Swift": 418678
     },
     "license": "MIT",
     "name": "AemiCSS",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T12:57:01Z",
-    "release": null,
+    "pushed": "2026-12-21T00:48:35Z",
+    "release": "1.3.0",
     "stars": 0,
     "topics": [],
     "weekly_commits": [
@@ -225,7 +225,7 @@
       0,
       0,
       0,
-      0,
+      23,
       7
     ]
   },
@@ -241,7 +241,7 @@
     "license": "MIT",
     "name": "AemiCSV",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T13:03:54Z",
+    "pushed": "2026-12-21T00:35:53Z",
     "release": "v1.0.1",
     "stars": 0,
     "topics": [
@@ -314,12 +314,12 @@
       "Metal": 120016,
       "SMT": 77081,
       "Shell": 4654,
-      "Swift": 838442
+      "Swift": 838488
     },
     "license": "MIT",
     "name": "AemiFX",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T12:57:09Z",
+    "pushed": "2026-12-21T11:34:21Z",
     "release": "v0.1.0",
     "stars": 40,
     "topics": [
@@ -335,7 +335,6 @@
       "variable-blur"
     ],
     "weekly_commits": [
-      0,
       0,
       0,
       0,
@@ -386,7 +385,8 @@
       5,
       21,
       35,
-      0
+      0,
+      8
     ]
   },
   "g-cqd/AemiFormal": {
@@ -404,7 +404,7 @@
     "license": "MIT",
     "name": "AemiFormal",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T16:36:29Z",
+    "pushed": "2026-12-20T13:19:49Z",
     "release": "v1.0.0",
     "stars": 0,
     "topics": [],
@@ -470,14 +470,16 @@
       "C++": 9468,
       "Java": 3183,
       "JavaScript": 4340,
+      "Lean": 10398,
       "Python": 1759,
+      "SMT": 12922,
       "Shell": 2162,
-      "Swift": 770513
+      "Swift": 776358
     },
     "license": "MIT",
     "name": "AemiHMMML",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T12:57:18Z",
+    "pushed": "2026-12-21T11:34:28Z",
     "release": "v0.1.0",
     "stars": 0,
     "topics": [
@@ -535,13 +537,13 @@
       0,
       0,
       0,
-      0,
-      0,
       54,
+      2,
       3,
-      16,
-      23,
-      32
+      22,
+      45,
+      7,
+      7
     ]
   },
   "g-cqd/AemiHTML": {
@@ -557,7 +559,7 @@
     "license": "MIT",
     "name": "AemiHTML",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T12:56:42Z",
+    "pushed": "2026-12-21T00:35:50Z",
     "release": "v0.1.0",
     "stars": 0,
     "topics": [
@@ -632,18 +634,18 @@
       "Erlang": 13439,
       "Go": 27052,
       "JavaScript": 9590,
-      "Lean": 15163,
+      "Lean": 15169,
       "Python": 93527,
       "Rust": 10656,
-      "SMT": 24393,
+      "SMT": 24459,
       "Shell": 146942,
-      "Swift": 7661039,
+      "Swift": 7721352,
       "TypeScript": 1771
     },
     "license": "MIT",
     "name": "AemiHTTP",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T14:49:08Z",
+    "pushed": "2026-12-21T02:52:49Z",
     "release": "v0.1.9",
     "stars": 1,
     "topics": [
@@ -656,7 +658,6 @@
       "websocket"
     ],
     "weekly_commits": [
-      0,
       0,
       0,
       0,
@@ -707,7 +708,8 @@
       3,
       38,
       128,
-      142
+      142,
+      21
     ]
   },
   "g-cqd/AemiJSON": {
@@ -717,12 +719,12 @@
       "Lean": 13740,
       "SMT": 20090,
       "Shell": 5626,
-      "Swift": 1354544
+      "Swift": 1354545
     },
     "license": "MIT",
     "name": "AemiJSON",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T12:59:09Z",
+    "pushed": "2026-12-21T11:34:07Z",
     "release": "v0.2.8",
     "stars": 2,
     "topics": [
@@ -735,7 +737,6 @@
       "swift6"
     ],
     "weekly_commits": [
-      0,
       0,
       0,
       0,
@@ -786,7 +787,8 @@
       4,
       26,
       67,
-      15
+      15,
+      5
     ]
   },
   "g-cqd/AemiLSP": {
@@ -799,7 +801,7 @@
     "license": "MIT",
     "name": "AemiLSP",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T13:25:44Z",
+    "pushed": "2026-12-21T00:36:01Z",
     "release": "v0.1.0",
     "stars": 0,
     "topics": [],
@@ -867,7 +869,7 @@
     "license": "MIT",
     "name": "AemiLegacy",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T13:20:41Z",
+    "pushed": "2026-12-20T16:35:32Z",
     "release": "v0.1.0",
     "stars": 0,
     "topics": [],
@@ -926,18 +928,33 @@
       1
     ]
   },
+  "g-cqd/AemiLisp": {
+    "description": "High-performance, arena-allocated, non-recursive Lisp / Scheme / S-expression lexer, parser, static checker, and canonical formatter for Swift 6.4",
+    "homepage": null,
+    "languages": {
+      "Swift": 1
+    },
+    "license": "MIT",
+    "name": "AemiLisp",
+    "owner": "g-cqd",
+    "pushed": "2026-12-21T00:36:10Z",
+    "release": null,
+    "stars": 0,
+    "topics": [],
+    "weekly_commits": null
+  },
   "g-cqd/AemiMCP": {
     "description": "Model Context Protocol server, client, stdio and Streamable HTTP transports, and OAuth 2.1 discovery for Swift 6, on Aemi and AemiJSON.",
     "homepage": null,
     "languages": {
       "Python": 11004,
       "Shell": 2162,
-      "Swift": 295264
+      "Swift": 303371
     },
     "license": "MIT",
     "name": "AemiMCP",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T13:00:53Z",
+    "pushed": "2026-12-21T11:34:14Z",
     "release": "v0.1.0",
     "stars": 0,
     "topics": [],
@@ -990,10 +1007,10 @@
       0,
       0,
       0,
-      0,
       13,
       43,
-      1
+      1,
+      9
     ]
   },
   "g-cqd/AemiMarkdown": {
@@ -1006,12 +1023,12 @@
       "Rust": 2431,
       "SMT": 14151,
       "Shell": 4833,
-      "Swift": 1020221
+      "Swift": 1020224
     },
     "license": "MIT",
     "name": "AemiMarkdown",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T12:59:13Z",
+    "pushed": "2026-12-21T00:41:28Z",
     "release": "v0.1.0",
     "stars": 0,
     "topics": [
@@ -1066,7 +1083,6 @@
       0,
       0,
       0,
-      0,
       13,
       28,
       78,
@@ -1074,7 +1090,8 @@
       11,
       25,
       47,
-      8
+      8,
+      5
     ]
   },
   "g-cqd/AemiMermaid": {
@@ -1086,7 +1103,7 @@
     "license": "MIT",
     "name": "AemiMermaid",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T12:57:37Z",
+    "pushed": "2026-12-21T00:40:49Z",
     "release": null,
     "stars": 0,
     "topics": [
@@ -1109,13 +1126,13 @@
       "PureBasic": 3464,
       "Python": 22805,
       "Shell": 26011,
-      "Swift": 1230574,
+      "Swift": 1230576,
       "TLA": 5675
     },
     "license": "MIT",
     "name": "AemiProtobuf",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T12:57:18Z",
+    "pushed": "2026-12-21T11:34:36Z",
     "release": "v0.1.0",
     "stars": 0,
     "topics": [
@@ -1171,14 +1188,14 @@
       0,
       0,
       0,
-      0,
+      80,
+      25,
+      2,
       3,
-      94,
-      8,
-      3,
-      16,
       23,
-      31
+      45,
+      2,
+      7
     ]
   },
   "g-cqd/AemiRegex": {
@@ -1196,7 +1213,7 @@
     "license": "MIT",
     "name": "AemiRegex",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T12:56:42Z",
+    "pushed": "2026-12-20T16:35:35Z",
     "release": "v0.1.0",
     "stars": 0,
     "topics": [
@@ -1273,7 +1290,7 @@
     "license": "MIT",
     "name": "AemiSearch",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T13:28:58Z",
+    "pushed": "2026-12-21T00:35:56Z",
     "release": "v0.2.3",
     "stars": 0,
     "topics": [
@@ -1339,16 +1356,31 @@
       10
     ]
   },
+  "g-cqd/AemiSeatbelt": {
+    "description": "Strongly-typed macOS Seatbelt (SBPL v1-v3) Swift DSL, parser, static analyzer, JSON converter, and CLI toolchain",
+    "homepage": null,
+    "languages": {
+      "Swift": 1
+    },
+    "license": "MIT",
+    "name": "AemiSeatbelt",
+    "owner": "g-cqd",
+    "pushed": "2026-12-21T00:40:58Z",
+    "release": null,
+    "stars": 0,
+    "topics": [],
+    "weekly_commits": null
+  },
   "g-cqd/AemiSerialization": {
     "description": "High-throughput Swift 6 serialization with swift-serialization-compatible macros over Aemi codecs",
     "homepage": null,
     "languages": {
-      "Swift": 114373
+      "Swift": 114374
     },
     "license": "MIT",
     "name": "AemiSerialization",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T12:57:36Z",
+    "pushed": "2026-12-21T00:48:41Z",
     "release": null,
     "stars": 0,
     "topics": [],
@@ -1402,9 +1434,9 @@
       0,
       0,
       0,
+      9,
       0,
-      0,
-      9
+      6
     ]
   },
   "g-cqd/AemiTextUI": {
@@ -1434,12 +1466,12 @@
     "homepage": "https://g-cqd.github.io/AemiURL/",
     "languages": {
       "Shell": 4806,
-      "Swift": 389986
+      "Swift": 389988
     },
     "license": "MIT",
     "name": "AemiURL",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T12:57:26Z",
+    "pushed": "2026-12-21T00:36:07Z",
     "release": "v0.1.0",
     "stars": 1,
     "topics": [
@@ -1452,7 +1484,6 @@
       "url"
     ],
     "weekly_commits": [
-      0,
       0,
       0,
       0,
@@ -1503,7 +1534,8 @@
       3,
       16,
       32,
-      2
+      2,
+      6
     ]
   },
   "g-cqd/AnalyzerKit": {
@@ -1519,7 +1551,7 @@
     "license": "MIT",
     "name": "AnalyzerKit",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T13:03:51Z",
+    "pushed": "2026-12-21T09:56:57Z",
     "release": "v0.8.4",
     "stars": 0,
     "topics": [
@@ -1571,7 +1603,6 @@
       0,
       0,
       0,
-      0,
       11,
       6,
       0,
@@ -1582,7 +1613,8 @@
       4,
       57,
       125,
-      17
+      17,
+      6
     ]
   },
   "g-cqd/Ask": {
@@ -1593,16 +1625,16 @@
       "CSS": 2792,
       "HTML": 2045,
       "JavaScript": 52625,
-      "Lean": 27424,
-      "Python": 1107262,
-      "SMT": 85500,
+      "Lean": 39028,
+      "Python": 1108673,
+      "SMT": 151690,
       "Shell": 31780,
-      "Swift": 8029829
+      "Swift": 8380962
     },
     "license": "MIT",
     "name": "Ask",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T14:21:02Z",
+    "pushed": "2026-12-21T01:01:00Z",
     "release": "v0.1.0-alpha.14",
     "stars": 1,
     "topics": [
@@ -1657,7 +1689,6 @@
       0,
       0,
       0,
-      0,
       108,
       332,
       338,
@@ -1666,7 +1697,8 @@
       111,
       90,
       52,
-      63
+      63,
+      28
     ]
   },
   "g-cqd/Atelier": {
@@ -1675,17 +1707,16 @@
     "languages": {
       "Python": 8266,
       "Shell": 33793,
-      "Swift": 7335657
+      "Swift": 7335660
     },
     "license": "MIT",
     "name": "Atelier",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T13:53:59Z",
+    "pushed": "2026-12-21T00:44:22Z",
     "release": "v0.1.0",
     "stars": 0,
     "topics": [],
     "weekly_commits": [
-      0,
       0,
       0,
       0,
@@ -1736,7 +1767,8 @@
       0,
       14,
       24,
-      2
+      2,
+      6
     ]
   },
   "g-cqd/Basalt": {
@@ -1751,17 +1783,16 @@
       "Python": 426430,
       "Rust": 514884,
       "Shell": 36030,
-      "Swift": 5775139
+      "Swift": 5813162
     },
     "license": "MIT",
     "name": "Basalt",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T13:01:50Z",
+    "pushed": "2026-12-21T00:58:58Z",
     "release": "v0.1.0",
     "stars": 0,
     "topics": [],
     "weekly_commits": [
-      0,
       0,
       0,
       0,
@@ -1812,7 +1843,8 @@
       0,
       0,
       38,
-      83
+      83,
+      11
     ]
   },
   "g-cqd/Contracts": {
@@ -1824,7 +1856,7 @@
     "license": "MIT",
     "name": "Contracts",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T15:13:49Z",
+    "pushed": "2026-12-20T13:19:53Z",
     "release": "v0.1.0",
     "stars": 0,
     "topics": [],
@@ -1893,15 +1925,15 @@
       "HTML": 1653,
       "JavaScript": 173111,
       "Python": 42309,
-      "Shell": 5731,
+      "Shell": 5733,
       "Svelte": 476,
-      "Swift": 1600603,
+      "Swift": 1722791,
       "TypeScript": 221400
     },
     "license": "MIT",
     "name": "Esperluette",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T14:47:07Z",
+    "pushed": "2026-12-21T00:59:08Z",
     "release": "0.10.0",
     "stars": 0,
     "topics": [],
@@ -1956,8 +1988,8 @@
       0,
       0,
       0,
-      0,
-      133
+      133,
+      24
     ]
   },
   "g-cqd/GameHub": {
@@ -1969,7 +2001,7 @@
     "license": null,
     "name": "GameHub",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T12:43:04Z",
+    "pushed": "2026-12-20T12:18:04Z",
     "release": null,
     "stars": 0,
     "topics": [],
@@ -1989,7 +2021,7 @@
     "license": "MIT",
     "name": "MacFS",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T12:57:55Z",
+    "pushed": "2026-12-21T00:41:10Z",
     "release": "v0.1.0",
     "stars": 0,
     "topics": [],
@@ -2058,7 +2090,7 @@
     "license": "MIT",
     "name": "Obfuscation",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T12:56:28Z",
+    "pushed": "2026-12-20T11:07:23Z",
     "release": "v0.1.0",
     "stars": 0,
     "topics": [],
@@ -2136,19 +2168,76 @@
     "description": "Own Sudoku",
     "homepage": "https://g-cqd.github.io/Sudoku",
     "languages": {
-      "JavaScript": 1
+      "HTML": 24640,
+      "JavaScript": 11146,
+      "Perl": 58894,
+      "Shell": 2700,
+      "Swift": 29263
     },
     "license": null,
     "name": "Sudoku",
     "owner": "g-cqd",
-    "pushed": "2026-12-13T20:27:41Z",
+    "pushed": "2026-12-21T00:55:32Z",
     "release": null,
     "stars": 0,
     "topics": [
       "algorithms",
       "sudoku"
     ],
-    "weekly_commits": null
+    "weekly_commits": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1
+    ]
   },
   "g-cqd/Sunset": {
     "description": "Native macOS workspace combining a GPU-accelerated terminal emulator, WebKit browser, and encrypted local documents.",
@@ -2162,12 +2251,12 @@
       "Objective-C": 1409,
       "Python": 43026,
       "Shell": 170936,
-      "Swift": 7236884
+      "Swift": 7240860
     },
     "license": "MIT",
     "name": "Sunset",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T13:38:06Z",
+    "pushed": "2026-12-21T11:34:43Z",
     "release": "v0.1.0-alpha.40",
     "stars": 0,
     "topics": [
@@ -2225,29 +2314,29 @@
       0,
       0,
       0,
-      0,
       124,
       215,
       430,
       249,
       71,
-      36
+      36,
+      10
     ]
   },
   "g-cqd/Taquin": {
     "description": "Apprendre A* en r\u00e9solvant le jeu de Taquin c'est amusant !",
     "homepage": "https://g-cqd.github.io/Taquin",
     "languages": {
-      "Perl": 53435,
+      "Perl": 79912,
       "Python": 41180,
-      "Shell": 3266,
-      "Swift": 61487,
+      "Shell": 3434,
+      "Swift": 61451,
       "TeX": 34749
     },
     "license": null,
     "name": "Taquin",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T12:44:28Z",
+    "pushed": "2026-12-21T00:55:28Z",
     "release": null,
     "stars": 3,
     "topics": [],
@@ -2302,8 +2391,8 @@
       0,
       0,
       0,
-      0,
-      16
+      16,
+      4
     ]
   },
   "g-cqd/TerminalKit": {
@@ -2318,7 +2407,7 @@
     "license": "MIT",
     "name": "TerminalKit",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T13:03:02Z",
+    "pushed": "2026-12-21T00:36:15Z",
     "release": "v0.1.0",
     "stars": 0,
     "topics": [
@@ -2404,17 +2493,16 @@
     "languages": {
       "C": 758089,
       "Shell": 18550,
-      "Swift": 4406478
+      "Swift": 4447984
     },
     "license": "MIT",
     "name": "VMRunner",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T13:38:14Z",
+    "pushed": "2026-12-21T11:34:00Z",
     "release": "v0.1.1",
     "stars": 0,
     "topics": [],
     "weekly_commits": [
-      0,
       0,
       0,
       0,
@@ -2465,7 +2553,8 @@
       0,
       15,
       17,
-      4
+      4,
+      19
     ]
   },
   "g-cqd/aemi-wp": {
@@ -2515,8 +2604,8 @@
       0,
       0,
       0,
-      0,
       61,
+      0,
       0,
       0,
       0,
@@ -2570,17 +2659,18 @@
     "description": "Compiled, formally verified, SIMD & WebAssembly-native systems language with proof-carrying hot reload",
     "homepage": "https://g-cqd.github.io/al/",
     "languages": {
-      "C": 97188,
-      "JavaScript": 24990,
-      "Perl": 1455185,
+      "C": 210622,
+      "JavaScript": 25342,
+      "Perl": 4715279,
+      "Python": 70761,
       "Rust": 27715,
-      "Shell": 22898,
-      "Swift": 3041453
+      "Shell": 58690,
+      "Swift": 6056141
     },
     "license": "MIT",
     "name": "al",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T15:56:34Z",
+    "pushed": "2026-12-21T01:32:30Z",
     "release": null,
     "stars": 0,
     "topics": [],
@@ -2635,8 +2725,8 @@
       0,
       0,
       0,
-      0,
-      147
+      147,
+      454
     ]
   },
   "g-cqd/apple-docs": {
@@ -2648,13 +2738,13 @@
       "Python": 24251,
       "Shell": 10096,
       "Smarty": 1976,
-      "Swift": 2041828
+      "Swift": 2044000
     },
     "license": "MIT",
     "name": "apple-docs",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T13:03:36Z",
-    "release": "v0.2.3",
+    "pushed": "2026-12-21T11:33:55Z",
+    "release": "snapshot-20261220",
     "stars": 29,
     "topics": [
       "apple",
@@ -2713,10 +2803,10 @@
       0,
       0,
       0,
-      0,
       42,
       47,
-      21
+      21,
+      12
     ]
   },
   "g-cqd/arcleak": {
@@ -2724,12 +2814,12 @@
     "homepage": null,
     "languages": {
       "Shell": 9739,
-      "Swift": 1162401
+      "Swift": 1162441
     },
     "license": "MIT",
     "name": "arcleak",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T13:01:46Z",
+    "pushed": "2026-12-21T01:18:59Z",
     "release": "v0.21.8",
     "stars": 2,
     "topics": [
@@ -2742,7 +2832,6 @@
       "swift6"
     ],
     "weekly_commits": [
-      0,
       0,
       0,
       0,
@@ -2793,7 +2882,8 @@
       3,
       46,
       64,
-      7
+      7,
+      6
     ]
   },
   "g-cqd/clang_exercises": {
@@ -2816,12 +2906,12 @@
     "homepage": null,
     "languages": {
       "Shell": 5094,
-      "Swift": 970329
+      "Swift": 970330
     },
     "license": "MIT",
     "name": "deadwood",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T13:01:41Z",
+    "pushed": "2026-12-21T02:35:54Z",
     "release": "v0.17.9",
     "stars": 2,
     "topics": [
@@ -2833,7 +2923,6 @@
       "swift6"
     ],
     "weekly_commits": [
-      0,
       0,
       0,
       0,
@@ -2884,6 +2973,7 @@
       3,
       41,
       60,
+      5,
       5
     ]
   },
@@ -2893,12 +2983,12 @@
     "languages": {
       "Python": 13707,
       "Shell": 4752,
-      "Swift": 587888
+      "Swift": 587889
     },
     "license": "MIT",
     "name": "dolly",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T13:01:42Z",
+    "pushed": "2026-12-21T07:56:11Z",
     "release": "v0.15.9",
     "stars": 1,
     "topics": [
@@ -2910,7 +3000,6 @@
       "swift6"
     ],
     "weekly_commits": [
-      0,
       0,
       0,
       0,
@@ -2961,7 +3050,8 @@
       3,
       37,
       62,
-      7
+      7,
+      5
     ]
   },
   "g-cqd/fcheck": {
@@ -2969,16 +3059,16 @@
     "homepage": null,
     "languages": {
       "Lean": 16819,
-      "SMT": 22102,
+      "SMT": 24478,
       "Shell": 2162,
-      "Swift": 724132,
+      "Swift": 921742,
       "TLA": 1697
     },
     "license": "MIT",
     "name": "fcheck",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T15:21:16Z",
-    "release": "v0.11.4",
+    "pushed": "2026-12-21T00:42:10Z",
+    "release": "v0.12.23",
     "stars": 1,
     "topics": [
       "control-flow",
@@ -3032,7 +3122,6 @@
       0,
       0,
       0,
-      0,
       4,
       61,
       25,
@@ -3040,7 +3129,8 @@
       3,
       33,
       54,
-      42
+      42,
+      38
     ]
   },
   "g-cqd/igem-evry": {
@@ -3070,12 +3160,12 @@
       "Python": 64854,
       "SMT": 10000,
       "Shell": 28366,
-      "Swift": 1373633
+      "Swift": 1373632
     },
     "license": "MIT",
     "name": "litmus",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T13:20:33Z",
+    "pushed": "2026-12-21T00:54:49Z",
     "release": "v1.5.14",
     "stars": 0,
     "topics": [
@@ -3132,31 +3222,30 @@
       0,
       0,
       0,
-      0,
       54,
       4,
       3,
       171,
       53,
-      30
+      30,
+      10
     ]
   },
   "g-cqd/pi-integrations": {
     "description": "Modular Pi provider integrations: Claude OAuth, Spettro, and Mistral Vibe browser sign-in, on reusable authentication components (Bun-tested)",
     "homepage": null,
     "languages": {
-      "Shell": 3577,
-      "TypeScript": 644433
+      "Shell": 3684,
+      "TypeScript": 779806
     },
     "license": "MIT",
     "name": "pi-integrations",
     "owner": "g-cqd",
-    "pushed": "2026-10-28T10:13:41Z",
+    "pushed": "2026-12-20T12:37:10Z",
     "release": null,
     "stars": 2,
     "topics": [],
     "weekly_commits": [
-      0,
       0,
       0,
       0,
@@ -3207,7 +3296,8 @@
       0,
       0,
       0,
-      0
+      0,
+      2
     ]
   },
   "g-cqd/project-hooks": {
@@ -3215,17 +3305,16 @@
     "homepage": null,
     "languages": {
       "Shell": 1249,
-      "Swift": 579548
+      "Swift": 580711
     },
     "license": "MIT",
     "name": "project-hooks",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T13:33:40Z",
+    "pushed": "2026-12-21T00:41:11Z",
     "release": "v1.3.1",
     "stars": 1,
     "topics": [],
     "weekly_commits": [
-      0,
       0,
       0,
       0,
@@ -3276,7 +3365,8 @@
       0,
       1,
       20,
-      0
+      0,
+      8
     ]
   },
   "g-cqd/sbpl-toolchain": {
@@ -3297,9 +3387,9 @@
       0,
       0,
       0,
+      6,
+      6,
       0,
-      6,
-      6,
       0,
       0,
       0,
@@ -3360,7 +3450,7 @@
     "license": "NOASSERTION",
     "name": "skills",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T12:25:38Z",
+    "pushed": "2026-12-20T11:53:54Z",
     "release": null,
     "stars": 3,
     "topics": [
@@ -3375,7 +3465,6 @@
       "swift"
     ],
     "weekly_commits": [
-      0,
       0,
       0,
       0,
@@ -3426,6 +3515,7 @@
       0,
       11,
       0,
+      2,
       2
     ]
   },
@@ -3434,13 +3524,13 @@
     "homepage": null,
     "languages": {
       "Shell": 3920,
-      "Swift": 688372
+      "Swift": 740521
     },
     "license": "MIT",
     "name": "swift-ci",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T12:55:34Z",
-    "release": "v0.1.9",
+    "pushed": "2026-12-21T11:33:47Z",
+    "release": "v0.1.16",
     "stars": 0,
     "topics": [
       "ci",
@@ -3496,13 +3586,13 @@
       0,
       0,
       0,
-      0,
-      43,
-      6,
+      49,
       7,
-      25,
-      31,
-      42
+      0,
+      47,
+      44,
+      16,
+      5
     ]
   },
   "g-cqd/swift-proto": {
@@ -3525,12 +3615,12 @@
     "homepage": null,
     "languages": {
       "Shell": 2162,
-      "Swift": 275962
+      "Swift": 275961
     },
     "license": "MIT",
     "name": "swift-search",
     "owner": "g-cqd",
-    "pushed": "2026-12-14T13:01:52Z",
+    "pushed": "2026-12-21T00:54:52Z",
     "release": "v0.1.12",
     "stars": 0,
     "topics": [
@@ -3586,13 +3676,13 @@
       0,
       0,
       0,
-      0,
       26,
       14,
       4,
       3,
       19,
       52,
+      9,
       9
     ]
   },
