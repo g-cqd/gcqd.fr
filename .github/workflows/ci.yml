@@ -84,7 +84,7 @@ jobs:
           restore-keys: swift-6.4.1-site-release-
 
       - name: Build static site
-        run: swift run -c release Site build --output dist
+        run: swift run --enable-experimental-prebuilts -c release Site build --output dist
 
       - name: Verify build outputs, W3C compliance & privacy invariants
         run: |
@@ -139,7 +139,7 @@ jobs:
 
       - name: Audit built site with prebuilt esperluette CLI
         run: |
-          ver="0.13.0"
+          ver="0.14.0"
           name="esperluette-${ver}-linux-x86_64"
           base="https://github.com/g-cqd/Esperluette/releases/download/v${ver}"
           if curl -fsSL -o "/tmp/${name}.tar.gz" "${base}/${name}.tar.gz" \
