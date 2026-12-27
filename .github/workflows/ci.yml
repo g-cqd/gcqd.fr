@@ -132,7 +132,7 @@ jobs:
           grep -q "61 37" dist/about/index.html
           grep -q "61 37" dist/about/ats/index.html
           grep -q "61 37" dist/cv.txt
-          grep -q "/cv/ats /about/ats 301" dist/_redirects
+          grep -q "/cv/ats /about/ats/ 301" dist/_redirects
           grep -q "/en / 301" dist/_redirects
           ! grep -q 'style="' dist/index.html
           ! grep -q 'style="' dist/fr/index.html
