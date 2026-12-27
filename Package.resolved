@@ -1,13 +1,13 @@
 {
-  "originHash" : "1da69e19f8d1c2e790b4278d3a6ba204b315fd6af8fd349ca0bf51564d909c22",
+  "originHash" : "6b09e4cccec18fef20dfd13652dfa473d1effa1293bd43a67a94176ace7bd1c6",
   "pins" : [
     {
       "identity" : "aemi",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/Aemi.git",
       "state" : {
-        "revision" : "8ff2d82f7f97bb59f37ef6d8741be44aa82f76a6",
-        "version" : "0.1.13"
+        "revision" : "d13e08ff326eb835c709edeca98ae720c365cff3",
+        "version" : "0.1.15"
       }
     },
     {
@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/AemiCSS.git",
       "state" : {
-        "revision" : "afd6d21c7c5561fe0013f7010149bbfe7a108061",
-        "version" : "1.3.3"
+        "revision" : "9180eb52e8c4f7d89f928c14aa7583909b58e908",
+        "version" : "1.3.7"
       }
     },
     {
@@ -24,8 +24,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/AemiHMMML.git",
       "state" : {
-        "revision" : "61e99b6b5cb7a7ccca02e557d3d015e7d86d525f",
-        "version" : "0.1.3"
+        "revision" : "852e3005017fc15ed3d37eb958b69934dd7e2ebf",
+        "version" : "0.1.7"
       }
     },
     {
@@ -33,8 +33,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/AemiHTML.git",
       "state" : {
-        "revision" : "a11d6db508895a61f390e82591eec3b47a5c7c04",
-        "version" : "0.1.4"
+        "revision" : "e5147406df2d36c82d11443c3735ab8dfe011fd8",
+        "version" : "0.1.7"
       }
     },
     {
@@ -42,8 +42,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/AemiHTTP.git",
       "state" : {
-        "revision" : "4b5da7097487241e9379ba44eeb122766e914393",
-        "version" : "0.1.14"
+        "revision" : "5eed73ac01c70f2d84c3f0c799c42d7906d22f76",
+        "version" : "0.1.20"
       }
     },
     {
@@ -51,8 +51,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/AemiJSON.git",
       "state" : {
-        "revision" : "eaa5f84bbc610addd7c06d1267032c00f32e3674",
-        "version" : "0.2.9"
+        "revision" : "fe2069fa5e6c9d56f23eca4f78003a2e454938a7",
+        "version" : "0.2.13"
       }
     },
     {
@@ -60,8 +60,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/AemiMarkdown.git",
       "state" : {
-        "revision" : "5057cfdca5e3ae3e887848190f78f784481652b7",
-        "version" : "0.1.2"
+        "revision" : "960f47650df8a1410e6817be251115ed2efe5ec3",
+        "version" : "0.3.3"
       }
     },
     {
@@ -69,8 +69,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/AemiMermaid.git",
       "state" : {
-        "revision" : "5ae365695fbf34d2ff50edecb20612fe904be303",
-        "version" : "0.1.2"
+        "revision" : "97e79ffefdc4ecb8c26aff0433db634fc777ed81",
+        "version" : "0.1.3"
       }
     },
     {
@@ -78,8 +78,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/AemiRegex.git",
       "state" : {
-        "revision" : "9fd96954b9412c775272af03ffe6ea41c44eb1c9",
-        "version" : "0.1.2"
+        "revision" : "0c828f05f6762397c7eeaad755dc48afa33f19f6",
+        "version" : "0.1.4"
       }
     },
     {
@@ -87,8 +87,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/AemiSearch.git",
       "state" : {
-        "revision" : "22a034ab0a3b13cc8d3fcee4039c7fd5aa1d962d",
-        "version" : "0.2.5"
+        "revision" : "2b73052f7bd0ea1f4a100e0439ec602b81fb5386",
+        "version" : "0.2.9"
       }
     },
     {
@@ -105,8 +105,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/Contracts.git",
       "state" : {
-        "revision" : "8c59e90a7572a20366a5f74de52eee77716fc737",
-        "version" : "0.2.8"
+        "revision" : "77ce0c7027be3906be77ef919074e420f841fc20",
+        "version" : "0.2.9"
       }
     },
     {
@@ -114,8 +114,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/Esperluette.git",
       "state" : {
-        "revision" : "9c0c998231de56c7cb965fd5218f944ee9824d37",
-        "version" : "0.11.5"
+        "revision" : "8551048e9b869484084bea423292ae490e9e4125",
+        "version" : "0.13.0"
       }
     },
     {

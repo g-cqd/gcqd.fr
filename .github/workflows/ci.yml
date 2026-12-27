@@ -20,7 +20,7 @@ concurrency:
 jobs:
   quality:
     name: Quality (swift-ci)
-    uses: g-cqd/swift-ci/.github/workflows/swift-ci.yml@7aa5bb62b57701ff1f02d3c180ed26212d4ef4b1 # v0.1.9
+    uses: g-cqd/swift-ci/.github/workflows/swift-ci.yml@841575d0ad11004f226a3b5aedbb1481d0b8350d # v0.3.7
     permissions:
       contents: read
       actions: write
@@ -136,6 +136,20 @@ jobs:
           grep -q "/en / 301" dist/_redirects
           ! grep -q 'style="' dist/index.html
           ! grep -q 'style="' dist/fr/index.html
+
+      - name: Audit built site with prebuilt esperluette CLI
+        run: |
+          ver="0.13.0"
+          name="esperluette-${ver}-linux-x86_64"
+          base="https://github.com/g-cqd/Esperluette/releases/download/v${ver}"
+          if curl -fsSL -o "/tmp/${name}.tar.gz" "${base}/${name}.tar.gz" \
+             && curl -fsSL -o "/tmp/${name}.tar.gz.sha256" "${base}/${name}.tar.gz.sha256"; then
+            (cd /tmp && sha256sum -c "${name}.tar.gz.sha256")
+            tar -xzf "/tmp/${name}.tar.gz" -C /tmp
+            "/tmp/${name}/esperluette" audit dist --host gcqd.fr
+          else
+            echo "::notice::Prebuilt esperluette v${ver} binary not yet published; skipping CLI audit"
+          fi
 
       - name: Upload site artifact
         uses: actions/upload-artifact@v7
