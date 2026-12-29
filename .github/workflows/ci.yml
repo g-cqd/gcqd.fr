@@ -57,17 +57,15 @@ jobs:
     if: always() && (needs.refresh.result == 'success' || needs.refresh.result == 'skipped')
     runs-on: ubuntu-latest
     container:
-      image: swift:6.4.1-noble
+      image: ghcr.io/g-cqd/esperluette-builder:0.14.0
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.event_name == 'pull_request' && github.head_ref || 'main' }}
 
-      - name: Install OpenGraph rasterizer & Inter/Inter Display fonts
+      - name: Register Inter Display fonts
         run: |
-          apt-get update -qq
-          apt-get install -y -qq --no-install-recommends librsvg2-bin fontconfig fonts-inter woff2
           mkdir -p /usr/local/share/fonts/inter-display
           for f in assets/fonts/InterDisplay-*.woff2; do
             cp "$f" /tmp/font.woff2
@@ -84,7 +82,7 @@ jobs:
           restore-keys: swift-6.4.1-site-release-
 
       - name: Build static site
-        run: swift run --enable-experimental-prebuilts -c release Site build --output dist
+        run: swift run --enable-experimental-prebuilts --cache-path "${ESPERLUETTE_PREBUILT_CACHE:-/opt/esperluette/spm-cache}" -c release Site build --output dist
 
       - name: Verify build outputs, W3C compliance & privacy invariants
         run: |
@@ -138,18 +136,7 @@ jobs:
           ! grep -q 'style="' dist/fr/index.html
 
       - name: Audit built site with prebuilt esperluette CLI
-        run: |
-          ver="0.14.0"
-          name="esperluette-${ver}-linux-x86_64"
-          base="https://github.com/g-cqd/Esperluette/releases/download/v${ver}"
-          if curl -fsSL -o "/tmp/${name}.tar.gz" "${base}/${name}.tar.gz" \
-             && curl -fsSL -o "/tmp/${name}.tar.gz.sha256" "${base}/${name}.tar.gz.sha256"; then
-            (cd /tmp && sha256sum -c "${name}.tar.gz.sha256")
-            tar -xzf "/tmp/${name}.tar.gz" -C /tmp
-            "/tmp/${name}/esperluette" audit dist --host gcqd.fr
-          else
-            echo "::notice::Prebuilt esperluette v${ver} binary not yet published; skipping CLI audit"
-          fi
+        run: esperluette audit dist --host gcqd.fr
 
       - name: Upload site artifact
         uses: actions/upload-artifact@v7
